@@ -14,7 +14,12 @@
     "developer": "Nintendo EPD",
     "publisher": "Nintendo",
     "rating": 97,
-    "description": "Exploración libre de un Hyrule en ruinas, con física y sistemas que invitan a improvisar."
+    "description": "Exploración libre de un Hyrule en ruinas, con física y sistemas que invitan a improvisar.",
+    "image": [
+      "https://en.wikipedia.org/wiki/Special:FilePath/The_Legend_of_Zelda_Breath_of_the_Wild.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/The_Legend_of_Zelda_-_Breath_of_the_Wild.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Breath_of_the_Wild_cover.jpg"
+    ]
   },
   {
     "id": 2,
@@ -194,7 +199,12 @@
     "developer": "Mojang Studios",
     "publisher": "Mojang Studios",
     "rating": 93,
-    "description": "Mundo de bloques para construir, explorar y sobrevivir, solo o en compañía."
+    "description": "Mundo de bloques para construir, explorar y sobrevivir, solo o en compañía.",
+    "image": [
+      "https://en.wikipedia.org/wiki/Special:FilePath/Minecraft_cover.png",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Minecraft_cover.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Minecraft_Java_Edition_cover.png"
+    ]
   },
   {
     "id": 10,
@@ -273,7 +283,12 @@
     "developer": "Nintendo EPD",
     "publisher": "Nintendo",
     "rating": 97,
-    "description": "Mario viaja entre reinos con ayuda de Cappy, que le permite capturar enemigos y objetos."
+    "description": "Mario viaja entre reinos con ayuda de Cappy, que le permite capturar enemigos y objetos.",
+    "image": [
+      "https://en.wikipedia.org/wiki/Special:FilePath/Super_Mario_Odyssey.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Super_Mario_Odyssey_box_art.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Super_Mario_Odyssey_cover.jpg"
+    ]
   },
   {
     "id": 14,
@@ -511,7 +526,12 @@
     "developer": "Nintendo R&D1",
     "publisher": "Nintendo",
     "rating": 92,
-    "description": "Samus Aran regresa a Zebes en el clásico que dio nombre a medio género."
+    "description": "Samus Aran regresa a Zebes en el clásico que dio nombre a medio género.",
+    "image": [
+      "https://en.wikipedia.org/wiki/Special:FilePath/Smetroidbox.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Super_Metroid_box_art.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Super_Metroid.jpg"
+    ]
   },
   {
     "id": 25,
@@ -527,7 +547,12 @@
     "developer": "Capcom",
     "publisher": "Capcom",
     "rating": 88,
-    "description": "El juego que encendió la fiebre de los arcades de pelea de los años noventa."
+    "description": "El juego que encendió la fiebre de los arcades de pelea de los años noventa.",
+    "image": [
+      "https://en.wikipedia.org/wiki/Special:FilePath/SF2_JPN_flyer.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Street_Fighter_II_flyer.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Street_Fighter_II.jpg"
+    ]
   },
   {
     "id": 26,
@@ -542,7 +567,12 @@
     "developer": "Nintendo EPD",
     "publisher": "Nintendo",
     "rating": 92,
-    "description": "Carreras caóticas con objetos, pistas antigravedad y hasta ocho jugadores en línea."
+    "description": "Carreras caóticas con objetos, pistas antigravedad y hasta ocho jugadores en línea.",
+    "image": [
+      "https://en.wikipedia.org/wiki/Special:FilePath/MarioKart8Boxart.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Mario_Kart_8_Deluxe_cover.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Mario_Kart_8_Deluxe.jpg"
+    ]
   },
   {
     "id": 27,
@@ -557,7 +587,12 @@
     "developer": "Nintendo EAD",
     "publisher": "Nintendo",
     "rating": 99,
-    "description": "Link viaja entre dos épocas de Hyrule para detener a Ganondorf, en el Zelda que fijó el estándar en 3D."
+    "description": "Link viaja entre dos épocas de Hyrule para detener a Ganondorf, en el Zelda que fijó el estándar en 3D.",
+    "image": [
+      "https://en.wikipedia.org/wiki/Special:FilePath/The_Legend_of_Zelda_Ocarina_of_Time.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Ocarina_of_Time_box_art.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Zelda_Ocarina_of_Time.jpg"
+    ]
   },
   {
     "id": 28,
@@ -572,7 +607,12 @@
     "developer": "Nintendo EAD",
     "publisher": "Nintendo",
     "rating": 94,
-    "description": "Mario explora el castillo de Peach y salta dentro de sus cuadros, en el juego que definió el plataformas en 3D."
+    "description": "Mario explora el castillo de Peach y salta dentro de sus cuadros, en el juego que definió el plataformas en 3D.",
+    "image": [
+      "https://en.wikipedia.org/wiki/Special:FilePath/Super_Mario_64_box_cover.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Super_Mario_64_box_art.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Super_Mario_64.jpg"
+    ]
   },
   {
     "id": 29,
@@ -723,7 +763,12 @@
     "developer": "FromSoftware",
     "publisher": "Sony Computer Entertainment",
     "rating": 92,
-    "description": "Un cazador recorre la gótica ciudad de Yharnam, con un combate rápido y agresivo."
+    "description": "Un cazador recorre la gótica ciudad de Yharnam, con un combate rápido y agresivo.",
+    "image": [
+      "https://en.wikipedia.org/wiki/Special:FilePath/Bloodborne_Cover_Wallpaper.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Bloodborne_cover_art.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Bloodborne.jpg"
+    ]
   },
   {
     "id": 36,
@@ -763,7 +808,12 @@
     "developer": "Team Silent",
     "publisher": "Konami",
     "rating": 89,
-    "description": "James Sunderland llega a Silent Hill tras recibir una carta de su esposa fallecida, en un clásico del terror psicológico."
+    "description": "James Sunderland llega a Silent Hill tras recibir una carta de su esposa fallecida, en un clásico del terror psicológico.",
+    "image": [
+      "https://en.wikipedia.org/wiki/Special:FilePath/Silent_Hill_2.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Silent_Hill_2_cover.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/SilentHill2.jpg"
+    ]
   },
   {
     "id": 38,
@@ -821,7 +871,12 @@
     "developer": "Bandai Namco Studios y Sora Ltd.",
     "publisher": "Nintendo",
     "rating": 93,
-    "description": "Peleas entre personajes de decenas de franquicias, con una plantilla de más de 70 luchadores."
+    "description": "Peleas entre personajes de decenas de franquicias, con una plantilla de más de 70 luchadores.",
+    "image": [
+      "https://en.wikipedia.org/wiki/Special:FilePath/Super_Smash_Bros._Ultimate.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Super_Smash_Bros_Ultimate.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Super_Smash_Bros._Ultimate_cover.jpg"
+    ]
   },
   {
     "id": 41,
@@ -969,7 +1024,12 @@
     "developer": "Nintendo EPD",
     "publisher": "Nintendo",
     "rating": 90,
-    "description": "Vives en una isla desierta donde pescas, decoras y haces amigos al ritmo del calendario real."
+    "description": "Vives en una isla desierta donde pescas, decoras y haces amigos al ritmo del calendario real.",
+    "image": [
+      "https://en.wikipedia.org/wiki/Special:FilePath/Animal_Crossing_New_Horizons.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Animal_Crossing_-_New_Horizons.jpg",
+      "https://en.wikipedia.org/wiki/Special:FilePath/Animal_Crossing_New_Horizons_cover.jpg"
+    ]
   },
   {
     "id": 48,

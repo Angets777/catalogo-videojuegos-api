@@ -41,7 +41,7 @@ Cada juego muestra una portada ilustrada que la página dibuja según su género
 
 Si la imagen no carga, la página vuelve a mostrar la portada ilustrada. `image` también puede ser una lista de direcciones: se prueban en orden.
 
-38 de los 50 juegos usan la imagen oficial de su página en Steam. Esas imágenes pertenecen a sus respectivos dueños y se enlazan desde los servidores de Steam, sin copiarse al proyecto. Los juegos que no están en Steam (los de Nintendo, Bloodborne, Minecraft, Silent Hill 2 y Street Fighter II) usan la portada ilustrada.
+38 de los 50 juegos usan la imagen oficial de su página en Steam. Los otros 12, que no están en Steam, intentan cargar la carátula de su artículo en Wikipedia. Las imágenes pertenecen a sus respectivos dueños y se enlazan desde esos sitios, sin copiarse al proyecto. Si alguna no carga, se muestra la portada ilustrada.
 
 ## Despliegue
 
