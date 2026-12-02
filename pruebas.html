@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruebas del backend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plastic: #d8d7df;
+    --panel: #f3f2f7;
+    --ink: #1d2135;
+    --ink-soft: #545a72;
+    --line: #b9b8c8;
+    --cobalt: #2c46d6;
+    --pass: #1d7a4a;
+    --pass-bg: #dff3e7;
+    --fail: #a3172a;
+    --fail-bg: #fde4e4;
+    --server: #141a2e;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--plastic);
+    color: var(--ink);
+    font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+  code, .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 56px; }
+  h1 { margin: 0 0 6px; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.02; letter-spacing: -0.025em; font-weight: 760; }
+  .lead { margin: 0 0 18px; color: var(--ink-soft); max-width: 70ch; }
+
+  .bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
+    margin: 0 0 16px; padding: 14px 16px;
+    background: var(--server); color: #fff; border-radius: 10px;
+  }
+  .score { margin: 0; font-size: 1.25rem; font-weight: 700; flex: 1 1 260px; }
+  .score .mono { font-size: 0.95rem; font-weight: 400; color: #98a3cc; display: block; }
+  .score.is-ok { color: #69d39a; }
+  .score.is-bad { color: #ff9494; }
+  .btn {
+    min-height: 40px; padding: 9px 16px; border-radius: 6px; font-weight: 600; cursor: pointer;
+    background: var(--cobalt); border: 1px solid var(--cobalt); color: #fff; text-decoration: none;
+    display: inline-flex; align-items: center;
+  }
+  .btn--ghost { background: transparent; border-color: #98a3cc; color: #fff; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .tests { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .test {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1.25fr) minmax(0, 1.5fr) minmax(0, 1.3fr) 7.5rem;
+    gap: 6px 16px; align-items: start;
+    padding: 12px 14px; background: var(--panel); border-radius: 6px;
+    border-left: 6px solid var(--line);
+  }
+  .test.is-pass { border-left-color: var(--pass); }
+  .test.is-fail { border-left-color: var(--fail); background: #fff4f4; }
+  .test__n { font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .test__name { font-weight: 650; }
+  .test__req { font-size: 0.85rem; word-break: break-all; }
+  .test__req .verb { color: var(--cobalt); font-weight: 500; }
+  .test__got { font-size: 0.9rem; color: var(--ink-soft); }
+  .test__got b { color: var(--ink); }
+  .k { display: block; font-size: 0.75rem; font-weight: 600; color: var(--ink-soft); }
+  .badge {
+    justify-self: end; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+    background: #e6e5ee; color: var(--ink-soft);
+  }
+  .is-pass .badge { background: var(--pass-bg); color: var(--pass); }
+  .is-fail .badge { background: var(--fail-bg); color: var(--fail); }
+
+  .note { margin: 18px 0 0; font-size: 0.88rem; color: var(--ink-soft); max-width: 75ch; }
+  .down { margin: 0 0 16px; padding: 14px 16px; background: var(--fail-bg); color: #7a1620; border: 1px solid #e9a3a8; border-radius: 6px; }
+
+  @media (max-width: 860px) {
+    .test { grid-template-columns: 2rem minmax(0, 1fr) auto; }
+    .test__req, .test__got { grid-column: 2 / -1; }
+    .badge { grid-column: 3; grid-row: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pruebas del backend</h1>
+  <p class="lead">Cada prueba hace una petición real al servidor que corre en <code id="origin">localhost</code>, revisa la respuesta y la marca como aprobada o fallida.</p>
+
+  <p id="down" class="down" role="alert" hidden>El servidor no respondió. Enciéndelo con <code>npm start</code> y abre esta página desde <code>http://localhost:3000/pruebas</code>.</p>
+
+  <div class="bar">
+    <p id="score" class="score" aria-live="polite">Preparando pruebas…</p>
+    <button id="run" class="btn" type="button">Ejecutar pruebas de nuevo</button>
+    <a class="btn btn--ghost" href="/">Ir al catálogo</a>
+  </div>
+
+  <ol id="tests" class="tests"></ol>
+
+  <p class="note">Estas pruebas revisan el backend desde el navegador. El proyecto también trae pruebas automáticas que se ejecutan en la terminal con <code>npm test</code>.</p>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = (s) => document.querySelector(s);
+  const list = $('#tests');
+  const score = $('#score');
+  const runBtn = $('#run');
+  const STEP_MS = 280; // pausa entre pruebas para que se vean una a una
+
+  const fail = (msg) => { throw new Error(msg); };
+  const titles = (b) => b.data.map((g) => g.title);
+
+  // Cada prueba: nombre, petición, qué se espera y cómo se comprueba
+  const TESTS = [
+    {
+      name: 'El servidor está encendido',
+      path: '/health', expect: '200 y estado "ok"',
+      check: (r) => { if (r.status !== 200 || r.body.status !== 'ok') fail('no respondió "ok"'); return 'estado "ok"'; }
+    },
+    {
+      name: 'Lista de juegos',
+      path: '/api/games', expect: '200, 10 juegos y el total',
+      check: (r) => {
+        if (r.status !== 200) fail(`código ${r.status}`);
+        if (r.body.data.length !== 10) fail(`llegaron ${r.body.data.length} juegos`);
+        return `${r.body.data.length} juegos de ${r.body.meta.total} en total`;
+      }
+    },
+    {
+      name: 'Paginación',
+      path: '/api/games?page=2&limit=5', expect: '200, página 2 con 5 juegos',
+      check: (r) => {
+        if (r.body.meta.page !== 2 || r.body.data.length !== 5) fail(`página ${r.body.meta.page}, ${r.body.data.length} juegos`);
+        return `página ${r.body.meta.page} de ${r.body.meta.pages}, ${r.body.data.length} juegos`;
+      }
+    },
+    {
+      name: 'Búsqueda por texto',
+      path: '/api/games?q=zelda', expect: '200 y solo juegos de Zelda',
+      check: (r) => {
+        const t = titles(r.body);
+        if (!t.length || !t.every((x) => /zelda/i.test(x))) fail('trajo juegos que no son de Zelda');
+        return `${t.length} juegos: ${t.join(', ')}`;
+      }
+    },
+    {
+      name: 'Búsqueda sin tildes',
+      path: '/api/games?q=mitologia', expect: '200 y encuentra "mitología"',
+      check: (r) => {
+        if (!r.body.data.length) fail('no encontró nada');
+        return titles(r.body).join(', ');
+      }
+    },
+    {
+      name: 'Filtro por género',
+      path: '/api/games?genre=rpg&limit=50', expect: '200 y todos son RPG',
+      check: (r) => {
+        if (!r.body.data.length || !r.body.data.every((g) => g.genres.includes('RPG'))) fail('hay juegos que no son RPG');
+        return `${r.body.data.length} juegos, todos RPG`;
+      }
+    },
+    {
+      name: 'Dos filtros a la vez',
+      path: '/api/games?platform=Nintendo Switch&min_rating=95', expect: '200, Switch y rating de 95 o más',
+      check: (r) => {
+        const ok = r.body.data.every((g) => g.platforms.includes('Nintendo Switch') && g.rating >= 95);
+        if (!r.body.data.length || !ok) fail('algún juego no cumple los filtros');
+        return `${r.body.data.length} juegos cumplen los dos filtros`;
+      }
+    },
+    {
+      name: 'Orden por rating',
+      path: '/api/games?sort=-rating&limit=50', expect: '200, de mayor a menor rating',
+      check: (r) => {
+        const v = r.body.data.map((g) => g.rating);
+        if (v.some((x, i) => i && x > v[i - 1])) fail('no está ordenado');
+        return `de ${v[0]} a ${v[v.length - 1]}, en orden`;
+      }
+    },
+    {
+      name: 'Un juego por id',
+      path: '/api/games/7', expect: '200 y el juego con id 7',
+      check: (r) => { if (r.status !== 200 || r.body.data.id !== 7) fail(`código ${r.status}`); return r.body.data.title; }
+    },
+    {
+      name: 'Estadísticas',
+      path: '/api/stats', expect: '200 y el total de juegos',
+      check: (r) => {
+        const d = r.body.data;
+        if (r.status !== 200 || !d.total_games) fail(`código ${r.status}`);
+        return `${d.total_games} juegos, de ${d.oldest_year} a ${d.newest_year}`;
+      }
+    },
+    {
+      name: 'Juego que no existe',
+      path: '/api/games/9999', expect: '404 con mensaje de error',
+      check: (r) => { if (r.status !== 404) fail(`código ${r.status}`); return r.body.error.message; }
+    },
+    {
+      name: 'Dato inválido',
+      path: '/api/games?min_rating=150', expect: '400 con mensaje de error',
+      check: (r) => { if (r.status !== 400) fail(`código ${r.status}`); return r.body.error.message; }
+    },
+    {
+      name: 'Ruta que no existe',
+      path: '/api/consolas', expect: '404 con mensaje de error',
+      check: (r) => { if (r.status !== 404) fail(`código ${r.status}`); return r.body.error.message; }
+    },
+    {
+      name: 'Solo permite consultar',
+      method: 'POST', path: '/api/games', expect: '405, no deja crear juegos',
+      check: (r) => { if (r.status !== 405) fail(`código ${r.status}`); return r.body.error.message; }
+    }
+  ];
+
+  function el(tag, className, text) {
+    const n = document.createElement(tag);
+    if (className) n.className = className;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function buildRow(test, i) {
+    const li = el('li', 'test');
+    const req = el('div', 'test__req mono');
+    req.append(el('span', 'k', 'Petición'), el('span', 'verb', (test.method || 'GET') + ' '), document.createTextNode(test.path));
+    const got = el('div', 'test__got');
+    got.append(el('span', 'k', 'Esperado'), document.createTextNode(test.expect));
+    li.append(el('span', 'test__n', String(i + 1)), el('span', 'test__name', test.name), req, got, el('span', 'badge', 'En espera'));
+    return li;
+  }
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  async function run() {
+    runBtn.disabled = true;
+    $('#down').hidden = true;
+    score.className = 'score';
+    const rows = TESTS.map(buildRow);
+    list.replaceChildren(...rows);
+    let passed = 0;
+    let serverDown = false;
+    const started = performance.now();
+
+    for (let i = 0; i < TESTS.length; i++) {
+      const test = TESTS[i];
+      const row = rows[i];
+      const badge = row.querySelector('.badge');
+      const got = row.querySelector('.test__got');
+      badge.textContent = 'Probando…';
+      score.textContent = `Ejecutando prueba ${i + 1} de ${TESTS.length}…`;
+      await sleep(STEP_MS);
+
+      let detail;
+      let ok = false;
+      const t0 = performance.now();
+      try {
+        const res = await fetch(test.path, { method: test.method || 'GET', headers: { Accept: 'application/json' } });
+        const body = await res.json();
+        detail = test.check({ status: res.status, body });
+        detail = `${res.status}: ${detail}`;
+        ok = true;
+      } catch (err) {
+        if (err instanceof TypeError || err instanceof SyntaxError) serverDown = true;
+        detail = serverDown ? 'el servidor no respondió' : err.message;
+      }
+      const ms = Math.round(performance.now() - t0);
+
+      got.replaceChildren(el('span', 'k', 'Esperado'), document.createTextNode(test.expect),
+        el('span', 'k', `Obtenido (${ms} ms)`), el('b', '', detail));
+      row.classList.add(ok ? 'is-pass' : 'is-fail');
+      badge.textContent = ok ? 'Aprobada' : 'Fallida';
+      if (ok) passed++;
+    }
+
+    const total = TESTS.length;
+    const secs = ((performance.now() - started) / 1000).toFixed(1).replace('.', ',');
+    score.replaceChildren(
+      document.createTextNode(`${passed} de ${total} pruebas aprobadas`),
+      el('span', 'mono', `contra ${location.origin}, en ${secs} s`)
+    );
+    score.className = 'score ' + (passed === total ? 'is-ok' : 'is-bad');
+    $('#down').hidden = !serverDown;
+    runBtn.disabled = false;
+  }
+
+  $('#origin').textContent = /^https?:$/.test(location.protocol) ? location.origin : 'localhost';
+  runBtn.addEventListener('click', run);
+  run();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const app = require('./server');
+
+let server;
+let base;
+
+test.before(async () => {
+  await new Promise((resolve) => {
+    server = app.listen(0, resolve);
+  });
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+
+test.after(() => {
+  if (server.closeAllConnections) server.closeAllConnections();
+  server.close();
+});
+
+async function request(path, options) {
+  const res = await fetch(base + path, options);
+  return { status: res.status, headers: res.headers, body: await res.json() };
+}
+
+test('GET / sirve el frontend HTML', async () => {
+  const res = await fetch(base + '/');
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /text\/html/);
+  assert.match(await res.text(), /Catálogo de videojuegos/);
+});
+
+test('el servidor simulado de index.html usa los mismos datos que games.json', async () => {
+  const html = await (await fetch(base + '/')).text();
+  const match = html.match(/<script id="games-data" type="application\/json">([\s\S]*?)<\/script>/);
+  assert.ok(match, 'no se encontró el bloque games-data');
+  assert.deepEqual(JSON.parse(match[1]), require('./games.json'));
+});
+
+test('GET /pruebas sirve la página de pruebas', async () => {
+  const res = await fetch(base + '/pruebas');
+  assert.equal(res.status, 200);
+  assert.match(await res.text(), /Pruebas del backend/);
+});
+
+test('GET /api describe los endpoints', async () => {
+  const { status, body } = await request('/api');
+  assert.equal(status, 200);
+  assert.ok(body.endpoints['GET /api/games']);
+});
+
+test('cada juego del catálogo tiene todos sus campos', () => {
+  const games = require('./games.json');
+  assert.equal(new Set(games.map((g) => g.id)).size, games.length, 'hay ids repetidos');
+  for (const g of games) {
+    assert.ok(g.title && g.developer && g.publisher && g.description, `faltan textos en el id ${g.id}`);
+    assert.ok(Number.isInteger(g.year) && Number.isInteger(g.rating), `year o rating inválido en el id ${g.id}`);
+    assert.ok(g.genres.length > 0 && g.platforms.length > 0, `faltan géneros o plataformas en el id ${g.id}`);
+  }
+});
+
+test('GET /health responde ok', async () => {
+  const { status, body } = await request('/health');
+  assert.equal(status, 200);
+  assert.equal(body.status, 'ok');
+});
+
+test('GET /api/games devuelve la primera página con meta', async () => {
+  const { status, body } = await request('/api/games');
+  assert.equal(status, 200);
+  assert.equal(body.data.length, 10);
+  assert.equal(body.meta.page, 1);
+  assert.equal(body.meta.limit, 10);
+  assert.equal(body.meta.total, 50);
+  assert.equal(body.meta.pages, 5);
+});
+
+test('paginación: la última página trae el resto', async () => {
+  const { body } = await request('/api/games?page=5&limit=12');
+  assert.equal(body.data.length, 2);
+});
+
+test('filtra por género sin importar mayúsculas', async () => {
+  const { body } = await request('/api/games?genre=metroidvania');
+  assert.deepEqual(body.data.map((g) => g.title).sort(), [
+    'Dead Cells',
+    'Hollow Knight',
+    'Ori and the Will of the Wisps',
+    'Super Metroid'
+  ]);
+});
+
+test('filtra por plataforma y rating mínimo', async () => {
+  const { body } = await request('/api/games?platform=Nintendo%20Switch&min_rating=95');
+  assert.ok(body.data.length > 0);
+  for (const g of body.data) {
+    assert.ok(g.platforms.includes('Nintendo Switch'));
+    assert.ok(g.rating >= 95);
+  }
+});
+
+test('filtra por desarrolladora y rango de años', async () => {
+  const { body } = await request('/api/games?developer=fromsoftware&year_from=2015');
+  assert.deepEqual(body.data.map((g) => g.title).sort(), ['Bloodborne', 'Elden Ring', 'Sekiro: Shadows Die Twice']);
+});
+
+test('búsqueda de texto', async () => {
+  const { body } = await request('/api/games?q=witcher');
+  assert.equal(body.meta.total, 1);
+  assert.equal(body.data[0].title, 'The Witcher 3: Wild Hunt');
+});
+
+test('ordena por rating descendente y por año ascendente', async () => {
+  const byRating = await request('/api/games?sort=-rating&limit=50');
+  const ratings = byRating.body.data.map((g) => g.rating);
+  assert.deepEqual(ratings, [...ratings].sort((a, b) => b - a));
+
+  const byYear = await request('/api/games?sort=year&limit=50');
+  assert.equal(byYear.body.data[0].title, 'Street Fighter II');
+});
+
+test('parámetros inválidos devuelven 400', async () => {
+  for (const qs of ['limit=0', 'limit=500', 'page=abc', 'year=dos', 'min_rating=200', 'sort=precio']) {
+    const { status, body } = await request(`/api/games?${qs}`);
+    assert.equal(status, 400, qs);
+    assert.equal(body.error.status, 400);
+    assert.ok(body.error.message);
+  }
+});
+
+test('casos límite: página enorme, parámetro repetido y tildes', async () => {
+  assert.equal((await request('/api/games?page=999999999999')).status, 400);
+
+  const repeated = await request('/api/games?genre=rpg&genre=fps&limit=50');
+  assert.equal(repeated.status, 200);
+  assert.ok(repeated.body.data.length > 0);
+  assert.ok(repeated.body.data.every((g) => g.genres.includes('RPG')));
+
+  const accents = await request('/api/games?q=' + encodeURIComponent('MITOLOGÍA'));
+  assert.deepEqual(accents.body.data.map((g) => g.title), ['God of War']);
+
+  const zero = await request('/api/games/0');
+  assert.match(zero.body.error.message, /mayor o igual a 1/);
+});
+
+test('GET /api/games/:id devuelve el juego', async () => {
+  const { status, body } = await request('/api/games/7');
+  assert.equal(status, 200);
+  assert.equal(body.data.title, 'Elden Ring');
+});
+
+test('id inexistente da 404 y id inválido da 400', async () => {
+  assert.equal((await request('/api/games/9999')).status, 404);
+  assert.equal((await request('/api/games/abc')).status, 400);
+});
+
+test('GET /api/games/random devuelve un juego', async () => {
+  const { status, body } = await request('/api/games/random');
+  assert.equal(status, 200);
+  assert.ok(body.data.id && body.data.title);
+});
+
+test('géneros, plataformas y desarrolladoras traen conteos', async () => {
+  for (const path of ['/api/genres', '/api/platforms', '/api/developers']) {
+    const { status, body } = await request(path);
+    assert.equal(status, 200);
+    assert.ok(body.data.length > 0);
+    assert.ok(body.data.every((x) => typeof x.name === 'string' && x.count > 0));
+  }
+});
+
+test('GET /api/stats resume el catálogo', async () => {
+  const { body } = await request('/api/stats');
+  assert.equal(body.data.total_games, 50);
+  assert.equal(body.data.oldest_year, 1991);
+  assert.equal(body.data.newest_year, 2025);
+});
+
+test('métodos de escritura devuelven 405', async () => {
+  const { status, headers } = await request('/api/games', { method: 'POST' });
+  assert.equal(status, 405);
+  assert.match(headers.get('allow'), /GET/);
+});
+
+test('ruta desconocida devuelve 404 en JSON', async () => {
+  const { status, body } = await request('/api/nada');
+  assert.equal(status, 404);
+  assert.equal(body.error.status, 404);
+});

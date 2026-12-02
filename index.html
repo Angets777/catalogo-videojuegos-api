@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de videojuegos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plastic: #d8d7df;
+    --panel: #f3f2f7;
+    --ink: #1d2135;
+    --ink-soft: #545a72;
+    --line: #b9b8c8;
+    --cobalt: #2c46d6;
+    --gold: #f2c230;
+
+    --server: #141a2e;
+    --server-2: #1d2540;
+    --server-line: #2d3860;
+    --server-text: #d7def5;
+    --server-dim: #98a3cc;
+    --ok: #69d39a;
+    --err: #ff9494;
+    --key: #9db4ff;
+    --str: #9be3b6;
+    --num: #ffd479;
+    --lit: #e7a8ff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0;
+    background: var(--plastic);
+    color: var(--ink);
+    font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+
+  /* ---------- Estructura ---------- */
+  .app {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 56px;
+  }
+
+  .masthead h1 {
+    margin: 0 0 6px;
+    font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    font-weight: 760;
+  }
+  .masthead p { margin: 0; color: var(--ink-soft); max-width: 60ch; }
+  .masthead .tests-link { margin-top: 4px; }
+  .tests-link a { color: var(--cobalt); font-weight: 650; text-underline-offset: 3px; }
+
+  /* ---------- Filtros ---------- */
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 22px 0 18px;
+    padding: 16px;
+    background: var(--panel);
+    border-radius: 10px;
+  }
+  .field { display: grid; gap: 4px; min-width: 0; }
+  .field--wide { grid-column: 1 / -1; }
+  .field label { font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+  .field input, .field select {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+
+  .btn {
+    min-height: 40px;
+    padding: 9px 16px;
+    background: transparent;
+    border: 1px solid var(--ink);
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: rgba(29, 33, 53, 0.08); }
+  .btn--primary { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  .btn--primary:hover { background: #2238b3; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* ---------- Resultados ---------- */
+  .count { margin: 0 0 10px; font-weight: 600; }
+  .empty, .error { margin: 0 0 12px; padding: 14px 16px; border-radius: 6px; }
+  .empty { background: var(--panel); }
+  .error { background: #fde4e4; color: #7a1620; border: 1px solid #e9a3a8; }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tiles[aria-busy="true"] { opacity: 0.55; }
+
+  .tile {
+    --spine: #6b7186;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding: 14px 14px 12px 16px;
+    background: var(--panel);
+    border-left: 8px solid var(--spine);
+    border-radius: 4px;
+  }
+  .tile__head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+  .tile__title { margin: 0; font-size: 1.08rem; line-height: 1.2; font-weight: 680; }
+  .tile__rating {
+    flex: none;
+    min-width: 2.5rem;
+    padding: 4px 6px;
+    background: var(--gold);
+    border-radius: 4px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .tile__by, .tile__platforms { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+  .tile__desc {
+    margin: 0;
+    font-size: 0.92rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .tile__more {
+    justify-self: start;
+    min-height: 32px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--cobalt);
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .chip { padding: 2px 10px; background: #fff; border: 1px solid var(--line); border-radius: 999px; font-size: 0.8rem; }
+
+  .pager { display: flex; align-items: center; gap: 12px; margin: 18px 0 6px; }
+  .legend { margin: 18px 0 0; max-width: 70ch; font-size: 0.85rem; color: var(--ink-soft); }
+
+  /* ---------- Detalle ---------- */
+  .detail {
+    width: min(520px, calc(100vw - 32px));
+    padding: 0;
+    background: var(--panel);
+    color: var(--ink);
+    border: 0;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(20, 26, 46, 0.4);
+  }
+  .detail::backdrop { background: rgba(20, 26, 46, 0.55); }
+  .detail__body { position: relative; padding: 22px 22px 18px; border-left: 10px solid var(--spine, #6b7186); }
+  .detail__x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .detail__x:hover { background: rgba(29, 33, 53, 0.08); }
+  .detail__title { padding-right: 40px; margin: 0 0 2px; font-size: 1.5rem; line-height: 1.15; font-weight: 720; }
+  .detail__by { margin: 0 0 14px; color: var(--ink-soft); }
+  .detail__list { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 14px; }
+  .detail__list dt { font-weight: 650; color: var(--ink-soft); }
+  .detail__list dd { margin: 0; }
+  .detail__desc { margin: 0 0 18px; max-width: 60ch; }
+
+</style>
+</head>
+<body>
+<noscript>Esta página necesita JavaScript para consultar la API.</noscript>
+
+<div class="app">
+  <main class="catalog">
+    <header class="masthead">
+      <h1>Catálogo de videojuegos</h1>
+      <p id="summary">Cargando estadísticas…</p>
+      <p class="tests-link"><a href="/pruebas">Ver las pruebas del backend</a></p>
+    </header>
+
+    <form id="filters" class="filters" autocomplete="off">
+      <div class="field field--wide">
+        <label for="q">Buscar por título o descripción</label>
+        <input id="q" name="q" type="search" placeholder="Por ejemplo: zelda, shinobi, granja">
+      </div>
+      <div class="field">
+        <label for="genre">Género</label>
+        <select id="genre" name="genre"><option value="">Todos</option></select>
+      </div>
+      <div class="field">
+        <label for="platform">Plataforma</label>
+        <select id="platform" name="platform"><option value="">Todas</option></select>
+      </div>
+      <div class="field">
+        <label for="sort">Ordenar por</label>
+        <select id="sort" name="sort">
+          <option value="">Por defecto</option>
+          <option value="-rating">Mejor rating</option>
+          <option value="rating">Menor rating</option>
+          <option value="-year">Más recientes</option>
+          <option value="year">Más antiguos</option>
+          <option value="title">Título, de A a Z</option>
+          <option value="-title">Título, de Z a A</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="min_rating">Rating mínimo</label>
+        <input id="min_rating" name="min_rating" type="number" min="0" max="100" inputmode="numeric" placeholder="0 a 100">
+      </div>
+      <div class="field">
+        <label for="year_from">Año desde</label>
+        <input id="year_from" name="year_from" type="number" min="1950" max="2100" inputmode="numeric" placeholder="1991">
+      </div>
+      <div class="field">
+        <label for="year_to">Año hasta</label>
+        <input id="year_to" name="year_to" type="number" min="1950" max="2100" inputmode="numeric" placeholder="2025">
+      </div>
+      <div class="field">
+        <label for="limit">Por página</label>
+        <select id="limit" name="limit">
+          <option value="6">6</option>
+          <option value="12" selected>12</option>
+          <option value="24">24</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn btn--primary" type="submit">Buscar</button>
+        <button class="btn" type="button" id="clear-filters">Limpiar filtros</button>
+        <button class="btn" type="button" id="random">Juego al azar</button>
+      </div>
+    </form>
+
+    <p id="count" class="count" aria-live="polite"></p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <ul id="tiles" class="tiles" aria-busy="false"></ul>
+    <p id="empty" class="empty" hidden>Ningún juego coincide con esos filtros. Quita alguno o limpia la búsqueda.</p>
+
+    <nav id="pager" class="pager" aria-label="Paginación" hidden>
+      <button class="btn" type="button" id="prev">Anterior</button>
+      <span id="pageinfo"></span>
+      <button class="btn" type="button" id="next">Siguiente</button>
+    </nav>
+
+    <p class="legend">La franja de color de cada juego agrupa su género principal: violeta para RPG, rojo para acción, aventura, sigilo y terror, turquesa para disparos, lucha, carreras y deportes, azul para plataformas y puzles, y verde para simulación, supervivencia y exploración.</p>
+  </main>
+
+</div>
+
+<dialog id="detail" class="detail" aria-labelledby="detail-title">
+  <div id="detail-body" class="detail__body">
+    <button class="detail__x" type="button" data-close aria-label="Cerrar">✕</button>
+    <h2 id="detail-title" class="detail__title"></h2>
+    <p id="detail-by" class="detail__by"></p>
+    <dl id="detail-list" class="detail__list"></dl>
+    <p id="detail-desc" class="detail__desc"></p>
+    <button class="btn btn--primary" type="button" data-close>Cerrar</button>
+  </div>
+</dialog>
+
+<script id="games-data" type="application/json">[
+  {
+    "id": 1,
+    "title": "The Legend of Zelda: Breath of the Wild",
+    "year": 2017,
+    "genres": [
+      "Action-Adventure",
+      "Open World"
+    ],
+    "platforms": [
+      "Nintendo Switch",
+      "Wii U"
+    ],
+    "developer": "Nintendo EPD",
+    "publisher": "Nintendo",
+    "rating": 97,
+    "description": "Exploración libre de un Hyrule en ruinas, con física y sistemas que invitan a improvisar."
+  },
+  {
+    "id": 2,
+    "title": "The Witcher 3: Wild Hunt",
+    "year": 2015,
+    "genres": [
+      "RPG",
+      "Open World"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 4",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "developer": "CD Projekt Red",
+    "publisher": "CD Projekt",
+    "rating": 92,
+    "description": "Geralt de Rivia busca a su hija adoptiva en un mundo abierto lleno de decisiones morales."
+  },
+  {
+    "id": 3,
+    "title": "Red Dead Redemption 2",
+    "year": 2018,
+    "genres": [
+      "Action-Adventure",
+      "Open World"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "Xbox One",
+      "PC"
+    ],
+    "developer": "Rockstar Games",
+    "publisher": "Rockstar Games",
+    "rating": 97,
+    "description": "Arthur Morgan y la banda de Van der Linde en el ocaso del Salvaje Oeste."
+  },
+  {
+    "id": 4,
+    "title": "Hollow Knight",
+    "year": 2017,
+    "genres": [
+      "Metroidvania",
+      "Platformer"
+    ],
+    "platforms": [
+      "PC",
+      "Nintendo Switch",
+      "PlayStation 4",
+      "Xbox One"
+    ],
+    "developer": "Team Cherry",
+    "publisher": "Team Cherry",
+    "rating": 87,
+    "description": "Un caballero sin nombre desciende a Hallownest, un reino subterráneo de insectos."
+  },
+  {
+    "id": 5,
+    "title": "Hades",
+    "year": 2020,
+    "genres": [
+      "Roguelike",
+      "Action RPG"
+    ],
+    "platforms": [
+      "PC",
+      "Nintendo Switch",
+      "PlayStation 4",
+      "PlayStation 5",
+      "Xbox One",
+      "Xbox Series X/S"
+    ],
+    "developer": "Supergiant Games",
+    "publisher": "Supergiant Games",
+    "rating": 93,
+    "description": "Zagreus intenta escapar del inframundo griego en un roguelike donde cada intento avanza la historia."
+  },
+  {
+    "id": 6,
+    "title": "Celeste",
+    "year": 2018,
+    "genres": [
+      "Platformer"
+    ],
+    "platforms": [
+      "PC",
+      "Nintendo Switch",
+      "PlayStation 4",
+      "Xbox One"
+    ],
+    "developer": "Maddy Makes Games",
+    "publisher": "Maddy Makes Games",
+    "rating": 94,
+    "description": "Madeline escala la montaña Celeste en un plataformas exigente sobre ansiedad y superación."
+  },
+  {
+    "id": 7,
+    "title": "Elden Ring",
+    "year": 2022,
+    "genres": [
+      "Action RPG",
+      "Open World"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 4",
+      "PlayStation 5",
+      "Xbox One",
+      "Xbox Series X/S"
+    ],
+    "developer": "FromSoftware",
+    "publisher": "Bandai Namco Entertainment",
+    "rating": 96,
+    "description": "Mundo abierto de FromSoftware creado junto a George R. R. Martin, en las Tierras Intermedias."
+  },
+  {
+    "id": 8,
+    "title": "Dark Souls",
+    "year": 2011,
+    "genres": [
+      "Action RPG"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 3",
+      "Xbox 360"
+    ],
+    "developer": "FromSoftware",
+    "publisher": "Namco Bandai Games",
+    "rating": 89,
+    "description": "El juego que popularizó el combate castigador y el diseño de niveles interconectado de la saga."
+  },
+  {
+    "id": 9,
+    "title": "Minecraft",
+    "year": 2011,
+    "genres": [
+      "Sandbox",
+      "Survival"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 4",
+      "Xbox One",
+      "Nintendo Switch",
+      "Mobile"
+    ],
+    "developer": "Mojang Studios",
+    "publisher": "Mojang Studios",
+    "rating": 93,
+    "description": "Mundo de bloques para construir, explorar y sobrevivir, solo o en compañía."
+  },
+  {
+    "id": 10,
+    "title": "Portal 2",
+    "year": 2011,
+    "genres": [
+      "Puzzle"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 3",
+      "Xbox 360"
+    ],
+    "developer": "Valve",
+    "publisher": "Valve",
+    "rating": 95,
+    "description": "Puzzles con portales, humor negro y cooperativo para dos jugadores en Aperture Science."
+  },
+  {
+    "id": 11,
+    "title": "Half-Life 2",
+    "year": 2004,
+    "genres": [
+      "FPS"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "developer": "Valve",
+    "publisher": "Valve",
+    "rating": 96,
+    "description": "Gordon Freeman regresa a City 17 en un shooter que impulsó la física en los videojuegos."
+  },
+  {
+    "id": 12,
+    "title": "Stardew Valley",
+    "year": 2016,
+    "genres": [
+      "Simulation",
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 4",
+      "Xbox One",
+      "Nintendo Switch",
+      "Mobile"
+    ],
+    "developer": "ConcernedApe",
+    "publisher": "ConcernedApe",
+    "rating": 89,
+    "description": "Heredas una granja abandonada y construyes una vida tranquila en el pueblo."
+  },
+  {
+    "id": 13,
+    "title": "Super Mario Odyssey",
+    "year": 2017,
+    "genres": [
+      "Platformer"
+    ],
+    "platforms": [
+      "Nintendo Switch"
+    ],
+    "developer": "Nintendo EPD",
+    "publisher": "Nintendo",
+    "rating": 97,
+    "description": "Mario viaja entre reinos con ayuda de Cappy, que le permite capturar enemigos y objetos."
+  },
+  {
+    "id": 14,
+    "title": "God of War",
+    "year": 2018,
+    "genres": [
+      "Action-Adventure"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PC"
+    ],
+    "developer": "Santa Monica Studio",
+    "publisher": "Sony Interactive Entertainment",
+    "rating": 94,
+    "description": "Kratos y su hijo Atreus recorren la mitología nórdica con una cámara sin cortes."
+  },
+  {
+    "id": 15,
+    "title": "The Last of Us",
+    "year": 2013,
+    "genres": [
+      "Action-Adventure",
+      "Survival"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PlayStation 4"
+    ],
+    "developer": "Naughty Dog",
+    "publisher": "Sony Computer Entertainment",
+    "rating": 95,
+    "description": "Joel y Ellie cruzan unos Estados Unidos devastados por una pandemia."
+  },
+  {
+    "id": 16,
+    "title": "Disco Elysium",
+    "year": 2019,
+    "genres": [
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 4",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "developer": "ZA/UM",
+    "publisher": "ZA/UM",
+    "rating": 91,
+    "description": "Un detective amnésico investiga un asesinato en un RPG basado casi por completo en diálogo."
+  },
+  {
+    "id": 17,
+    "title": "Baldur's Gate 3",
+    "year": 2023,
+    "genres": [
+      "RPG",
+      "Turn-Based"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 5",
+      "Xbox Series X/S"
+    ],
+    "developer": "Larian Studios",
+    "publisher": "Larian Studios",
+    "rating": 96,
+    "description": "RPG por turnos basado en Dungeons & Dragons, con libertad para resolver casi todo a tu manera."
+  },
+  {
+    "id": 18,
+    "title": "Cyberpunk 2077",
+    "year": 2020,
+    "genres": [
+      "Action RPG",
+      "Open World"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 4",
+      "PlayStation 5",
+      "Xbox One",
+      "Xbox Series X/S"
+    ],
+    "developer": "CD Projekt Red",
+    "publisher": "CD Projekt",
+    "rating": 86,
+    "description": "V persigue un implante que le puede costar la vida en la megaciudad de Night City."
+  },
+  {
+    "id": 19,
+    "title": "Doom Eternal",
+    "year": 2020,
+    "genres": [
+      "FPS"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 4",
+      "PlayStation 5",
+      "Xbox One",
+      "Xbox Series X/S",
+      "Nintendo Switch"
+    ],
+    "developer": "id Software",
+    "publisher": "Bethesda Softworks",
+    "rating": 88,
+    "description": "Shooter frenético donde matar demonios es la forma de recuperar vida y munición."
+  },
+  {
+    "id": 20,
+    "title": "Undertale",
+    "year": 2015,
+    "genres": [
+      "RPG"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 4",
+      "Nintendo Switch",
+      "Xbox One"
+    ],
+    "developer": "Toby Fox",
+    "publisher": "Toby Fox",
+    "rating": 92,
+    "description": "Un RPG en el que puedes superar cada combate sin matar a nadie."
+  },
+  {
+    "id": 21,
+    "title": "Persona 5 Royal",
+    "year": 2019,
+    "genres": [
+      "JRPG",
+      "Turn-Based"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PC",
+      "Nintendo Switch",
+      "PlayStation 5",
+      "Xbox Series X/S"
+    ],
+    "developer": "Atlus",
+    "publisher": "Atlus",
+    "rating": 95,
+    "description": "Estudiantes que actúan como ladrones fantasma mientras viven un año escolar en Tokio."
+  },
+  {
+    "id": 22,
+    "title": "Sekiro: Shadows Die Twice",
+    "year": 2019,
+    "genres": [
+      "Action-Adventure"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 4",
+      "Xbox One"
+    ],
+    "developer": "FromSoftware",
+    "publisher": "Activision",
+    "rating": 90,
+    "description": "Un shinobi en el Japón del periodo Sengoku, con combate basado en desviar y romper la postura."
+  },
+  {
+    "id": 23,
+    "title": "Outer Wilds",
+    "year": 2019,
+    "genres": [
+      "Adventure",
+      "Exploration"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 4",
+      "Xbox One"
+    ],
+    "developer": "Mobius Digital",
+    "publisher": "Annapurna Interactive",
+    "rating": 85,
+    "description": "Exploras un sistema solar atrapado en un bucle de 22 minutos, guiado solo por tu curiosidad."
+  },
+  {
+    "id": 24,
+    "title": "Super Metroid",
+    "year": 1994,
+    "genres": [
+      "Metroidvania",
+      "Action-Adventure"
+    ],
+    "platforms": [
+      "Super Nintendo"
+    ],
+    "developer": "Nintendo R&D1",
+    "publisher": "Nintendo",
+    "rating": 92,
+    "description": "Samus Aran regresa a Zebes en el clásico que dio nombre a medio género."
+  },
+  {
+    "id": 25,
+    "title": "Street Fighter II",
+    "year": 1991,
+    "genres": [
+      "Fighting"
+    ],
+    "platforms": [
+      "Arcade",
+      "Super Nintendo"
+    ],
+    "developer": "Capcom",
+    "publisher": "Capcom",
+    "rating": 88,
+    "description": "El juego que encendió la fiebre de los arcades de pelea de los años noventa."
+  },
+  {
+    "id": 26,
+    "title": "Mario Kart 8 Deluxe",
+    "year": 2017,
+    "genres": [
+      "Racing"
+    ],
+    "platforms": [
+      "Nintendo Switch"
+    ],
+    "developer": "Nintendo EPD",
+    "publisher": "Nintendo",
+    "rating": 92,
+    "description": "Carreras caóticas con objetos, pistas antigravedad y hasta ocho jugadores en línea."
+  },
+  {
+    "id": 27,
+    "title": "The Legend of Zelda: Ocarina of Time",
+    "year": 1998,
+    "genres": [
+      "Action-Adventure"
+    ],
+    "platforms": [
+      "Nintendo 64"
+    ],
+    "developer": "Nintendo EAD",
+    "publisher": "Nintendo",
+    "rating": 99,
+    "description": "Link viaja entre dos épocas de Hyrule para detener a Ganondorf, en el Zelda que fijó el estándar en 3D."
+  },
+  {
+    "id": 28,
+    "title": "Super Mario 64",
+    "year": 1996,
+    "genres": [
+      "Platformer"
+    ],
+    "platforms": [
+      "Nintendo 64"
+    ],
+    "developer": "Nintendo EAD",
+    "publisher": "Nintendo",
+    "rating": 94,
+    "description": "Mario explora el castillo de Peach y salta dentro de sus cuadros, en el juego que definió el plataformas en 3D."
+  },
+  {
+    "id": 29,
+    "title": "Metal Gear Solid",
+    "year": 1998,
+    "genres": [
+      "Stealth",
+      "Action-Adventure"
+    ],
+    "platforms": [
+      "PlayStation",
+      "PC"
+    ],
+    "developer": "Konami Computer Entertainment Japan",
+    "publisher": "Konami",
+    "rating": 94,
+    "description": "Solid Snake se infiltra en una base nuclear en Alaska, en un clásico del sigilo con estilo de cine."
+  },
+  {
+    "id": 30,
+    "title": "Final Fantasy VII",
+    "year": 1997,
+    "genres": [
+      "JRPG",
+      "Turn-Based"
+    ],
+    "platforms": [
+      "PlayStation",
+      "PC",
+      "PlayStation 4",
+      "Nintendo Switch",
+      "Xbox One"
+    ],
+    "developer": "Square",
+    "publisher": "Square",
+    "rating": 92,
+    "description": "Cloud se une a un grupo rebelde contra la corporación Shinra, en un JRPG que acercó el género a millones de jugadores."
+  },
+  {
+    "id": 31,
+    "title": "Chrono Trigger",
+    "year": 1995,
+    "genres": [
+      "JRPG",
+      "Turn-Based"
+    ],
+    "platforms": [
+      "Super Nintendo",
+      "PlayStation",
+      "Nintendo DS",
+      "PC"
+    ],
+    "developer": "Square",
+    "publisher": "Square",
+    "rating": 92,
+    "description": "Un grupo de amigos viaja entre épocas para evitar la destrucción del mundo, con varios finales posibles."
+  },
+  {
+    "id": 32,
+    "title": "The Elder Scrolls V: Skyrim",
+    "year": 2011,
+    "genres": [
+      "RPG",
+      "Open World"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 3",
+      "Xbox 360",
+      "PlayStation 4",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "developer": "Bethesda Game Studios",
+    "publisher": "Bethesda Softworks",
+    "rating": 94,
+    "description": "El Sangre de Dragón recorre Skyrim entre dragones y una guerra civil, con libertad casi total."
+  },
+  {
+    "id": 33,
+    "title": "Fallout: New Vegas",
+    "year": 2010,
+    "genres": [
+      "RPG",
+      "Open World"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 3",
+      "Xbox 360"
+    ],
+    "developer": "Obsidian Entertainment",
+    "publisher": "Bethesda Softworks",
+    "rating": 84,
+    "description": "Un mensajero herido en el desierto de Mojave influye en el destino de la región, entre facciones y consecuencias."
+  },
+  {
+    "id": 34,
+    "title": "Mass Effect 2",
+    "year": 2010,
+    "genres": [
+      "Action RPG"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox 360",
+      "PlayStation 3"
+    ],
+    "developer": "BioWare",
+    "publisher": "Electronic Arts",
+    "rating": 96,
+    "description": "El comandante Shepard recluta un equipo para una misión casi suicida contra los Recolectores."
+  },
+  {
+    "id": 35,
+    "title": "Bloodborne",
+    "year": 2015,
+    "genres": [
+      "Action RPG"
+    ],
+    "platforms": [
+      "PlayStation 4"
+    ],
+    "developer": "FromSoftware",
+    "publisher": "Sony Computer Entertainment",
+    "rating": 92,
+    "description": "Un cazador recorre la gótica ciudad de Yharnam, con un combate rápido y agresivo."
+  },
+  {
+    "id": 36,
+    "title": "Resident Evil 4",
+    "year": 2005,
+    "genres": [
+      "Survival Horror",
+      "Action-Adventure"
+    ],
+    "platforms": [
+      "GameCube",
+      "PlayStation 2",
+      "Wii",
+      "PC"
+    ],
+    "developer": "Capcom",
+    "publisher": "Capcom",
+    "rating": 96,
+    "description": "Leon S. Kennedy viaja a una aldea europea para rescatar a la hija del presidente, en un survival horror que reinventó el género."
+  },
+  {
+    "id": 37,
+    "title": "Silent Hill 2",
+    "year": 2001,
+    "genres": [
+      "Survival Horror"
+    ],
+    "platforms": [
+      "PlayStation 2",
+      "Xbox",
+      "PC"
+    ],
+    "developer": "Team Silent",
+    "publisher": "Konami",
+    "rating": 89,
+    "description": "James Sunderland llega a Silent Hill tras recibir una carta de su esposa fallecida, en un clásico del terror psicológico."
+  },
+  {
+    "id": 38,
+    "title": "Left 4 Dead 2",
+    "year": 2009,
+    "genres": [
+      "FPS",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC",
+      "Xbox 360"
+    ],
+    "developer": "Valve",
+    "publisher": "Valve",
+    "rating": 89,
+    "description": "Cuatro supervivientes cruzan ciudades infestadas en cooperativo, con un director de juego que ajusta la tensión."
+  },
+  {
+    "id": 39,
+    "title": "Rocket League",
+    "year": 2015,
+    "genres": [
+      "Sports"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 4",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "developer": "Psyonix",
+    "publisher": "Psyonix",
+    "rating": 86,
+    "description": "Fútbol con coches propulsados por cohetes, en partidos rápidos y competitivos."
+  },
+  {
+    "id": 40,
+    "title": "Super Smash Bros. Ultimate",
+    "year": 2018,
+    "genres": [
+      "Fighting"
+    ],
+    "platforms": [
+      "Nintendo Switch"
+    ],
+    "developer": "Bandai Namco Studios y Sora Ltd.",
+    "publisher": "Nintendo",
+    "rating": 93,
+    "description": "Peleas entre personajes de decenas de franquicias, con una plantilla de más de 70 luchadores."
+  },
+  {
+    "id": 41,
+    "title": "Half-Life: Alyx",
+    "year": 2020,
+    "genres": [
+      "FPS",
+      "VR"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "developer": "Valve",
+    "publisher": "Valve",
+    "rating": 93,
+    "description": "Alyx Vance lucha contra el Combine en un juego de realidad virtual ambientado entre Half-Life y Half-Life 2."
+  },
+  {
+    "id": 42,
+    "title": "Ori and the Will of the Wisps",
+    "year": 2020,
+    "genres": [
+      "Metroidvania",
+      "Platformer"
+    ],
+    "platforms": [
+      "Xbox One",
+      "PC",
+      "Nintendo Switch",
+      "Xbox Series X/S"
+    ],
+    "developer": "Moon Studios",
+    "publisher": "Xbox Game Studios",
+    "rating": 90,
+    "description": "Ori regresa en una aventura de plataformas con combate ágil y mundos de gran belleza."
+  },
+  {
+    "id": 43,
+    "title": "Dead Cells",
+    "year": 2018,
+    "genres": [
+      "Roguelike",
+      "Metroidvania"
+    ],
+    "platforms": [
+      "PC",
+      "Nintendo Switch",
+      "PlayStation 4",
+      "Xbox One",
+      "Mobile"
+    ],
+    "developer": "Motion Twin",
+    "publisher": "Motion Twin",
+    "rating": 89,
+    "description": "Un roguelike de acción con exploración tipo Metroidvania, donde cada muerte reinicia el castillo."
+  },
+  {
+    "id": 44,
+    "title": "Slay the Spire",
+    "year": 2019,
+    "genres": [
+      "Roguelike",
+      "Deckbuilder"
+    ],
+    "platforms": [
+      "PC",
+      "Nintendo Switch",
+      "PlayStation 4",
+      "Xbox One",
+      "Mobile"
+    ],
+    "developer": "Mega Crit",
+    "publisher": "Mega Crit",
+    "rating": 89,
+    "description": "Construyes un mazo de cartas mientras asciendes una torre, en un roguelike por turnos."
+  },
+  {
+    "id": 45,
+    "title": "Horizon Zero Dawn",
+    "year": 2017,
+    "genres": [
+      "Action RPG",
+      "Open World"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PC"
+    ],
+    "developer": "Guerrilla Games",
+    "publisher": "Sony Interactive Entertainment",
+    "rating": 89,
+    "description": "Aloy explora un mundo posapocalíptico dominado por máquinas con forma de animales."
+  },
+  {
+    "id": 46,
+    "title": "Marvel's Spider-Man",
+    "year": 2018,
+    "genres": [
+      "Action-Adventure",
+      "Open World"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PC"
+    ],
+    "developer": "Insomniac Games",
+    "publisher": "Sony Interactive Entertainment",
+    "rating": 87,
+    "description": "Peter Parker patrulla una Nueva York abierta, con balanceo fluido y combate acrobático."
+  },
+  {
+    "id": 47,
+    "title": "Animal Crossing: New Horizons",
+    "year": 2020,
+    "genres": [
+      "Simulation"
+    ],
+    "platforms": [
+      "Nintendo Switch"
+    ],
+    "developer": "Nintendo EPD",
+    "publisher": "Nintendo",
+    "rating": 90,
+    "description": "Vives en una isla desierta donde pescas, decoras y haces amigos al ritmo del calendario real."
+  },
+  {
+    "id": 48,
+    "title": "Death Stranding",
+    "year": 2019,
+    "genres": [
+      "Action-Adventure"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PC",
+      "PlayStation 5"
+    ],
+    "developer": "Kojima Productions",
+    "publisher": "Sony Interactive Entertainment",
+    "rating": 82,
+    "description": "Sam Porter Bridges reconecta unos Estados Unidos fragmentados entregando paquetes a pie."
+  },
+  {
+    "id": 49,
+    "title": "Black Myth: Wukong",
+    "year": 2024,
+    "genres": [
+      "Action RPG"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 5",
+      "Xbox Series X/S"
+    ],
+    "developer": "Game Science",
+    "publisher": "Game Science",
+    "rating": 81,
+    "description": "Un guerrero simio recorre una China mítica inspirada en Viaje al Oeste, con combates contra jefes."
+  },
+  {
+    "id": 50,
+    "title": "Clair Obscur: Expedition 33",
+    "year": 2025,
+    "genres": [
+      "RPG",
+      "Turn-Based"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 5",
+      "Xbox Series X/S"
+    ],
+    "developer": "Sandfall Interactive",
+    "publisher": "Kepler Interactive",
+    "rating": 92,
+    "description": "Un grupo de expedicionarios intenta detener a la Pintora, en un RPG por turnos con acciones en tiempo real."
+  }
+]</script>
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = (selector) => document.querySelector(selector);
+  const form = $('#filters');
+  const tiles = $('#tiles');
+  const countLine = $('#count');
+  const emptyMsg = $('#empty');
+  const errorMsg = $('#error');
+  const pager = $('#pager');
+  const prevBtn = $('#prev');
+  const nextBtn = $('#next');
+  const pageInfo = $('#pageinfo');
+  const detail = $('#detail');
+
+  let page = 1;
+  let searchTimer = null;
+  let searchSeq = 0;
+
+  // El color de la franja depende del primer género del juego
+  const FAMILIES = [
+    { test: /rpg/i, color: '#7a4fd6' },
+    { test: /action|adventure|stealth|horror/i, color: '#cf3a52' },
+    { test: /fps|fight|racing|shooter|sports/i, color: '#14917f' },
+    { test: /platform|metroidvania|puzzle/i, color: '#2f62dd' },
+    { test: /sandbox|survival|simulation|roguelike|exploration/i, color: '#3f8f4a' }
+  ];
+  function spineColor(game) {
+    const first = game.genres[0] || '';
+    const family = FAMILIES.find((f) => f.test.test(first));
+    return family ? family.color : '#6b7186';
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  // ---------- Cliente de la API ----------
+
+  // Desde http(s) se consulta el mismo servidor. Abierta como archivo, la página
+  // intenta primero el servidor local en el puerto 3000.
+  const API_BASE = '';
+  let simulated = !/^https?:$/.test(location.protocol); // abierta como archivo: datos incluidos
+  if (simulated) showMode();
+
+  // ---------- Servidor simulado (respaldo si no hay API) ----------
+  // Responde las mismas rutas que server.js con los datos de #games-data.
+  // Una prueba automática comprueba que esos datos coinciden con games.json.
+
+  const SAMPLE = JSON.parse($('#games-data').textContent);
+  const STATUS_TEXT = { 200: 'OK', 400: 'Bad Request', 404: 'Not Found' };
+
+  class SimError extends Error {
+    constructor(status, message) {
+      super(message);
+      this.status = status;
+    }
+  }
+
+  const norm = (value) =>
+    String(value).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+
+  function simInt(value, name, min, max) {
+    if (!/^-?\d+$/.test(value)) throw new SimError(400, `El parámetro '${name}' debe ser un número entero.`);
+    const n = Number(value);
+    if (n < min || n > max) {
+      const range = max === Infinity ? `mayor o igual a ${min}` : `estar entre ${min} y ${max}`;
+      throw new SimError(400, `El parámetro '${name}' debe ${range}.`);
+    }
+    return n;
+  }
+
+  function simNum(value, name, min, max) {
+    const n = Number(value);
+    if (value.trim() === '' || Number.isNaN(n) || n < min || n > max) {
+      throw new SimError(400, `El parámetro '${name}' debe ser un número entre ${min} y ${max}.`);
+    }
+    return n;
+  }
+
+  function simCount(field) {
+    const counts = new Map();
+    for (const game of SAMPLE) {
+      for (const v of [].concat(game[field])) counts.set(v, (counts.get(v) || 0) + 1);
+    }
+    return [...counts.entries()]
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  }
+
+  function simStats() {
+    const years = SAMPLE.map((g) => g.year);
+    const byDecade = {};
+    for (const g of SAMPLE) {
+      const decade = `${Math.floor(g.year / 10) * 10}s`;
+      byDecade[decade] = (byDecade[decade] || 0) + 1;
+    }
+    const average = SAMPLE.reduce((sum, g) => sum + g.rating, 0) / SAMPLE.length;
+    const best = SAMPLE.reduce((a, b) => (b.rating > a.rating ? b : a));
+    return {
+      data: {
+        total_games: SAMPLE.length,
+        oldest_year: Math.min(...years),
+        newest_year: Math.max(...years),
+        average_rating: Math.round(average * 10) / 10,
+        top_rated: { id: best.id, title: best.title, rating: best.rating },
+        games_by_decade: byDecade
+      }
+    };
+  }
+
+  function simList(params) {
+    const get = (name) => (params.has(name) ? params.get(name) : undefined);
+    const optInt = (name, min, max) => (get(name) === undefined ? null : simInt(get(name), name, min, max));
+
+    const page = get('page') === undefined ? 1 : simInt(get('page'), 'page', 1, 100000);
+    const limit = get('limit') === undefined ? 10 : simInt(get('limit'), 'limit', 1, 50);
+    const exactYear = optInt('year', 1950, 2100);
+    const from = optInt('year_from', 1950, 2100);
+    const to = optInt('year_to', 1950, 2100);
+    const minRating = get('min_rating') === undefined ? null : simNum(get('min_rating'), 'min_rating', 0, 100);
+
+    let sortField = null;
+    let sortDir = 1;
+    const sort = get('sort');
+    if (sort !== undefined) {
+      sortDir = sort.startsWith('-') ? -1 : 1;
+      sortField = sort.replace(/^-/, '');
+      if (!['title', 'year', 'rating'].includes(sortField)) {
+        throw new SimError(400, "El parámetro 'sort' debe ser uno de: title, year, rating (con '-' delante para orden descendente).");
+      }
+    }
+
+    const q = get('q');
+    const genre = get('genre');
+    const platform = get('platform');
+    const developer = get('developer');
+
+    let results = SAMPLE.filter((g) => {
+      if (q && !norm(`${g.title} ${g.description}`).includes(norm(q))) return false;
+      if (genre && !g.genres.some((x) => norm(x) === norm(genre))) return false;
+      if (platform && !g.platforms.some((x) => norm(x) === norm(platform))) return false;
+      if (developer && norm(g.developer) !== norm(developer)) return false;
+      if (exactYear !== null && g.year !== exactYear) return false;
+      if (from !== null && g.year < from) return false;
+      if (to !== null && g.year > to) return false;
+      if (minRating !== null && g.rating < minRating) return false;
+      return true;
+    });
+
+    if (sortField) {
+      results = [...results].sort((a, b) => {
+        const av = a[sortField];
+        const bv = b[sortField];
+        const cmp = typeof av === 'string' ? av.localeCompare(bv) : av - bv;
+        return cmp * sortDir || a.id - b.id;
+      });
+    }
+
+    const total = results.length;
+    const pages = Math.max(1, Math.ceil(total / limit));
+    const start = (page - 1) * limit;
+    return { data: results.slice(start, start + limit), meta: { total, page, limit, pages } };
+  }
+
+  function simulate(path) {
+    const url = new URL(path, 'http://simulado.local');
+    const route = url.pathname;
+    try {
+      let body;
+      if (route === '/api/games') {
+        body = simList(url.searchParams);
+      } else if (route === '/api/games/random') {
+        body = { data: SAMPLE[Math.floor(Math.random() * SAMPLE.length)] };
+      } else if (/^\/api\/games\/[^/]+$/.test(route)) {
+        const id = simInt(decodeURIComponent(route.split('/').pop()), 'id', 1, Infinity);
+        const game = SAMPLE.find((g) => g.id === id);
+        if (!game) throw new SimError(404, `No existe un juego con id ${id}.`);
+        body = { data: game };
+      } else if (route === '/api/genres') {
+        body = { data: simCount('genres') };
+      } else if (route === '/api/platforms') {
+        body = { data: simCount('platforms') };
+      } else if (route === '/api/developers') {
+        body = { data: simCount('developer') };
+      } else if (route === '/api/stats') {
+        body = simStats();
+      } else {
+        throw new SimError(404, `Ruta no encontrada: GET ${route}`);
+      }
+      return { status: 200, statusText: 'OK', body };
+    } catch (err) {
+      if (!(err instanceof SimError)) throw err;
+      return {
+        status: err.status,
+        statusText: STATUS_TEXT[err.status],
+        body: { error: { status: err.status, message: err.message } }
+      };
+    }
+  }
+
+  // Sin servidor (por ejemplo en GitHub Pages) la página usa sus datos incluidos
+  function showMode() {
+    $('.tests-link').hidden = true; // las pruebas necesitan el servidor real
+  }
+
+  // Intenta la API real; si no hay conexión, responde con el servidor simulado
+  async function api(path) {
+    let result = null;
+    let fromSimulation = false;
+
+    if (!simulated) {
+      // Si el servidor no contesta en 5 segundos se pasa al simulado
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 5000) : null;
+      try {
+        const res = await fetch(API_BASE + path, {
+          headers: { Accept: 'application/json' },
+          signal: controller ? controller.signal : undefined
+        });
+        result = { status: res.status, statusText: res.statusText || STATUS_TEXT[res.status] || '', body: await res.json() };
+        clearTimeout(timer);
+      } catch (err) {
+        clearTimeout(timer);
+        simulated = true;
+        showMode();
+      }
+    }
+    if (result === null) {
+      result = simulate(path);
+      fromSimulation = true;
+    }
+
+    if (result.status < 200 || result.status >= 300) {
+      throw new Error((result.body && result.body.error && result.body.error.message) || `La API respondió con el error ${result.status}.`);
+    }
+    return result.body;
+  }
+
+  function showError(message) {
+    errorMsg.textContent = message;
+    errorMsg.hidden = false;
+  }
+
+  // ---------- Carga inicial ----------
+
+  async function loadStats() {
+    const { data } = await api('/api/stats');
+    $('#summary').textContent =
+      `${data.total_games} juegos, de ${data.oldest_year} a ${data.newest_year}, ` +
+      `con rating promedio de ${data.average_rating.toLocaleString('es')}.`;
+  }
+
+  async function loadFilters() {
+    const [genres, platforms] = await Promise.all([api('/api/genres'), api('/api/platforms')]);
+    for (const [select, list] of [[$('#genre'), genres.data], [$('#platform'), platforms.data]]) {
+      for (const item of list) {
+        const option = el('option', '', `${item.name} (${item.count})`);
+        option.value = item.name;
+        select.append(option);
+      }
+    }
+  }
+
+  // ---------- Búsqueda y resultados ----------
+
+  function buildQuery() {
+    const params = new URLSearchParams();
+    for (const [key, value] of new FormData(form)) {
+      const text = String(value).trim();
+      if (text !== '') params.set(key, text);
+    }
+    params.set('page', String(page));
+    return params;
+  }
+
+  function buildTile(game) {
+    const item = el('li', 'tile');
+    item.style.setProperty('--spine', spineColor(game));
+
+    const head = el('div', 'tile__head');
+    const rating = el('span', 'tile__rating', String(game.rating));
+    rating.setAttribute('aria-label', `Rating ${game.rating}`);
+    head.append(el('h2', 'tile__title', game.title), rating);
+
+    const chips = el('ul', 'chips');
+    for (const genre of game.genres) chips.append(el('li', 'chip', genre));
+
+    const more = el('button', 'tile__more', 'Ver detalle');
+    more.type = 'button';
+    more.setAttribute('aria-label', `Ver detalle de ${game.title}`);
+    more.addEventListener('click', () => openDetail(game.id));
+
+    item.append(
+      head,
+      el('p', 'tile__by', `${game.year}, ${game.developer}`),
+      chips,
+      el('p', 'tile__platforms', game.platforms.join(', ')),
+      el('p', 'tile__desc', game.description),
+      more
+    );
+    return item;
+  }
+
+  function render(games, meta) {
+    tiles.replaceChildren(...games.map(buildTile));
+    emptyMsg.hidden = games.length > 0;
+    countLine.textContent = meta.total === 1 ? '1 juego encontrado.' : `${meta.total} juegos encontrados.`;
+    pager.hidden = meta.pages <= 1;
+    pageInfo.textContent = `Página ${meta.page} de ${meta.pages}`;
+    prevBtn.disabled = meta.page <= 1;
+    nextBtn.disabled = meta.page >= meta.pages;
+  }
+
+  async function search() {
+    const seq = ++searchSeq;
+    tiles.setAttribute('aria-busy', 'true');
+    try {
+      const { data, meta } = await api(`/api/games?${buildQuery()}`);
+      if (seq !== searchSeq) return; // llegó una respuesta más nueva
+      errorMsg.hidden = true;
+      render(data, meta);
+    } catch (err) {
+      if (seq !== searchSeq) return;
+      showError(err.message);
+    } finally {
+      if (seq === searchSeq) tiles.setAttribute('aria-busy', 'false');
+    }
+  }
+
+  // ---------- Detalle ----------
+
+  function openGame(game) {
+    $('#detail-title').textContent = game.title;
+    $('#detail-by').textContent = `${game.year}, ${game.developer}`;
+    const list = $('#detail-list');
+    list.replaceChildren();
+    const rows = [
+      ['Rating', String(game.rating)],
+      ['Géneros', game.genres.join(', ')],
+      ['Plataformas', game.platforms.join(', ')],
+      ['Desarrolladora', game.developer],
+      ['Distribuidora', game.publisher]
+    ];
+    for (const [term, value] of rows) list.append(el('dt', '', term), el('dd', '', value));
+    $('#detail-desc').textContent = game.description;
+    $('#detail-body').style.setProperty('--spine', spineColor(game));
+    if (typeof detail.showModal === 'function') {
+      if (!detail.open) detail.showModal();
+    } else {
+      detail.setAttribute('open', '');
+    }
+  }
+
+  // Se cierra con JavaScript y no con <form method="dialog">, porque algunas
+  // vistas previas bloquean los formularios y la ventana no se cerraría.
+  function closeDetail() {
+    if (typeof detail.close === 'function' && detail.open) detail.close();
+    else detail.removeAttribute('open');
+  }
+
+  detail.addEventListener('click', (event) => {
+    if (event.target.closest('[data-close]')) return closeDetail();
+    // Clic fuera de la ventana (en el fondo oscuro)
+    const box = detail.getBoundingClientRect();
+    const outside = event.clientX < box.left || event.clientX > box.right ||
+                    event.clientY < box.top || event.clientY > box.bottom;
+    if (outside && event.clientX !== 0 && event.clientY !== 0) closeDetail();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && detail.hasAttribute('open')) closeDetail();
+  });
+
+  async function openDetail(id) {
+    try {
+      const { data } = await api(`/api/games/${id}`);
+      openGame(data);
+    } catch (err) {
+      showError(err.message);
+    }
+  }
+
+  // ---------- Eventos ----------
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    clearTimeout(searchTimer);
+    page = 1;
+    search();
+  });
+
+  form.addEventListener('change', (event) => {
+    if (event.target.id === 'q') return; // el texto se busca mientras se escribe
+    page = 1;
+    search();
+  });
+
+  $('#q').addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      page = 1;
+      search();
+    }, 300);
+  });
+
+  // Ojo: ningún botón del formulario debe llamarse "reset", porque taparía form.reset()
+  $('#clear-filters').addEventListener('click', () => {
+    clearTimeout(searchTimer);
+    HTMLFormElement.prototype.reset.call(form);
+    page = 1;
+    search();
+  });
+
+  $('#random').addEventListener('click', async () => {
+    try {
+      const { data } = await api('/api/games/random');
+      openGame(data);
+    } catch (err) {
+      showError(err.message);
+    }
+  });
+
+  prevBtn.addEventListener('click', () => { page -= 1; search(); });
+  nextBtn.addEventListener('click', () => { page += 1; search(); });
+
+  (async function init() {
+    try {
+      await Promise.all([loadStats(), loadFilters()]);
+    } catch (err) {
+      showError(err.message);
+    }
+    await search();
+  })();
+})();
+</script>
+</body>
+</html>
