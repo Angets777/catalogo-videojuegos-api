@@ -152,7 +152,7 @@ app.get('/api/games', (req, res) => {
   }
 
   let results = games.filter((g) => {
-    if (q && !norm(`${g.title} ${g.description}`).includes(norm(q))) return false;
+    if (q && !norm(`${g.title} ${g.developer} ${g.publisher} ${g.description}`).includes(norm(q))) return false;
     if (genre && !g.genres.some((x) => norm(x) === norm(genre))) return false;
     if (platform && !g.platforms.some((x) => norm(x) === norm(platform))) return false;
     if (developer && norm(g.developer) !== norm(developer)) return false;

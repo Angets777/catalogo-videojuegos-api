@@ -147,6 +147,13 @@ test('casos límite: página enorme, parámetro repetido y tildes', async () => 
   assert.match(zero.body.error.message, /mayor o igual a 1/);
 });
 
+test('la búsqueda también encuentra por desarrolladora', async () => {
+  const { body } = await request('/api/games?q=valve&limit=50');
+  assert.ok(body.meta.total > 5);
+  assert.ok(body.data.some((g) => g.title === 'Portal 2'));
+  assert.ok(body.data.every((g) => /valve/i.test(`${g.title} ${g.developer} ${g.publisher} ${g.description}`)));
+});
+
 test('GET /api/games/:id devuelve el juego', async () => {
   const { status, body } = await request('/api/games/7');
   assert.equal(status, 200);
