@@ -72,23 +72,23 @@ test('GET /api/games devuelve la primera página con meta', async () => {
   assert.equal(body.data.length, 10);
   assert.equal(body.meta.page, 1);
   assert.equal(body.meta.limit, 10);
-  assert.equal(body.meta.total, 50);
-  assert.equal(body.meta.pages, 5);
+  const total = require('./games.json').length;
+  assert.equal(body.meta.total, total);
+  assert.equal(body.meta.pages, Math.ceil(total / 10));
 });
 
 test('paginación: la última página trae el resto', async () => {
-  const { body } = await request('/api/games?page=5&limit=12');
-  assert.equal(body.data.length, 2);
+  const total = require('./games.json').length;
+  const last = Math.ceil(total / 12);
+  const { body } = await request(`/api/games?page=${last}&limit=12`);
+  assert.equal(body.data.length, total - (last - 1) * 12);
 });
 
 test('filtra por género sin importar mayúsculas', async () => {
   const { body } = await request('/api/games?genre=metroidvania');
-  assert.deepEqual(body.data.map((g) => g.title).sort(), [
-    'Dead Cells',
-    'Hollow Knight',
-    'Ori and the Will of the Wisps',
-    'Super Metroid'
-  ]);
+  const titles = body.data.map((g) => g.title);
+  for (const t of ['Dead Cells', 'Hollow Knight', 'Ori and the Will of the Wisps', 'Super Metroid']) assert.ok(titles.includes(t), t);
+  assert.ok(body.data.every((g) => g.genres.some((x) => x.toLowerCase() === 'metroidvania')));
 });
 
 test('filtra por plataforma y rating mínimo', async () => {
@@ -102,13 +102,16 @@ test('filtra por plataforma y rating mínimo', async () => {
 
 test('filtra por desarrolladora y rango de años', async () => {
   const { body } = await request('/api/games?developer=fromsoftware&year_from=2015');
-  assert.deepEqual(body.data.map((g) => g.title).sort(), ['Bloodborne', 'Elden Ring', 'Sekiro: Shadows Die Twice']);
+  const titles = body.data.map((g) => g.title);
+  for (const t of ['Bloodborne', 'Elden Ring', 'Sekiro: Shadows Die Twice']) assert.ok(titles.includes(t), t);
+  assert.ok(body.data.every((g) => g.year >= 2015 && /fromsoftware/i.test(g.developer)));
 });
 
 test('búsqueda de texto', async () => {
   const { body } = await request('/api/games?q=witcher');
-  assert.equal(body.meta.total, 1);
-  assert.equal(body.data[0].title, 'The Witcher 3: Wild Hunt');
+  const titles = body.data.map((g) => g.title);
+  assert.ok(titles.includes('The Witcher 3: Wild Hunt'));
+  assert.ok(titles.every((t) => /witcher/i.test(t)));
 });
 
 test('ordena por rating descendente y por año ascendente', async () => {
@@ -138,7 +141,7 @@ test('casos límite: página enorme, parámetro repetido y tildes', async () => 
   assert.ok(repeated.body.data.every((g) => g.genres.includes('RPG')));
 
   const accents = await request('/api/games?q=' + encodeURIComponent('MITOLOGÍA'));
-  assert.deepEqual(accents.body.data.map((g) => g.title), ['God of War']);
+  assert.ok(accents.body.data.map((g) => g.title).includes('God of War'));
 
   const zero = await request('/api/games/0');
   assert.match(zero.body.error.message, /mayor o igual a 1/);
@@ -172,7 +175,7 @@ test('géneros, plataformas y desarrolladoras traen conteos', async () => {
 
 test('GET /api/stats resume el catálogo', async () => {
   const { body } = await request('/api/stats');
-  assert.equal(body.data.total_games, 50);
+  assert.equal(body.data.total_games, require('./games.json').length);
   assert.equal(body.data.oldest_year, 1991);
   assert.equal(body.data.newest_year, 2025);
 });

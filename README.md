@@ -1,6 +1,6 @@
 # Catálogo de videojuegos: API REST de consulta
 
-API REST de solo consulta (GET) sobre 50 videojuegos, con una página web que la consulta. Hecha con Node.js y Express.
+API REST de solo consulta (GET) sobre 1050 videojuegos, con una página web que la consulta. Hecha con Node.js y Express.
 
 - **Backend:** `server.js`, con los datos en `games.json`.
 - **Frontend:** `index.html`, que consulta la API con `fetch()`.
@@ -42,6 +42,11 @@ Cada juego muestra una portada ilustrada que la página dibuja según su género
 Si la imagen no carga, la página vuelve a mostrar la portada ilustrada. `image` también puede ser una lista de direcciones: se prueban en orden.
 
 38 de los 50 juegos usan la imagen oficial de su página en Steam. Los otros 12, que no están en Steam, intentan cargar la carátula de su artículo en Wikipedia. Las imágenes pertenecen a sus respectivos dueños y se enlazan desde esos sitios, sin copiarse al proyecto. Si alguna no carga, se muestra la portada ilustrada.
+
+## Origen de los datos
+
+- **Los primeros 50 juegos** (id 1 a 50) se escribieron a mano; su `rating` es una nota de referencia cercana a la de la crítica.
+- **Los otros 1000** (id 51 a 1050) son los juegos con más valoraciones de Steam del conjunto de datos [Steam Store Games](https://www.kaggle.com/datasets/nikdavis/steam-store-games) de Nik Davis (licencia CC BY 4.0, datos hasta mayo de 2019). Se quitaron programas que no son juegos, contenido sexual y juegos que ya estaban en el catálogo. Su `rating` es el porcentaje de reseñas positivas de los usuarios de Steam, su descripción se genera en español a partir de sus datos y llevan `"source": "steam"`.
 
 ## Despliegue
 
