@@ -31,6 +31,16 @@ Ejemplo: `/api/games?genre=rpg&sort=-rating&limit=5`
 
 Los errores responden con el código HTTP correspondiente (400, 404 o 405) y un JSON como `{ "error": { "status": 404, "message": "No existe un juego con id 9999." } }`.
 
+## Imágenes de los juegos
+
+Cada juego muestra una portada ilustrada que la página dibuja según su género, con las iniciales y el año. Para usar una imagen propia, agrega el campo `image` al juego en `games.json` con la dirección de la imagen y ejecuta `npm run sync`:
+
+```json
+"image": "https://ejemplo.com/portada.jpg"
+```
+
+Si la imagen no carga, la página vuelve a mostrar la portada ilustrada.
+
 ## Despliegue
 
 - **Render:** servicio web de Node con `npm install` y `npm start` (está en `render.yaml`). Ahí funcionan la API, la página y las pruebas.

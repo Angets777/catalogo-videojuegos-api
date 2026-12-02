@@ -127,6 +127,15 @@
     border-left: 8px solid var(--spine);
     border-radius: 4px;
   }
+  .cover {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--spine, #6b7186);
+    margin-bottom: 4px;
+  }
+  .cover svg, .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cover--wide { aspect-ratio: 16 / 7; margin: -22px -22px 16px; border-radius: 0; }
   .tile__head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
   .tile__title { margin: 0; font-size: 1.08rem; line-height: 1.2; font-weight: 680; }
   .tile__rating {
@@ -194,7 +203,8 @@
     line-height: 1;
     cursor: pointer;
   }
-  .detail__x:hover { background: rgba(29, 33, 53, 0.08); }
+  .detail__x { z-index: 1; background: rgba(243, 242, 247, 0.92); }
+  .detail__x:hover { background: #fff; }
   .detail__title { padding-right: 40px; margin: 0 0 2px; font-size: 1.5rem; line-height: 1.15; font-weight: 720; }
   .detail__by { margin: 0 0 14px; color: var(--ink-soft); }
   .detail__list { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 14px; }
@@ -285,6 +295,7 @@
 
 <dialog id="detail" class="detail" aria-labelledby="detail-title">
   <div id="detail-body" class="detail__body">
+    <div id="detail-cover"></div>
     <button class="detail__x" type="button" data-close aria-label="Cerrar">✕</button>
     <h2 id="detail-title" class="detail__title"></h2>
     <p id="detail-by" class="detail__by"></p>
@@ -1215,6 +1226,111 @@
     return family ? family.color : '#6b7186';
   }
 
+  // ---------- Portadas ----------
+  // Si un juego trae "image" en games.json se muestra esa imagen. Si no la trae,
+  // o si no carga, se dibuja una portada original según su género (no usa carátulas oficiales).
+
+  function seeded(seed) {
+    let s = (seed * 7919) % 233280;
+    return () => {
+      s = (s * 9301 + 49297) % 233280;
+      return s / 233280;
+    };
+  }
+
+  function initials(title) {
+    const words = title
+      .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+      .split(/\s+/)
+      .filter((w) => w.length > 1 && !/^(the|of|and|de|la|el)$/i.test(w));
+    if (!words.length) return title.slice(0, 2).toUpperCase();
+    return (words[0][0] + (words[1] ? words[1][0] : '')).toUpperCase();
+  }
+
+  function coverPattern(kind, r) {
+    const W = 320, H = 180;
+    let out = '';
+    const f = (n) => n.toFixed(1);
+    if (kind === 0) { // RPG: rombos
+      const step = 34 + r() * 16;
+      for (let y = -step; y < H + step; y += step) {
+        for (let x = -step; x < W + step; x += step) {
+          const ox = (Math.round(y / step) % 2) * step / 2;
+          const s = step * (0.18 + r() * 0.3);
+          out += `<rect x="${f(x + ox - s / 2)}" y="${f(y - s / 2)}" width="${f(s)}" height="${f(s)}" transform="rotate(45 ${f(x + ox)} ${f(y)})" fill="#fff" opacity="${f(0.08 + r() * 0.22)}"/>`;
+        }
+      }
+    } else if (kind === 1) { // Acción y aventura: franjas diagonales
+      let x = -H;
+      while (x < W + H) {
+        const w = 6 + r() * 30;
+        out += `<polygon points="${f(x)},${H} ${f(x + w)},${H} ${f(x + w + H)},0 ${f(x + H)},0" fill="#fff" opacity="${f(0.06 + r() * 0.24)}"/>`;
+        x += w + 8 + r() * 26;
+      }
+    } else if (kind === 2) { // Disparos, lucha, carreras, deportes: anillos y mira
+      const cx = 170 + r() * 110, cy = 30 + r() * 100;
+      for (let rad = 14; rad < 260; rad += 16 + r() * 14) {
+        out += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(rad)}" fill="none" stroke="#fff" stroke-width="${f(2 + r() * 6)}" opacity="${f(0.1 + r() * 0.22)}"/>`;
+      }
+      out += `<path d="M${f(cx)} 0V${H}M0 ${f(cy)}H${W}" stroke="#fff" stroke-width="2" opacity="0.35"/>`;
+    } else if (kind === 3) { // Plataformas y puzles: bloques en escalera
+      const size = 22 + r() * 10;
+      for (let col = 0; col * size < W; col++) {
+        const height = Math.max(1, Math.round(1 + col * 0.45 + r() * 2.2));
+        for (let row = 0; row < height && row * size < H; row++) {
+          out += `<rect x="${f(col * size + 1.5)}" y="${f(H - (row + 1) * size + 1.5)}" width="${f(size - 3)}" height="${f(size - 3)}" rx="3" fill="#fff" opacity="${f(0.08 + r() * 0.2)}"/>`;
+        }
+      }
+    } else if (kind === 4) { // Simulación, supervivencia, exploración: colinas
+      for (let i = 0; i < 5; i++) {
+        const base = 70 + i * 24 + r() * 10;
+        const p1 = base - 30 - r() * 40, p2 = base - 20 - r() * 40;
+        out += `<path d="M0 ${f(base)} Q ${f(60 + r() * 60)} ${f(p1)} ${f(160)} ${f(base)} T ${W} ${f(base - 10 + r() * 20)} V ${H} H 0 Z" fill="#fff" opacity="${f(0.07 + i * 0.04)}"/>`;
+      }
+      out += `<circle cx="${f(220 + r() * 70)}" cy="${f(30 + r() * 20)}" r="${f(12 + r() * 8)}" fill="#fff" opacity="0.4"/>`;
+    } else { // Otros: puntos
+      for (let y = 12; y < H; y += 22) {
+        for (let x = 12; x < W; x += 22) {
+          out += `<circle cx="${x}" cy="${y}" r="${f(1.5 + r() * 4)}" fill="#fff" opacity="${f(0.1 + r() * 0.25)}"/>`;
+        }
+      }
+    }
+    return out;
+  }
+
+  function coverSVG(game) {
+    const first = game.genres[0] || '';
+    const kind = FAMILIES.findIndex((fam) => fam.test.test(first));
+    const color = spineColor(game);
+    const gid = `g${game.id}`;
+    const text = initials(game.title).replace(/[<>&"]/g, '');
+    return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0.45" stop-color="#141a2e" stop-opacity="0"/><stop offset="1" stop-color="#141a2e" stop-opacity="0.6"/></linearGradient></defs>
+      <rect width="320" height="180" fill="${color}"/>
+      ${coverPattern(kind, seeded(game.id))}
+      <rect width="320" height="180" fill="url(#${gid})"/>
+      <text x="16" y="152" fill="#fff" font-size="54" font-weight="800" letter-spacing="-2" style="font-family: inherit">${text}</text>
+      <text x="18" y="44" fill="#fff" font-size="16" font-weight="600" opacity="0.85" style="font-family: inherit">${game.year}</text>
+    </svg>`;
+  }
+
+  function buildCover(game, className) {
+    const box = el('div', className);
+    const drawn = () => { box.innerHTML = coverSVG(game); };
+    if (game.image) {
+      const img = document.createElement('img');
+      img.src = game.image;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', drawn, { once: true });
+      box.append(img);
+    } else {
+      drawn();
+    }
+    return box;
+  }
+
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -1479,6 +1595,7 @@
     more.addEventListener('click', () => openDetail(game.id));
 
     item.append(
+      buildCover(game, 'cover'),
       head,
       el('p', 'tile__by', `${game.year}, ${game.developer}`),
       chips,
@@ -1531,6 +1648,7 @@
     ];
     for (const [term, value] of rows) list.append(el('dt', '', term), el('dd', '', value));
     $('#detail-desc').textContent = game.description;
+    $('#detail-cover').replaceWith(Object.assign(buildCover(game, 'cover cover--wide'), { id: 'detail-cover' }));
     $('#detail-body').style.setProperty('--spine', spineColor(game));
     if (typeof detail.showModal === 'function') {
       if (!detail.open) detail.showModal();
