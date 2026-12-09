@@ -18,8 +18,11 @@ npm test       # 29 pruebas automáticas
 
 | Ruta | Descripción |
 | --- | --- |
-| `GET /api/games` | Lista con filtros (`q`, `genre`, `platform`, `developer`, `year`, `year_from`, `year_to`, `min_rating`), orden (`sort`) y paginación (`page`, `limit`) |
+| `GET /api/games` | Lista con filtros (`q`, `genre`, `platform`, `developer`, `company`, `series`, `year`, `year_from`, `year_to`, `min_rating`), orden (`sort`) y paginación (`page`, `limit`) |
 | `GET /api/games/:id` | Un juego |
+| `GET /api/games/:id/media` | Capturas, tráiler y precio en Steam (consultados en vivo) o capturas de la eShop de Switch |
+| `GET /api/series` | Sagas con cantidad de juegos y años |
+| `GET /api/series/:slug` | Una saga (`zelda`, `final-fantasy`...); sus juegos con `/api/games?series=zelda` |
 | `GET /api/games/random` | Un juego al azar |
 | `GET /api/genres` | Géneros con cantidad de juegos |
 | `GET /api/platforms` | Plataformas con cantidad de juegos |
@@ -30,6 +33,17 @@ npm test       # 29 pruebas automáticas
 Ejemplo: `/api/games?genre=rpg&sort=-rating&limit=5`
 
 Los errores responden con el código HTTP correspondiente (400, 404 o 405) y un JSON como `{ "error": { "status": 404, "message": "No existe un juego con id 999999." } }`.
+
+## Notas
+
+- La lista de Metacritic no dice la plataforma: la nota se deja solo en la versión cuya fecha de lanzamiento coincide (según VGChartz) y, si empatan, en la de mejor crítica.
+- Famitsu solo se muestra en las plataformas que la revista calificó.
+- Las fichas repetidas (mismo título y misma plataforma) se unieron en una.
+- Para ordenar, cada nota se mezcla con una nota neutral de 75 según cuántas reseñas tenga detrás.
+
+## Mi colección
+
+Los botones «Quiero jugarlo», «Lo he jugado» y «Favorito» guardan los juegos en el navegador (`localStorage`), sin cuentas.
 
 ## Imágenes de los juegos
 

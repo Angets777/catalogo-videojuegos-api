@@ -139,7 +139,7 @@ html { scrollbar-color: var(--panel-3) var(--bg); scrollbar-width: thin; }
 .logo__mark { transition: transform 0.3s var(--ease); }
 .nav__links { display: flex; gap: 4px; }
 .nav__links a {
-  position: relative; padding: 8px 14px; border-radius: 999px;
+  position: relative; white-space: nowrap; padding: 8px 14px; border-radius: 999px;
   color: var(--text-2); font-weight: 560; font-size: 15px; transition: color 0.2s, background 0.2s;
 }
 .nav__links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
@@ -162,6 +162,10 @@ kbd {
   font: 600 12px/1 var(--font); color: var(--text-2);
 }
 .nav__menu { display: none; }
+.nav__links .nav__coll { display: none; }
+.coll-btn { position: relative; }
+.coll-btn .badge { position: absolute; top: -5px; right: -6px; margin: 0; min-width: 19px; height: 19px; font-size: 11px; box-shadow: 0 0 0 2px var(--bg); }
+.coll-btn[aria-current="page"] { border-color: var(--accent); color: var(--accent); }
 
 /* ---------- Vistas ---------- */
 .view { animation: view-in 0.45s var(--ease) backwards; } /* backwards: al terminar no deja transform (rompería position: fixed) */
@@ -538,8 +542,9 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
   .nav__menu { display: inline-grid; }
   .nav.is-open .nav__links {
     display: grid; position: absolute; top: var(--nav-h); left: 0; right: 0; padding: 10px var(--pad) 18px;
-    background: rgba(10, 14, 28, 0.97); border-bottom: 1px solid var(--line);
+    background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
   }
+  .nav.is-open .nav__links .nav__coll { display: block; }
   .nav.is-open .nav__links a { padding: 14px 4px; font-size: 17px; border-radius: 0; }
   .nav.is-open .nav__links a + a { border-top: 1px solid var(--line); }
   .nav.is-open .nav__links a[aria-current="page"]::after { display: none; }
@@ -568,6 +573,10 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
   :root { --nav-h: 60px; }
   .searchbox { width: 42px; padding: 0; justify-content: center; }
   .searchbox span, .searchbox kbd { display: none; }
+  .coll-btn { display: none; }
+  .nav__tools { gap: 8px; }
+  .shelf__head { flex-wrap: wrap; align-items: flex-start; gap: 10px; }
+  .shelf__head > div:first-child { flex: 1 1 100%; }
   .hero { min-height: 620px; }
   .hero__inner { padding-bottom: 36px; }
   .hero__media img { object-position: 62% 30%; }
@@ -615,6 +624,146 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
+/* ---------- Colección ---------- */
+.badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: 4px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; vertical-align: 1px; }
+.cardw { position: relative; min-width: 0; }
+.card__save {
+  position: absolute; top: 8px; right: 8px; z-index: 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
+  border: 0; background: rgba(10, 14, 28, 0.66); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff;
+  opacity: 0; transform: translateY(-4px); transition: opacity 0.2s, transform 0.25s var(--ease), background 0.2s;
+}
+.card__save svg { width: 18px; height: 18px; }
+.cardw:hover .card__save, .card__save:focus-visible, .card__save[aria-pressed="true"] { opacity: 1; transform: none; }
+.cardw:hover .card__save { transform: translateY(-4px); }
+.card__save:hover { background: rgba(10, 14, 28, 0.9); }
+.card__save[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.card__save[aria-pressed="true"] svg { fill: currentColor; }
+.cardw:hover .card .cover { transform: translateY(-4px); box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.2); }
+@media (hover: none) { .card__save { opacity: 1; transform: none; } }
+.mylist { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.mylist__btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px 0 13px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: rgba(20, 26, 51, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font-weight: 650; font-size: 14.5px; transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease);
+}
+.mylist__btn svg { width: 18px; height: 18px; }
+.mylist__btn:hover { border-color: rgba(200, 210, 255, 0.36); background: rgba(36, 44, 85, 0.7); }
+.mylist__btn:active { transform: scale(0.96); }
+.mylist__btn[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.mylist__btn--fav[aria-pressed="true"] { background: #ff5f7a; border-color: #ff5f7a; color: #fff; }
+.mylist__btn[aria-pressed="true"] svg { fill: currentColor; }
+.mylist__btn--played[aria-pressed="true"] svg { fill: none; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.tab { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--text-2); font-weight: 650; }
+.tab svg { width: 17px; height: 17px; }
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.tab__n { font-variant-numeric: tabular-nums; opacity: 0.7; }
+.toast {
+  position: fixed; left: 50%; bottom: 26px; z-index: 120; max-width: min(520px, calc(100vw - 32px)); padding: 13px 20px; border-radius: 14px;
+  background: var(--text); color: var(--bg); font-weight: 650; font-size: 14.5px; box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.7);
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.3s var(--ease);
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Notas explicadas ---------- */
+.how { margin-top: 14px; max-width: 640px; }
+.how summary { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; list-style: none; color: var(--text-2); font-size: 14px; font-weight: 600; }
+.how summary::-webkit-details-marker { display: none; }
+.how summary svg { width: 16px; height: 16px; }
+.how summary:hover { color: var(--text); }
+.how__body { margin-top: 12px; padding: 16px 18px; border-radius: 14px; background: rgba(20, 26, 51, 0.75); box-shadow: inset 0 0 0 1px var(--line); color: var(--text-2); font-size: 14.5px; line-height: 1.6; }
+.how__body p + p { margin-top: 8px; }
+.how__body b { color: var(--text); }
+.how__body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.co-link { color: var(--text); font-weight: 650; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; transition: text-decoration-color 0.2s, color 0.2s; }
+.co-link:hover { color: var(--accent); text-decoration-color: currentColor; }
+.tag--saga { background: rgba(255, 197, 51, 0.14); border-color: rgba(255, 197, 51, 0.4); color: var(--accent-2); }
+a.tag--saga:hover { background: rgba(255, 197, 51, 0.24); }
+
+/* ---------- Precio ---------- */
+.price { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.price__label { color: var(--text-2); font-size: 14px; }
+.price__off { padding: 3px 8px; border-radius: 6px; background: var(--good); color: #0b0f1d; font-weight: 800; font-size: 14px; }
+.price__was { color: var(--text-3); font-size: 15px; }
+.price__now { font-stretch: 112%; font-weight: 800; font-size: 22px; font-variant-numeric: tabular-nums; }
+
+/* ---------- Imágenes y videos ---------- */
+.gp__media { margin-top: clamp(40px, 5vw, 64px); }
+.gp__media .shelf__head { align-items: center; }
+.media__strip { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(250px, 27vw, 380px); grid-auto-rows: clamp(140px, 15.2vw, 214px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: thin; }
+.media__item { position: relative; display: block; padding: 0; border: 0; height: 100%; border-radius: var(--r); overflow: hidden; background: var(--panel); scroll-snap-align: start; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.media__item img, .media__item video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s var(--ease); }
+button.media__item { cursor: zoom-in; }
+.media__item:hover img { transform: scale(1.04); }
+.media__item--video { grid-column: span 2; }
+.media__play { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.3); }
+.media__play svg { width: 64px; height: 64px; padding: 18px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); }
+.lightbox { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(5, 7, 16, 0.94); color: var(--text); }
+.lightbox[open] { display: grid; grid-template-rows: 1fr auto; place-items: center; }
+.lightbox::backdrop { background: rgba(5, 7, 16, 0.6); }
+.lightbox img { max-width: 94vw; max-height: calc(100vh - 110px); border-radius: 10px; object-fit: contain; }
+.lightbox__bar { display: flex; align-items: center; gap: 14px; padding: 18px; font-variant-numeric: tabular-nums; color: var(--text-2); }
+
+/* ---------- Sagas ---------- */
+.sagas { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.saga { position: relative; display: block; border-radius: var(--r); overflow: hidden; isolation: isolate; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); transition: transform 0.35s var(--ease), box-shadow 0.35s; }
+.saga .cover { aspect-ratio: 16 / 10; }
+.saga .cover__fallback b { display: none; }
+.saga::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 14, 28, 0) 30%, rgba(10, 14, 28, 0.92) 100%); pointer-events: none; }
+.saga__info { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 16px 18px; }
+.saga__name { font-stretch: 118%; font-weight: 850; font-size: 21px; line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); }
+.saga__meta { margin-top: 6px; color: #cfd5f2; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.saga:hover { transform: translateY(-4px); box-shadow: 0 20px 36px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.22); }
+.saga:hover .cover__img { transform: scale(1.05); }
+.shelf__row--sagas { --cols: 4; }
+.pagehero { position: relative; margin-top: calc(-1 * var(--nav-h)); min-height: 440px; display: flex; align-items: flex-end; isolation: isolate; overflow: hidden; }
+.pagehero__media { position: absolute; inset: 0; z-index: -2; background: var(--bg-2); }
+.pagehero__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: 0; transition: opacity 0.8s; }
+.pagehero__media img.is-on { opacity: 0.6; }
+.pagehero__media img.is-blur { filter: blur(36px) saturate(1.3); transform: scale(1.25); }
+.pagehero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--bg) 0%, rgba(10, 14, 28, 0.6) 45%, rgba(10, 14, 28, 0.55) 100%); }
+.pagehero__inner { width: 100%; padding-top: calc(var(--nav-h) + 60px); padding-bottom: 36px; }
+.stats { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 22px; }
+.stats div { display: grid; }
+.stats b { font-stretch: 115%; font-weight: 800; font-size: 26px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stats span { color: var(--text-2); font-size: 14px; }
+.timeline { position: relative; display: grid; gap: 4px; }
+.timeline::before { content: ""; position: absolute; left: 86px; top: 10px; bottom: 10px; width: 2px; background: var(--line-2); }
+.timeline__year { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 32px; align-items: start; padding: 10px 0; }
+.timeline__label { position: relative; font-size: 22px; color: var(--text-2); text-align: right; padding-top: 18px; font-variant-numeric: tabular-nums; }
+.timeline__label::after { content: ""; position: absolute; right: -21px; top: 26px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+.timeline__games { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
+.tl-game { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 8px 12px 8px 8px; border-radius: var(--r); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); transition: background 0.2s, transform 0.25s var(--ease); }
+.tl-game:hover { background: var(--panel-2); transform: translateX(3px); }
+.tl-game .cover { border-radius: 8px; }
+.tl-game__title { font-weight: 700; font-size: 15px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tl-game__meta { margin-top: 3px; color: var(--text-3); font-size: 13px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+@media (max-width: 1200px) and (min-width: 721px) {
+  .nav__links a { padding: 8px 10px; font-size: 14.5px; }
+  .nav__links a[aria-current="page"]::after { left: 10px; right: 10px; }
+  .searchbox { width: clamp(180px, 20vw, 300px); }
+}
+@media (max-width: 720px) {
+  .shelf__row--sagas { --cols: 1.4; grid-auto-columns: calc((100% - 14px) / 1.4); }
+  .sagas { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .saga__name { font-size: 16px; }
+  .saga__info { padding: 12px; }
+  .media__strip { grid-auto-columns: 82vw; grid-auto-rows: 46vw; }
+  .media__item--video { grid-column: span 1; }
+  .timeline::before { left: 4px; }
+  .timeline__year { grid-template-columns: 1fr; gap: 10px; padding-left: 26px; }
+  .timeline__label { text-align: left; padding-top: 0; }
+  .timeline__label::after { left: -27px; right: auto; top: 6px; }
+  .timeline__games { grid-template-columns: 1fr; }
+  .tl-game { grid-template-columns: 96px minmax(0, 1fr) auto; }
+  .stats { gap: 12px 26px; }
+  .stats b { font-size: 21px; }
+  .pagehero { min-height: 360px; }
+  .mylist__btn { height: 40px; padding: 0 14px 0 11px; font-size: 14px; }
+}
+
 </style>
 </head>
 <body class="on-home">
@@ -633,7 +782,9 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
       <a href="#/" data-nav="home">Inicio</a>
       <a href="#/explorar" data-nav="explorar">Explorar</a>
       <a href="#/consolas" data-nav="consolas">Consolas</a>
+      <a href="#/sagas" data-nav="sagas">Sagas</a>
       <a href="#/top" data-nav="top">Los 100 mejores</a>
+      <a href="#/coleccion" data-nav="coleccion" class="nav__coll">Mi colección <span class="badge coll-count" hidden>0</span></a>
     </nav>
     <div class="nav__tools">
       <button class="searchbox" id="open-search" type="button" aria-label="Buscar juegos (atajo: tecla /)">
@@ -641,6 +792,10 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
         <span>Busca un juego, saga o siglas</span>
         <kbd>/</kbd>
       </button>
+      <a class="icon-btn coll-btn" href="#/coleccion" data-nav="coleccion" title="Mi colección" aria-label="Mi colección">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3.5h12a.5.5 0 0 1 .5.5v16.2a.3.3 0 0 1-.5.2L12 16l-6 4.4a.3.3 0 0 1-.5-.2V4a.5.5 0 0 1 .5-.5z"/></svg>
+        <span class="badge coll-count" hidden>0</span>
+      </a>
       <button class="icon-btn" id="random" type="button" title="Juego al azar" aria-label="Juego al azar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg>
       </button>
@@ -664,6 +819,8 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
         <li><a href="#/top">Los 100 mejores</a></li>
         <li><a href="#/explorar?sort=-year">Lo más reciente</a></li>
         <li><a href="#/consolas">Todas las consolas</a></li>
+        <li><a href="#/sagas">Sagas</a></li>
+        <li><a href="#/coleccion">Mi colección</a></li>
         <li><a href="#/explorar?sort=-reviews">Lo más popular en Steam</a></li>
       </ul>
     </div>
@@ -695,6 +852,18 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 <button class="icon-btn to-top" id="to-top" type="button" aria-label="Volver arriba">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>
 </button>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<dialog id="lightbox" class="lightbox" aria-label="Capturas del juego">
+  <img id="lb-img" alt="">
+  <div class="lightbox__bar">
+    <button class="icon-btn" id="lb-prev" type="button" aria-label="Captura anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+    <span id="lb-count"></span>
+    <button class="icon-btn" id="lb-next" type="button" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button class="icon-btn" id="lb-close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+  </div>
+</dialog>
 
 <dialog id="palette" class="palette" aria-label="Buscar juegos">
   <div class="palette__field">
@@ -1864,11 +2033,6 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
         "max": 100
       },
       {
-        "src": "Metacritic",
-        "v": 85,
-        "max": 100
-      },
-      {
         "src": "VGChartz",
         "v": 9.7,
         "max": 10
@@ -1997,11 +2161,6 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
     "ratings": [
       {
         "src": "Crítica",
-        "v": 92,
-        "max": 100
-      },
-      {
-        "src": "Metacritic",
         "v": 92,
         "max": 100
       },
@@ -2218,11 +2377,6 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
         "max": 100
       },
       {
-        "src": "Metacritic",
-        "v": 93,
-        "max": 100
-      },
-      {
         "src": "VGChartz",
         "v": 9.6,
         "max": 10
@@ -2258,11 +2412,6 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
       {
         "src": "Crítica",
         "v": 89,
-        "max": 100
-      },
-      {
-        "src": "Metacritic",
-        "v": 86,
         "max": 100
       }
     ]
@@ -2798,6 +2947,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 ]</script>
 
 <script src="search.js"></script>
+<script src="series.js"></script>
 <script>
 (() => {
   'use strict';
@@ -2835,6 +2985,11 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
     filter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
+    save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3.5h12a.5.5 0 0 1 .5.5v16.2a.3.3 0 0 1-.5.2L12 16l-6 4.4a.3.3 0 0 1-.5-.2V4a.5.5 0 0 1 .5-.5z"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16 9.6"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9-9.4C2 7.3 4.2 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8 3.1 0 5.3 2.8 4.3 6.1C19.5 15.4 12 20 12 20z"/></svg>',
+    yt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
     play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
   };
   const icon = (name) => h('span', { html: ICON[name], style: { display: 'contents' } });
@@ -2998,6 +3153,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
     return list;
   };
   const SEARCH = window.GameSearch;
+  const SERIES_LIB = window.GameSeries || { LIST: [], bySlug: new Map(), seriesOf: () => null, inSeries: () => false };
   const simIndex = new WeakMap();
   let SAMPLE = withImages(JSON.parse($('#games-data').textContent));
   let simulated = !/^https?:$/.test(location.protocol);
@@ -3051,11 +3207,14 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
       sortField = sort.replace(/^-/, '');
       if (!['title', 'year', 'rating', 'reviews'].includes(sortField)) throw new SimError(400, "El parámetro 'sort' no es válido.");
     }
-    const [q, genre, platform, developer] = ['q', 'genre', 'platform', 'developer'].map(get);
+    const [q, genre, platform, developer, company, series] = ['q', 'genre', 'platform', 'developer', 'company', 'series'].map(get);
+    if (series && !SERIES_LIB.bySlug.has(series)) throw new SimError(400, `No existe la saga '${series}'.`);
     let results = SAMPLE.filter((g) => {
       if (genre && !g.genres.some((x) => norm(x) === norm(genre))) return false;
       if (platform && !g.platforms.some((x) => norm(x) === norm(platform))) return false;
       if (developer && norm(g.developer) !== norm(developer)) return false;
+      if (company && norm(g.developer) !== norm(company) && norm(g.publisher) !== norm(company)) return false;
+      if (series && !SERIES_LIB.inSeries(g.title, series)) return false;
       if (exactYear !== null && g.year !== exactYear) return false;
       if (from !== null && (g.year === null || g.year < from)) return false;
       if (to !== null && (g.year === null || g.year > to)) return false;
@@ -3086,6 +3245,15 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
     const pages = Math.max(1, Math.ceil(total / limit));
     return { data: results.slice((page - 1) * limit, page * limit), meta: { total, page, limit, pages } };
   }
+  function simSeries() {
+    return SERIES_LIB.LIST.map((x) => {
+      const list = SAMPLE.filter((g) => SERIES_LIB.inSeries(g.title, x.slug));
+      const years = list.map((g) => g.year).filter(Boolean);
+      const best = list.filter(hasRating).sort((a, b) => simScore(b) - simScore(a))[0] || null;
+      return { slug: x.slug, name: x.name, count: list.length, first_year: years.length ? Math.min(...years) : null, last_year: years.length ? Math.max(...years) : null,
+        platforms: new Set(list.flatMap((g) => g.platforms)).size, top_game: best };
+    }).filter((x) => x.count).sort((a, b) => b.count - a.count);
+  }
   function simulate(path) {
     const url = new URL(path, 'http://simulado.local');
     const route = url.pathname;
@@ -3093,7 +3261,16 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
       let body;
       if (route === '/api/games') body = simList(url.searchParams);
       else if (route === '/api/games/random') body = { data: SAMPLE[Math.floor(Math.random() * SAMPLE.length)] };
-      else if (/^\/api\/games\/[^/]+$/.test(route)) {
+      else if (/^\/api\/games\/\d+\/media$/.test(route)) {
+        const game = SAMPLE.find((g) => g.id === Number(route.split('/')[3]));
+        if (!game) throw new SimError(404, 'No existe ese juego.');
+        body = { data: { screenshots: [], videos: [], price: null, source: null, trailer_search: `https://www.youtube.com/results?search_query=${encodeURIComponent(game.title + ' trailer')}` } };
+      } else if (route === '/api/series') body = { data: simSeries() };
+      else if (/^\/api\/series\/[^/]+$/.test(route)) {
+        const one = simSeries().find((x) => x.slug === decodeURIComponent(route.split('/').pop()));
+        if (!one) throw new SimError(404, 'No existe esa saga.');
+        body = { data: one };
+      } else if (/^\/api\/games\/[^/]+$/.test(route)) {
         const id = simInt(decodeURIComponent(route.split('/').pop()), 'id', 1, Infinity);
         const game = SAMPLE.find((g) => g.id === id);
         if (!game) throw new SimError(404, `No existe un juego con id ${id}.`);
@@ -3145,14 +3322,72 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
     return p.toString();
   };
 
+  // ---------- Mi colección (se guarda en este navegador) ----------
+  const LIST_KEY = 'jetaxx.coleccion.v1';
+  const LISTS = {
+    want: { label: 'Quiero jugarlo', tab: 'Quiero jugar', icon: 'save', empty: 'Guarda aquí los juegos que te llamen la atención con el botón «Quiero jugarlo» de cada ficha o el marcador de las tarjetas.' },
+    played: { label: 'Lo he jugado', tab: 'Jugados', icon: 'check', empty: 'Marca «Lo he jugado» en la ficha de cada juego que ya terminaste o probaste.' },
+    fav: { label: 'Favorito', tab: 'Favoritos', icon: 'heart', empty: 'Pulsa el corazón en la ficha de tus juegos preferidos.' }
+  };
+  function loadLists() {
+    try {
+      const v = JSON.parse(localStorage.getItem(LIST_KEY) || 'null');
+      if (v && typeof v === 'object') return { want: v.want || {}, played: v.played || {}, fav: v.fav || {} };
+    } catch (e) { /* almacenamiento no disponible */ }
+    return { want: {}, played: {}, fav: {} };
+  }
+  let lists = loadLists();
+  const snap = (g) => ({
+    id: g.id, title: g.title, year: g.year, platforms: g.platforms, genres: g.genres, image: [].concat(g.image || []).slice(0, 6),
+    steam_appid: g.steam_appid, rating: g.rating, source: g.source, rating_source: g.rating_source, at: Date.now()
+  });
+  const inList = (name, id) => !!lists[name][id];
+  const collectionSize = () => new Set(Object.keys(LISTS).flatMap((k) => Object.keys(lists[k]))).size;
+  function saveLists() {
+    try { localStorage.setItem(LIST_KEY, JSON.stringify(lists)); } catch (e) { /* modo privado */ }
+    refreshListUI();
+  }
+  function toggleList(name, g) {
+    if (inList(name, g.id)) delete lists[name][g.id];
+    else {
+      lists[name][g.id] = snap(g);
+      if (name === 'played') delete lists.want[g.id]; // si ya lo jugaste, sale de pendientes
+    }
+    saveLists();
+    toast(inList(name, g.id) ? `«${g.title}» guardado en ${LISTS[name].tab}` : `«${g.title}» quitado de ${LISTS[name].tab}`);
+  }
+  function refreshListUI() {
+    document.querySelectorAll('[data-list]').forEach((b) => {
+      const on = inList(b.dataset.list, b.dataset.id);
+      b.setAttribute('aria-pressed', String(on));
+      const t = b.querySelector('.lbl');
+      if (t && b.dataset.on) t.textContent = on ? b.dataset.on : b.dataset.off;
+    });
+    if (current && current.onShow && current.node.isConnected) current.onShow();
+    const n = collectionSize();
+    document.querySelectorAll('.coll-count').forEach((b) => { b.textContent = String(n); b.hidden = !n; });
+  }
+  window.addEventListener('storage', (e) => { if (e.key === LIST_KEY) { lists = loadLists(); refreshListUI(); } });
+  let toastTimer = null;
+  function toast(text) {
+    const t = $('#toast');
+    t.textContent = text;
+    t.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('is-on'), 2600);
+  }
+
   // ---------- Piezas ----------
   function card(g) {
     const meta = [g.year, platLine(g)].filter(Boolean).join(', ');
-    return h('a', { class: 'card', href: `#/juego/${g.id}`, 'aria-label': `${g.title}${g.year ? `, ${g.year}` : ''}` },
+    const link = h('a', { class: 'card', href: `#/juego/${g.id}`, 'aria-label': `${g.title}${g.year ? `, ${g.year}` : ''}` },
       cover(g, 'card'),
       h('div', { class: 'card__body' },
         h('div', null, h('h3', { class: 'card__title' }, g.title), h('p', { class: 'card__meta' }, meta)),
         scoreEl(g, 'score--sm')));
+    const save = h('button', { class: 'card__save', type: 'button', 'data-list': 'want', 'data-id': String(g.id), 'aria-pressed': String(inList('want', g.id)),
+      'aria-label': `Quiero jugar ${g.title}`, title: 'Quiero jugarlo', html: ICON.save, onclick: () => toggleList('want', g) });
+    return h('div', { class: 'cardw' }, link, save);
   }
   const skelCard = () => h('div', { class: 'card skel', 'aria-hidden': 'true' }, h('div', { class: 'cover' }), h('div', { class: 'skel__line' }), h('div', { class: 'skel__line' }));
   const notice = (title, text, action) => h('div', { class: 'notice' }, h('b', null, title), text, action || null);
@@ -3327,6 +3562,17 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
           h('a', { class: 'link-more', href: '#/consolas' }, 'Todas las consolas', icon('right'))),
         platforms),
       shelf({ title: 'Lo mejor de Nintendo Switch 2', sub: 'La consola más nueva de Nintendo, lanzada en 2025.', more: `#/explorar?${qs({ platform: 'Nintendo Switch 2', sort: '-rating' })}`, path: P({ platform: 'Nintendo Switch 2', sort: '-rating' }) }),
+      (() => {
+        const row = h('div', { class: 'shelf__row shelf__row--sagas' }, Array.from({ length: 6 }, () => h('div', { class: 'saga skel' }, h('div', { class: 'cover' }))));
+        getSeries().then((list) => {
+          const by = new Map(list.map((x) => [x.slug, x]));
+          row.replaceChildren(...FEATURED_SAGAS.filter((k) => by.has(k)).map((k) => sagaTile(by.get(k))));
+        }).catch(() => row.closest('section') && row.closest('section').remove());
+        return h('section', { class: 'shelf' },
+          h('div', { class: 'shelf__head' }, h('div', null, h('h2', { class: 'shelf__title display' }, 'Sagas legendarias'), h('p', { class: 'shelf__sub' }, 'Todas las entregas de cada serie, ordenadas en el tiempo.')),
+            h('a', { class: 'link-more', href: '#/sagas' }, 'Todas las sagas', icon('right'))),
+          row);
+      })(),
       shelf({ title: 'Imprescindibles de PlayStation 5', more: `#/explorar?${qs({ platform: 'PlayStation 5', sort: '-rating' })}`, path: P({ platform: 'PlayStation 5', sort: '-rating' }) }),
       shelf({ title: 'Lo más jugado en Steam', sub: 'Ordenado por cantidad de reseñas de jugadores.', more: `#/explorar?${qs({ sort: '-reviews' })}`, path: P({ sort: '-reviews' }) }),
       shelf({ title: 'Lo mejor de Xbox Series X/S', more: `#/explorar?${qs({ platform: 'Xbox Series X/S', sort: '-rating' })}`, path: P({ platform: 'Xbox Series X/S', sort: '-rating' }) }),
@@ -3354,7 +3600,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
     ['', 'Destacados'], ['-rating', 'Mejor valorados'], ['-reviews', 'Más populares'], ['-year', 'Más recientes'],
     ['year', 'Más antiguos'], ['title', 'Título, A a Z'], ['-title', 'Título, Z a A'], ['rating', 'Peor valorados']
   ];
-  const FILTER_KEYS = ['q', 'platform', 'genre', 'sort', 'min_rating', 'year_from', 'year_to'];
+  const FILTER_KEYS = ['q', 'platform', 'genre', 'series', 'company', 'sort', 'min_rating', 'year_from', 'year_to'];
   const PAGE_SIZE = 24;
 
   function viewExplore(params) {
@@ -3412,6 +3658,8 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 
     const describe = () => {
       if (state.q) return [`Resultados para “${state.q}”`, null];
+      if (state.series) return [`Saga ${(SERIES_LIB.bySlug.get(state.series) || { name: state.series }).name}`, null];
+      if (state.company) return [state.company, null];
       if (state.platform && state.genre) return [`${genreLabel(state.genre)} en ${state.platform}`, null];
       if (state.platform) return [state.platform, null];
       if (state.genre) return [genreLabel(state.genre), null];
@@ -3433,6 +3681,8 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
       if (state.q) add('q', `“${state.q}”`);
       if (state.platform) add('platform', state.platform);
       if (state.genre) add('genre', genreLabel(state.genre));
+      if (state.series) add('series', `Saga ${(SERIES_LIB.bySlug.get(state.series) || { name: state.series }).name}`);
+      if (state.company) add('company', state.company);
       if (state.min_rating && state.min_rating !== '0') add('min_rating', `Nota ${state.min_rating}+`);
       if (state.year_from) add('year_from', `Desde ${state.year_from}`);
       if (state.year_to) add('year_to', `Hasta ${state.year_to}`);
@@ -3586,9 +3836,182 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
     }).catch((err) => list.replaceWith(errorNotice(err)));
     return {
       node: h('div', { class: 'view wrap page' },
-        h('div', { class: 'page__head' }, h('div', null, h('h1', { class: 'page__title display' }, 'Los 100 mejores'), h('p', { class: 'page__lead' }, 'Ordenados por nota, dando más peso a las notas con más reseñas detrás: un 97 de miles de críticas pesa más que un 100 de tres.'))),
+        h('div', { class: 'page__head' }, h('div', null, h('h1', { class: 'page__title display' }, 'Los 100 mejores'), h('p', { class: 'page__lead' }, 'Ordenados por nota, dando más peso a las notas con más reseñas detrás: un 97 de miles de críticas pesa más que un 100 de tres.'),
+          h('details', { class: 'how', style: { marginTop: '16px' } },
+            h('summary', null, icon('info'), 'Cómo se calcula el ranking'),
+            h('div', { class: 'how__body' },
+              h('p', null, 'Cada nota se mezcla con una nota neutral de 75 según cuánta evidencia tenga detrás. Con muchas reseñas, la nota real casi no cambia; con pocas, se acerca a 75.'),
+              h('p', null, h('b', null, 'Cuánto pesa cada fuente: '), 'en Steam, el número real de reseñas de jugadores; la nota de la crítica revisada a mano cuenta como 5000 reseñas; Metacritic como 3000; Famitsu como 2000; y una sola nota de VGChartz como 30.'),
+              h('p', null, 'Ejemplo: un juego de Steam con 100 % y 3 reseñas queda en unos 75, mientras que uno con 97 % y 100.000 reseñas se queda en 97.'))))),
         list),
       title: 'Los 100 mejores · JETAXX', cacheable: true
+    };
+  }
+
+
+  // ---------- Sagas ----------
+  let seriesCache = null;
+  const getSeries = async () => (seriesCache = seriesCache || (await api('/api/series')).data);
+  function sagaTile(x) {
+    const g = x.top_game || { id: 0, title: x.name, platforms: [], genres: [] };
+    return h('a', { class: 'saga', href: `#/saga/${x.slug}` },
+      cover({ ...g, title: x.name }, 'card'),
+      h('div', { class: 'saga__info' },
+        h('p', { class: 'saga__name' }, x.name),
+        h('p', { class: 'saga__meta' }, `${fmtNum(x.count)} ${x.count === 1 ? 'juego' : 'juegos'}${x.first_year ? `, ${x.first_year}–${x.last_year}` : ''}`)));
+  }
+  const FEATURED_SAGAS = ['zelda', 'super-mario', 'pokemon', 'final-fantasy', 'souls', 'grand-theft-auto', 'resident-evil', 'metal-gear', 'god-of-war', 'halo', 'the-witcher', 'sonic'];
+  function viewSagas() {
+    const grid = h('div', { class: 'sagas' }, Array.from({ length: 12 }, () => h('div', { class: 'saga skel' }, h('div', { class: 'cover' }))));
+    getSeries().then((list) => {
+      grid.replaceChildren(...[...list].sort((a, b) => a.name.localeCompare(b.name, 'es')).map(sagaTile));
+    }).catch((err) => grid.replaceWith(errorNotice(err)));
+    return {
+      node: h('div', { class: 'view wrap page' },
+        h('div', { class: 'page__head' }, h('div', null, h('h1', { class: 'page__title display' }, 'Sagas'), h('p', { class: 'page__lead' }, 'Las grandes series de videojuegos, con todas sus entregas ordenadas en el tiempo.'))),
+        grid),
+      title: 'Sagas · JETAXX', cacheable: true
+    };
+  }
+  // Une las versiones del mismo juego (una ficha por consola) en una sola línea
+  function mergeVersions(list) {
+    const out = new Map();
+    for (const g of list) {
+      const k = `${norm(g.title)}|${g.year}`;
+      const prev = out.get(k);
+      if (!prev) out.set(k, { ...g, platforms: [...g.platforms] });
+      else {
+        for (const p of g.platforms) if (!prev.platforms.includes(p)) prev.platforms.push(p);
+        if (hasRating(g) && (!hasRating(prev) || g.rating > prev.rating)) Object.assign(prev, { rating: g.rating, source: g.source, rating_source: g.rating_source, id: g.id, image: g.image, steam_appid: g.steam_appid });
+      }
+    }
+    return [...out.values()];
+  }
+  function viewSaga(slug) {
+    const node = h('div', { class: 'view' });
+    const out = { node, title: 'Saga · JETAXX', hero: true, cacheable: true };
+    const hero = h('section', { class: 'pagehero' }, h('div', { class: 'pagehero__media' }), h('div', { class: 'wrap pagehero__inner' }, h('div', { class: 'skel__line', style: { width: '40%', height: '60px' } })));
+    const body = h('div', { class: 'wrap page', style: { paddingTop: '8px' } });
+    node.append(hero, body);
+    api(`/api/series/${encodeURIComponent(slug)}`).then(({ data: x }) => {
+      document.title = `${x.name} · JETAXX`;
+      out.docTitle = document.title;
+      if (x.top_game) {
+        const img = h('img', { alt: '', referrerPolicy: 'no-referrer' });
+        loadInto(img, imageSets(x.top_game).hero, (ok) => {
+          if (!ok) return;
+          if (img.naturalWidth < 1000 || img.naturalHeight > img.naturalWidth * 0.75) img.classList.add('is-blur');
+          hero.firstChild.append(img);
+          requestAnimationFrame(() => requestAnimationFrame(() => img.classList.add('is-on')));
+        });
+      }
+      hero.lastChild.replaceChildren(
+        h('nav', { class: 'crumbs' }, h('a', { href: '#/sagas' }, 'Sagas'), icon('right'), h('span', null, x.name)),
+        h('h1', { class: 'page__title display' }, x.name),
+        h('div', { class: 'stats' },
+          h('div', null, h('b', null, fmtNum(x.count)), h('span', null, x.count === 1 ? 'juego' : 'juegos y versiones')),
+          x.first_year ? h('div', null, h('b', null, `${x.first_year}–${x.last_year}`), h('span', null, 'años en activo')) : null,
+          h('div', null, h('b', null, String(x.platforms)), h('span', null, x.platforms === 1 ? 'plataforma' : 'plataformas'))));
+      const timeline = h('ol', { class: 'timeline' }, h('li', null, h('div', { class: 'skel__line' })));
+      body.append(
+        shelf({ title: 'Lo mejor de la saga', path: `/api/games?${qs({ series: slug, sort: '-rating', limit: 20 })}` }),
+        h('section', { class: 'shelf' },
+          h('div', { class: 'shelf__head' }, h('div', null, h('h2', { class: 'shelf__title display' }, 'Cronología'), h('p', { class: 'shelf__sub' }, 'Las entregas con nota, de la primera a la última. Cada línea junta todas las consolas en las que salió.')),
+            h('a', { class: 'link-more', href: `#/explorar?${qs({ series: slug, sort: 'year' })}` }, `Ver los ${fmtNum(x.count)}`, icon('right'))),
+          timeline));
+      Promise.all([1, 2].map((p) => api(`/api/games?${qs({ series: slug, sort: 'year', min_rating: 1, year_from: 1950, limit: 50, page: p })}`).catch(() => ({ data: [] })))).then(([a, b]) => {
+        const list = mergeVersions([...a.data, ...b.data]);
+        if (!list.length) { timeline.replaceWith(notice('Sin entregas con nota', 'Mira todos los juegos de la saga en Explorar.')); return; }
+        const byYear = new Map();
+        for (const g of list) (byYear.get(g.year) || byYear.set(g.year, []).get(g.year)).push(g);
+        timeline.replaceChildren(...[...byYear.entries()].map(([year, gs]) => h('li', { class: 'timeline__year' },
+          h('span', { class: 'timeline__label display' }, String(year)),
+          h('div', { class: 'timeline__games' }, gs.map((g) => h('a', { class: 'tl-game', href: `#/juego/${g.id}` },
+            cover(g, 'card'),
+            h('div', { style: { minWidth: 0 } }, h('p', { class: 'tl-game__title' }, g.title), h('p', { class: 'tl-game__meta' }, platLine(g, 4))),
+            scoreEl(g, 'score--sm')))))));
+      });
+    }).catch((err) => {
+      hero.remove();
+      body.replaceChildren(notice('No encontramos esta saga', String(err.message), h('a', { class: 'btn btn--sm', href: '#/sagas' }, 'Ver todas las sagas')));
+    });
+    return out;
+  }
+
+  // ---------- Empresas ----------
+  function viewCompany(name) {
+    const self = { title: `${name} · JETAXX`, cacheable: true };
+    const stats = h('div', { class: 'stats' });
+    const grid = h('div', { class: 'grid' }, Array.from({ length: 8 }, skelCard));
+    const moreBtn = h('button', { class: 'btn', type: 'button' }, 'Cargar más juegos');
+    const moreRow = h('div', { class: 'more-row', hidden: true }, moreBtn);
+    let page = 1;
+    const load = async (n) => {
+      moreBtn.disabled = true;
+      try {
+        const { data, meta } = await api(`/api/games?${qs({ company: name, sort: '-year', limit: 24, page: n })}`);
+        if (n === 1) grid.replaceChildren();
+        grid.append(...data.map(card));
+        page = meta.page;
+        moreRow.hidden = meta.page >= meta.pages;
+        if (n === 1) {
+          if (!meta.total) { grid.replaceWith(notice('No encontramos juegos de esta empresa', 'Puede que el nombre esté escrito de otra forma.')); return; }
+          const [first, rated] = await Promise.all([
+            api(`/api/games?${qs({ company: name, sort: 'year', year_from: 1950, limit: 1 })}`),
+            api(`/api/games?${qs({ company: name, min_rating: 1, limit: 1 })}`)
+          ]);
+          const y0 = first.data[0] && first.data[0].year;
+          const y1 = data.find((g) => g.year) && data.find((g) => g.year).year;
+          stats.replaceChildren(
+            h('div', null, h('b', null, fmtNum(meta.total)), h('span', null, meta.total === 1 ? 'juego' : 'juegos')),
+            y0 ? h('div', null, h('b', null, y0 === y1 ? String(y0) : `${y0}–${y1}`), h('span', null, 'años con lanzamientos')) : null,
+            h('div', null, h('b', null, fmtNum(rated.meta.total)), h('span', null, 'con nota')));
+        }
+      } catch (err) {
+        grid.replaceWith(errorNotice(err));
+      } finally {
+        moreBtn.disabled = false;
+      }
+    };
+    moreBtn.addEventListener('click', () => load(page + 1));
+    load(1);
+    self.node = h('div', { class: 'view wrap page' },
+      h('div', { class: 'page__head' }, h('div', null,
+        h('nav', { class: 'crumbs' }, h('a', { href: '#/explorar' }, 'Explorar'), icon('right'), h('span', null, 'Empresas')),
+        h('h1', { class: 'page__title display' }, name), stats)),
+      shelf({ title: 'Sus juegos mejor valorados', path: `/api/games?${qs({ company: name, sort: '-rating', min_rating: 1, limit: 15 })}` }),
+      h('section', { class: 'shelf' }, h('div', { class: 'shelf__head' }, h('h2', { class: 'shelf__title display' }, 'Todos sus juegos, del más nuevo al más antiguo')), grid, moreRow));
+    return self;
+  }
+
+  // ---------- Mi colección ----------
+  function viewCollection(params) {
+    let tab = LISTS[params.get('lista')] ? params.get('lista') : 'want';
+    const tabs = h('div', { class: 'tabs', role: 'tablist' });
+    const body = h('div');
+    const summary = h('p', { class: 'page__lead' });
+    const render = () => {
+      tabs.replaceChildren(...Object.entries(LISTS).map(([name, info]) => h('button', {
+        class: 'tab', type: 'button', role: 'tab', 'aria-selected': String(name === tab),
+        onclick: () => { tab = name; setHash(`#/coleccion?lista=${name}`); render(); }
+      }, icon(info.icon), info.tab, h('span', { class: 'tab__n' }, String(Object.keys(lists[name]).length)))));
+      const items = Object.values(lists[tab]).sort((a, b) => (b.at || 0) - (a.at || 0));
+      const played = Object.values(lists.played);
+      const plats = new Set(played.flatMap((g) => g.platforms || []));
+      summary.textContent = played.length
+        ? `Has jugado ${fmtNum(played.length)} ${played.length === 1 ? 'juego' : 'juegos'} en ${plats.size} ${plats.size === 1 ? 'plataforma' : 'plataformas'}. Tu colección se guarda en este navegador, sin cuenta.`
+        : 'Tu colección se guarda en este navegador, sin necesidad de cuenta.';
+      body.replaceChildren(items.length
+        ? h('div', { class: 'grid' }, items.map(card))
+        : h('div', { class: 'notice' }, h('b', null, `Todavía no hay juegos en ${LISTS[tab].tab}`), LISTS[tab].empty, h('a', { class: 'btn btn--sm', href: '#/top' }, 'Ver los 100 mejores')));
+    };
+    render();
+    const onChange = () => render();
+    return {
+      node: h('div', { class: 'view wrap page' },
+        h('div', { class: 'page__head' }, h('div', null, h('h1', { class: 'page__title display' }, 'Mi colección'), summary)),
+        tabs, body),
+      title: 'Mi colección · JETAXX', onShow: onChange
     };
   }
 
@@ -3615,8 +4038,9 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
         h('span', { 'aria-current': 'page' }, g.title));
       const by = [];
       if (g.year) by.push(h('span', null, 'Lanzado en ', h('b', null, String(g.year))));
-      if (g.developer && g.developer !== 'Desconocida') by.push(h('span', null, 'por ', h('b', null, g.developer)));
-      if (g.publisher && g.publisher !== g.developer && g.publisher !== 'Desconocida') by.push(h('span', null, 'editado por ', h('b', null, g.publisher)));
+      const companyLink = (name) => h('a', { class: 'co-link', href: companyHref(name) }, name);
+      if (g.developer && g.developer !== 'Desconocida') by.push(h('span', null, 'por ', companyLink(g.developer)));
+      if (g.publisher && g.publisher !== g.developer && g.publisher !== 'Desconocida') by.push(h('span', null, 'editado por ', companyLink(g.publisher)));
       const ratings = (g.ratings || []).length ? g.ratings : hasRating(g) ? [{ src: g.source === 'steam' ? 'Steam' : g.rating_source || 'Crítica', v: g.rating, max: 100, n: g.reviews }] : [];
       const scores = h('div', { class: 'scores' }, ratings.length ? ratings.map((r) => {
         const v100 = to100(r);
@@ -3626,29 +4050,48 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
         const note = r.src === 'Steam' && r.n ? `${fmtNum(r.n)} reseñas de jugadores` : r.max !== 100 ? `Sobre ${r.max}. ${SRC_NOTE[r.src] || ''}` : SRC_NOTE[r.src] || 'Sobre 100';
         return h('div', { class: 'scorecard' }, box, h('div', null, h('p', { class: 'scorecard__src' }, r.src === 'Crítica' ? 'Nota de la crítica' : r.src), h('p', { class: 'scorecard__note' }, note)));
       }) : h('p', { class: 'scorecard__note' }, 'Todavía no tenemos notas de este juego.'));
+      const scoreHelp = h('details', { class: 'how' },
+        h('summary', null, icon('info'), '¿De dónde salen estas notas?'),
+        h('div', { class: 'how__body' },
+          h('p', null, h('b', null, 'Nota de la crítica: '), 'media de las reseñas profesionales, revisada a mano para los juegos más conocidos.'),
+          h('p', null, h('b', null, 'Metacritic: '), 'media ponderada de la prensa especializada. Solo se muestra en la versión de consola a la que corresponde.'),
+          h('p', null, h('b', null, 'Steam: '), 'porcentaje de reseñas positivas de jugadores; al lado verás cuántas reseñas hay detrás.'),
+          h('p', null, h('b', null, 'Famitsu: '), 'la revista japonesa de referencia, que puntúa sobre 40.'),
+          h('p', null, h('b', null, 'VGChartz: '), 'nota de la crítica recopilada por VGChartz, sobre 10.'),
+          h('p', null, 'Para ordenar y para el ranking, JETAXX usa la nota principal de cada juego y le da más peso cuantas más reseñas tenga detrás. ', h('a', { href: '#/top' }, 'Ver cómo funciona el ranking'), '.')));
       const stores = storeLinks(g).map(([name, url], i) => h('a', { class: `btn ${i === 0 ? 'btn--primary' : ''}`, href: url, target: '_blank', rel: 'noopener' }, i === 0 ? `Comprar en ${name}` : name, icon('out')));
 
       const facts = [
         ['Lanzamiento', g.year ? String(g.year) : 'Sin fecha'],
         ['Género', g.genres.map(genreLabel).join(', ') || 'Sin datos'],
         ['Plataformas', h('span', null, g.platforms.map((p, i) => [i ? ', ' : '', h('a', { href: `#/explorar?${qs({ platform: p })}` }, p)]))],
-        ['Desarrollo', g.developer || 'Sin datos'],
-        ['Edición', g.publisher || 'Sin datos']
+        ['Desarrollo', g.developer && g.developer !== 'Desconocida' ? h('a', { href: companyHref(g.developer) }, g.developer) : 'Sin datos'],
+        ['Edición', g.publisher && g.publisher !== 'Desconocida' ? h('a', { href: companyHref(g.publisher) }, g.publisher) : 'Sin datos']
       ];
       if (g.sales) facts.push(['Ventas', `${String(g.sales).replace('.', ',')} millones de copias`]);
       if (g.sales_jp) facts.push(['Ventas en Japón', `${String(g.sales_jp).replace('.', ',')} millones`]);
       if (g.players) facts.push(['Jugadores', g.players === 1 ? 'Un jugador' : `Hasta ${g.players}`]);
 
       const posterBox = cover(g, 'poster', 'gp__cover');
+      const sagaSlug = SERIES_LIB.seriesOf(g.title);
+      const saga = sagaSlug ? SERIES_LIB.bySlug.get(sagaSlug) : null;
+      const priceBox = h('div', { class: 'price', hidden: true });
+      const media = h('section', { class: 'gp__media', hidden: true });
       const main = h('div', { class: 'gp__main' },
         posterBox,
         h('div', null,
           crumbs,
           h('h1', { class: 'gp__title display' }, g.title),
           h('p', { class: 'gp__by' }, by),
-          h('div', { class: 'gp__plats' }, g.platforms.map((p) => h('a', { class: 'tag tag--glass', href: `#/explorar?${qs({ platform: p })}` }, p))),
-          scores,
-          h('div', { class: 'buy', id: 'comprar' }, h('h2', null, 'Dónde comprarlo'), h('div', { class: 'stores' }, stores))));
+          h('div', { class: 'gp__plats' }, g.platforms.map((p) => h('a', { class: 'tag tag--glass', href: `#/explorar?${qs({ platform: p })}` }, p)),
+            saga ? h('a', { class: 'tag tag--saga', href: `#/saga/${saga.slug}` }, `Saga ${saga.name}`) : null),
+          h('div', { class: 'mylist' }, Object.entries(LISTS).map(([name, info]) => h('button', {
+            class: `mylist__btn mylist__btn--${name}`, type: 'button', 'data-list': name, 'data-id': String(g.id), 'aria-pressed': String(inList(name, g.id)),
+            'data-on': name === 'want' ? 'En Quiero jugar' : name === 'played' ? 'Jugado' : 'Favorito', 'data-off': info.label,
+            onclick: () => toggleList(name, g)
+          }, icon(info.icon), h('span', { class: 'lbl' }, inList(name, g.id) ? (name === 'want' ? 'En Quiero jugar' : name === 'played' ? 'Jugado' : 'Favorito') : info.label)))),
+          scores, scoreHelp,
+          h('div', { class: 'buy', id: 'comprar' }, h('h2', null, 'Dónde comprarlo'), priceBox, h('div', { class: 'stores' }, stores))));
       const about = h('section', { class: 'gp__section' }, h('h2', { class: 'display' }, 'Acerca del juego'), h('p', { class: 'gp__desc' }, g.description || 'Sin descripción.'));
       if (g.summary_en) {
         about.append(h('details', { class: 'gp__en' }, h('summary', null, icon('right'), 'Leer la sinopsis original en inglés'), h('p', { lang: 'en' }, g.summary_en)));
@@ -3656,16 +4099,81 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
       const factList = h('dl', { class: 'facts' }, facts.map(([t, v]) => h('div', null, h('dt', null, t), h('dd', null, v))));
       const g0 = g.genres[0];
       const similarPath = `/api/games?${qs({ genre: g0, platform: p0, sort: '-rating', limit: 16 })}`;
-      node.querySelector('.gp__top').replaceChildren(main,
+      node.querySelector('.gp__top').replaceChildren(main, media,
         h('div', { class: 'gp__body' }, about, h('section', { class: 'gp__section' }, h('h2', { class: 'display' }, 'Ficha'), factList)),
+        saga ? shelf({ title: `Más de ${saga.name}`, sub: 'Los mejor valorados de la saga.', more: `#/saga/${saga.slug}`, path: `/api/games?${qs({ series: saga.slug, sort: '-rating', limit: 16 })}`, filter: (x) => x.id !== g.id && norm(x.title) !== norm(g.title) }) : null,
         g0 ? shelf({ title: 'Si te gusta este, prueba', sub: `Más juegos de ${GENRE_ES[g0] || g0} para ${p0}, de mejor a peor nota.`, more: `#/explorar?${qs({ genre: g0, platform: p0, sort: '-rating' })}`, path: similarPath, filter: (x) => x.id !== g.id }) : null);
       node.querySelector('.gp__top').style.paddingBottom = '72px';
+      loadMedia(g, media, priceBox);
     }).catch((err) => {
       node.querySelector('.gp__top').replaceChildren(notice('No encontramos este juego', String(err.message), h('a', { class: 'btn btn--sm', href: '#/explorar' }, 'Ir al catálogo')));
       node.querySelector('.gp__top').style.paddingBottom = '72px';
     });
     return out;
   }
+
+  const companyHref = (name) => `#/empresa/${encodeURIComponent(name)}`;
+
+  // Capturas, tráilers y precio (Steam o eShop); si no hay, queda el botón de YouTube
+  function loadMedia(g, box, priceBox) {
+    api(`/api/games/${g.id}/media`).then(({ data: m }) => {
+      if (m.price) {
+        priceBox.hidden = false;
+        if (m.price.free) priceBox.append(h('span', { class: 'price__now' }, 'Gratis en Steam'));
+        else {
+          priceBox.append(h('span', { class: 'price__label' }, 'Precio en Steam'));
+          if (m.price.discount) priceBox.append(h('span', { class: 'price__off' }, `-${m.price.discount} %`), h('s', { class: 'price__was' }, m.price.initial));
+          priceBox.append(h('span', { class: 'price__now' }, m.price.final));
+        }
+      }
+      const shots = m.screenshots || [];
+      const videos = m.videos || [];
+      const strip = h('div', { class: 'media__strip' });
+      for (const v of videos.slice(0, 1)) {
+        if (v.mp4 || v.webm) {
+          strip.append(h('div', { class: 'media__item media__item--video' },
+            h('video', { controls: true, preload: 'none', poster: v.poster, playsInline: true }, v.webm ? h('source', { src: v.webm, type: 'video/webm' }) : null, v.mp4 ? h('source', { src: v.mp4, type: 'video/mp4' }) : null)));
+        } else if (g.steam_appid) {
+          strip.append(h('a', { class: 'media__item media__item--video', href: `https://store.steampowered.com/app/${g.steam_appid}/`, target: '_blank', rel: 'noopener', 'aria-label': 'Ver el tráiler en Steam' },
+            h('img', { src: v.poster, alt: '', referrerPolicy: 'no-referrer', loading: 'lazy' }), h('span', { class: 'media__play', html: ICON.play })));
+        }
+      }
+      shots.forEach((sh, i) => {
+        strip.append(h('button', { class: 'media__item', type: 'button', 'aria-label': `Ver captura ${i + 1} de ${shots.length}`, onclick: () => openLightbox(shots, i, g.title) },
+          h('img', { src: sh.thumb, alt: '', referrerPolicy: 'no-referrer', loading: 'lazy' })));
+      });
+      const head = h('div', { class: 'shelf__head' },
+        h('div', null, h('h2', { class: 'shelf__title display' }, strip.children.length ? 'Imágenes y videos' : 'Tráiler'),
+          m.source && strip.children.length ? h('p', { class: 'shelf__sub' }, `Desde ${m.source}.`) : null),
+        h('a', { class: 'btn btn--sm', href: m.trailer_search, target: '_blank', rel: 'noopener' }, h('span', { html: ICON.yt, style: { display: 'contents' } }), 'Buscar el tráiler en YouTube'));
+      box.replaceChildren(head, strip.children.length ? strip : null);
+      box.hidden = false;
+    }).catch(() => {});
+  }
+  const lightbox = $('#lightbox');
+  let lbShots = [];
+  let lbIndex = 0;
+  function showShot(i) {
+    lbIndex = (i + lbShots.length) % lbShots.length;
+    const img = $('#lb-img');
+    img.src = lbShots[lbIndex].full;
+    $('#lb-count').textContent = `${lbIndex + 1} / ${lbShots.length}`;
+  }
+  function openLightbox(shots, i, title) {
+    lbShots = shots;
+    $('#lb-img').alt = `Captura de ${title}`;
+    showShot(i);
+    if (typeof lightbox.showModal === 'function') lightbox.showModal(); else lightbox.setAttribute('open', '');
+  }
+  const closeLightbox = () => { if (typeof lightbox.close === 'function' && lightbox.open) lightbox.close(); else lightbox.removeAttribute('open'); };
+  $('#lb-prev').addEventListener('click', () => showShot(lbIndex - 1));
+  $('#lb-next').addEventListener('click', () => showShot(lbIndex + 1));
+  $('#lb-close').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  lightbox.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') showShot(lbIndex - 1);
+    else if (e.key === 'ArrowRight') showShot(lbIndex + 1);
+  });
 
   // ---------- Rutas ----------
   const views = new Map(); // páginas ya visitadas: volver atrás es instantáneo y conserva el scroll
@@ -3706,6 +4214,10 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
       else if (path === '/explorar') view = viewExplore(params);
       else if (path === '/consolas') view = viewConsoles();
       else if (path === '/top') view = viewTop();
+      else if (path === '/sagas') view = viewSagas();
+      else if (/^\/saga\/[a-z0-9-]+$/.test(path)) view = viewSaga(path.split('/').pop());
+      else if (/^\/empresa\/.+/.test(path)) view = viewCompany(decodeURIComponent(path.slice('/empresa/'.length)));
+      else if (path === '/coleccion') view = viewCollection(params);
       else if (/^\/juego\/\d+$/.test(path)) view = viewGame(path.split('/').pop());
       else view = { node: h('div', { class: 'view wrap page' }, notice('Esta página no existe', 'Puede que el enlace esté mal escrito.', h('a', { class: 'btn btn--sm', href: '#/' }, 'Ir al inicio'))), title: 'JETAXX' };
       if (path === '/') view.cacheable = true;
@@ -3716,7 +4228,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
     document.title = view.title && !fromCache ? view.title : document.title;
     if (fromCache && view.docTitle) document.title = view.docTitle;
     document.body.classList.toggle('on-home', !!view.hero);
-    const section = path === '/' ? 'home' : path.split('/')[1];
+    const section = { saga: 'sagas', empresa: 'explorar', juego: '' }[path.split('/')[1]] ?? (path === '/' ? 'home' : path.split('/')[1]);
     document.querySelectorAll('[data-nav]').forEach((a) => {
       if (a.dataset.nav === section) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
@@ -3725,6 +4237,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
     $('#menu-btn').setAttribute('aria-expanded', 'false');
     window.scrollTo(0, fromCache ? view.scroll || 0 : 0);
     if (path === '/' && fromCache && activeHero) activeHero.resume();
+    refreshListUI();
     onScroll();
     // Guardar el título para cuando se vuelva a esta página
     setTimeout(() => { view.docTitle = document.title; }, 1500);

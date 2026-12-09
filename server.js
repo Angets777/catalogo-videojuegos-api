@@ -54,6 +54,7 @@ function withImages(g) {
 
 // Índice de búsqueda (texto, abreviaturas y popularidad), calculado una vez
 const GameSearch = require('./search.js');
+const GameSeries = require('./series.js');
 const searchIndex = new Map(games.map((g) => [g, GameSearch.indexGame(g)]));
 if (global.gc) global.gc();
 
@@ -169,6 +170,10 @@ app.get('/search.js', (req, res) => {
 // Tipografía de la página (Archivo, licencia SIL OFL), servida desde el propio servidor
 app.use('/fonts', express.static(path.join(__dirname, 'fonts'), { maxAge: '30d', immutable: true }));
 
+app.get('/series.js', (req, res) => {
+  res.sendFile(path.join(__dirname, 'series.js'));
+});
+
 app.get('/pruebas', (req, res) => {
   res.sendFile(path.join(__dirname, 'pruebas.html'));
 });
@@ -183,6 +188,9 @@ app.get('/api', (req, res) => {
       'GET /api/games': 'Lista con filtros, orden y paginación',
       'GET /api/games/random': 'Un juego al azar',
       'GET /api/games/:id': 'Detalle de un juego',
+      'GET /api/games/:id/media': 'Capturas, tráilers y precio en Steam de un juego',
+      'GET /api/series': 'Sagas (Zelda, Final Fantasy...) con cantidad de juegos',
+      'GET /api/series/:slug': 'Datos de una saga; sus juegos con GET /api/games?series=slug',
       'GET /api/genres': 'Géneros y cantidad de juegos',
       'GET /api/platforms': 'Plataformas y cantidad de juegos',
       'GET /api/developers': 'Desarrolladoras y cantidad de juegos',
@@ -200,7 +208,10 @@ app.get('/api/games', (req, res) => {
   // Si un parámetro viene repetido se usa el primer valor, igual que URLSearchParams.get()
   const query = {};
   for (const [key, value] of Object.entries(req.query)) query[key] = Array.isArray(value) ? value[0] : value;
-  const { q, genre, platform, developer, year, year_from, year_to, min_rating, sort } = query;
+  const { q, genre, platform, developer, company, series, year, year_from, year_to, min_rating, sort } = query;
+  if (series !== undefined && !GameSeries.bySlug.has(series)) {
+    throw new ApiError(400, `No existe la saga '${series}'. Consulta GET /api/series.`);
+  }
 
   const page = query.page === undefined ? 1 : parseInteger(query.page, 'page', { min: 1, max: MAX_PAGE });
   const limit =
@@ -227,6 +238,8 @@ app.get('/api/games', (req, res) => {
     if (genre && !g.genres.some((x) => norm(x) === norm(genre))) return false;
     if (platform && !g.platforms.some((x) => norm(x) === norm(platform))) return false;
     if (developer && norm(g.developer) !== norm(developer)) return false;
+    if (company && norm(g.developer) !== norm(company) && norm(g.publisher) !== norm(company)) return false;
+    if (series && !SERIES_IDS.get(series).has(g.id)) return false;
     if (exactYear !== null && g.year !== exactYear) return false;
     if (from !== null && (g.year === null || g.year < from)) return false;
     if (to !== null && (g.year === null || g.year > to)) return false;
@@ -272,6 +285,80 @@ app.get('/api/games/random', (req, res) => {
   res.json({ data: withImages(games[Math.floor(Math.random() * games.length)]) });
 });
 
+// ---------- Capturas, tráilers y precio ----------
+// Steam: se consulta su API pública desde el servidor (el navegador no puede por CORS).
+// Switch: capturas de la eShop guardadas en media-switch.json (se carga la primera vez).
+let switchMedia = null;
+const mediaCache = new Map();
+const ESHOP = (h) => `https://img-eshop.cdn.nintendo.net/i/${h}.jpg`;
+
+async function steamDetails(appid) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6000);
+  try {
+    const url = `https://store.steampowered.com/api/appdetails?appids=${appid}&cc=co&l=spanish`;
+    const res = await fetch(url, { signal: controller.signal, headers: { 'User-Agent': 'JETAXX/1.0' } });
+    if (!res.ok) return null;
+    const body = await res.json();
+    const entry = body && body[appid];
+    return entry && entry.success ? entry.data : null;
+  } catch (err) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function steamMedia(data) {
+  const out = { screenshots: [], videos: [], price: null };
+  if (!data) return out;
+  out.screenshots = (data.screenshots || []).slice(0, 10).map((s) => ({ thumb: s.path_thumbnail, full: s.path_full }));
+  out.videos = (data.movies || []).slice(0, 3).map((m) => ({
+    title: m.name,
+    poster: m.thumbnail,
+    mp4: (m.mp4 && (m.mp4.max || m.mp4['480'])) || null,
+    webm: (m.webm && (m.webm.max || m.webm['480'])) || null,
+    hls: m.hls_h264 || null
+  })).filter((v) => v.mp4 || v.webm || v.hls);
+  if (data.is_free) out.price = { free: true };
+  else if (data.price_overview) {
+    const p = data.price_overview;
+    out.price = { currency: p.currency, final: p.final_formatted, initial: p.initial_formatted, discount: p.discount_percent || 0 };
+  }
+  return out;
+}
+
+app.get('/api/games/:id/media', async (req, res, next) => {
+  try {
+    const id = parseInteger(req.params.id, 'id', { min: 1 });
+    const game = byId.get(id);
+    if (!game) throw new ApiError(404, `No existe un juego con id ${id}.`);
+    if (mediaCache.has(id)) return res.json({ data: mediaCache.get(id) });
+    let media = { screenshots: [], videos: [], price: null, source: null };
+    let complete = true;
+    if (game.steam_appid) {
+      const details = await steamDetails(game.steam_appid);
+      complete = details !== null; // si Steam no respondió, no se guarda en caché para reintentar luego
+      if (details) media = { ...steamMedia(details), source: 'Steam' };
+    }
+    if (!media.screenshots.length) {
+      if (!switchMedia) {
+        try { switchMedia = JSON.parse(require('fs').readFileSync(path.join(__dirname, 'media-switch.json'), 'utf8')); } catch (e) { switchMedia = {}; }
+      }
+      const hashes = switchMedia[id];
+      if (hashes) media = { ...media, screenshots: hashes.map((h) => ({ thumb: ESHOP(h), full: ESHOP(h) })), source: 'Nintendo eShop' };
+    }
+    media.trailer_search = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${game.title} ${game.platforms[0] || ''} trailer`)}`;
+    if (complete) {
+      if (mediaCache.size > 2000) mediaCache.delete(mediaCache.keys().next().value);
+      mediaCache.set(id, media);
+    }
+    res.json({ data: media });
+  } catch (err) {
+    next(err);
+  }
+});
+
 app.get('/api/games/:id', (req, res) => {
   const id = parseInteger(req.params.id, 'id', { min: 1 });
   const game = games.find((g) => g.id === id);
@@ -280,6 +367,35 @@ app.get('/api/games/:id', (req, res) => {
 });
 
 const COUNTS = { genres: countBy('genres'), platforms: countBy('platforms') };
+
+// ---------- Sagas ----------
+// Qué juegos pertenecen a cada saga (por el título), calculado una vez
+const SERIES_IDS = new Map(GameSeries.LIST.map((s) => [s.slug, new Set()]));
+for (const g of games) {
+  for (const s of GameSeries.LIST) if (GameSeries.inSeries(g.title, s.slug)) SERIES_IDS.get(s.slug).add(g.id);
+}
+const byId = new Map(games.map((g) => [g.id, g]));
+const SERIES = GameSeries.LIST.map((s) => {
+  const list = [...SERIES_IDS.get(s.slug)].map((id) => byId.get(id));
+  const years = list.map((g) => g.year).filter(Boolean);
+  const best = list.filter((g) => g.rating !== null && g.rating !== undefined).sort((a, b) => score(b) - score(a))[0];
+  return {
+    slug: s.slug,
+    name: s.name,
+    count: list.length,
+    first_year: years.length ? Math.min(...years) : null,
+    last_year: years.length ? Math.max(...years) : null,
+    platforms: new Set(list.flatMap((g) => g.platforms)).size,
+    top_game: best ? (({ id, title, rating, image, steam_appid, platforms, genres }) => ({ id, title, rating, image, steam_appid, platforms, genres }))(withImages(best)) : null
+  };
+}).filter((s) => s.count > 0).sort((a, b) => b.count - a.count);
+
+app.get('/api/series', (req, res) => res.json({ data: SERIES }));
+app.get('/api/series/:slug', (req, res) => {
+  const s = SERIES.find((x) => x.slug === req.params.slug);
+  if (!s) throw new ApiError(404, `No existe la saga '${req.params.slug}'.`);
+  res.json({ data: s });
+});
 app.get('/api/genres', (req, res) => res.json({ data: COUNTS.genres }));
 app.get('/api/platforms', (req, res) => res.json({ data: COUNTS.platforms }));
 app.get('/api/developers', (req, res) => res.json({ data: countBy('developer') }));

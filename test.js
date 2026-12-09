@@ -270,3 +270,72 @@ test('ruta desconocida devuelve 404 en JSON', async () => {
   assert.equal(status, 404);
   assert.equal(body.error.status, 404);
 });
+
+test('las notas de Metacritic quedan solo en la versión que corresponde', async () => {
+  const { body } = await request('/api/games?q=' + encodeURIComponent('Madden NFL 2003') + '&limit=20');
+  const versions = body.data.filter((g) => g.title === 'Madden NFL 2003');
+  assert.ok(versions.length >= 3);
+  const withMeta = versions.filter((g) => (g.ratings || []).some((r) => r.src === 'Metacritic'));
+  assert.deepEqual(withMeta.map((g) => g.platforms[0]), ['PlayStation 2']);
+});
+
+test('no hay dos fichas del mismo juego en la misma plataforma', async () => {
+  const { body } = await request('/api/games?q=' + encodeURIComponent('ocarina of time') + '&platform=Nintendo%2064&limit=50');
+  const same = body.data.filter((g) => g.title === 'The Legend of Zelda: Ocarina of Time');
+  assert.equal(same.length, 1);
+});
+
+test('GET /api/series lista las sagas y filtra sus juegos', async () => {
+  const { status, body } = await request('/api/series');
+  assert.equal(status, 200);
+  const zelda = body.data.find((s) => s.slug === 'zelda');
+  assert.ok(zelda && zelda.count > 20 && zelda.first_year === 1987);
+  const one = await request('/api/series/zelda');
+  assert.equal(one.body.data.name, 'The Legend of Zelda');
+  const list = await request('/api/games?series=zelda&limit=50');
+  assert.equal(list.body.meta.total, zelda.count);
+  assert.ok(list.body.data.every((g) => /zelda/i.test(g.title)));
+  assert.equal((await request('/api/games?series=no-existe')).status, 400);
+  assert.equal((await request('/api/series/no-existe')).status, 404);
+});
+
+test('el filtro company busca por desarrolladora o distribuidora', async () => {
+  const { body } = await request('/api/games?company=FromSoftware&limit=50');
+  assert.ok(body.meta.total > 5);
+  assert.ok(body.data.every((g) => g.developer === 'FromSoftware' || g.publisher === 'FromSoftware'));
+});
+
+test('GET /api/games/:id/media devuelve capturas, video y precio de Steam', async () => {
+  const realFetch = global.fetch;
+  global.fetch = async (url, opts) => {
+    if (String(url).includes('store.steampowered.com/api/appdetails')) {
+      return new Response(JSON.stringify({ 1245620: { success: true, data: {
+        screenshots: [{ path_thumbnail: 'https://x/t.jpg', path_full: 'https://x/f.jpg' }],
+        movies: [{ name: 'Tráiler', thumbnail: 'https://x/m.jpg', mp4: { max: 'https://x/m.mp4' } }],
+        price_overview: { currency: 'COP', final_formatted: 'COL$ 119.999', initial_formatted: 'COL$ 239.999', discount_percent: 50 }
+      } } }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }
+    return realFetch(url, opts);
+  };
+  try {
+    const { status, body } = await request('/api/games/7/media');
+    assert.equal(status, 200);
+    assert.equal(body.data.source, 'Steam');
+    assert.equal(body.data.screenshots[0].full, 'https://x/f.jpg');
+    assert.equal(body.data.videos[0].mp4, 'https://x/m.mp4');
+    assert.equal(body.data.price.discount, 50);
+    assert.match(body.data.trailer_search, /youtube\.com/);
+  } finally {
+    global.fetch = realFetch;
+  }
+  assert.equal((await request('/api/games/999999/media')).status, 404);
+});
+
+test('las capturas de Switch salen de la eShop', async () => {
+  const { body } = await request('/api/games?platform=Nintendo%20Switch&q=' + encodeURIComponent('Hollow Knight') + '&limit=5');
+  const sw = body.data.find((g) => g.source === 'switch' || g.platforms.includes('Nintendo Switch'));
+  assert.ok(sw);
+  const media = await request(`/api/games/${sw.id}/media`);
+  assert.equal(media.status, 200);
+  assert.ok(Array.isArray(media.body.data.screenshots));
+});
