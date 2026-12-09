@@ -59,10 +59,13 @@ if (global.gc) global.gc();
 
 // Para ordenar por rating se usa una nota ponderada: un 100 % con 3 reseñas
 // no debe quedar por encima de un 97 % con 100 000. Los 50 juegos escritos a mano
-// (nota de la crítica) cuentan como muy confiables.
+// (nota de la crítica) cuentan como muy confiables; Metacritic y Famitsu, bastante;
+// una sola nota de VGChartz, poco.
+const TRUST = { Metacritic: 3000, Famitsu: 2000, VGChartz: 30 };
+const trustOf = (g) => (g.reviews !== undefined ? g.reviews : g.rating_source ? TRUST[g.rating_source] || 30 : 5000);
 const score = (g) => {
   if (g.rating === null || g.rating === undefined) return -1;   // juegos de consola sin valoración
-  const n = g.reviews === undefined ? 5000 : g.reviews;
+  const n = trustOf(g);
   return (g.rating * n + 75 * 200) / (n + 200);
 };
 

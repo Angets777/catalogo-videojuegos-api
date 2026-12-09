@@ -121,7 +121,8 @@ test('búsqueda de texto', async () => {
 test('ordena por rating descendente y por año ascendente', async () => {
   // El orden por rating usa una nota ponderada por la cantidad de reseñas
   const byRating = await request('/api/games?sort=-rating&limit=50');
-  const score = (g) => { const n = g.reviews === undefined ? 5000 : g.reviews; return (g.rating * n + 75 * 200) / (n + 200); };
+  const TRUST = { Metacritic: 3000, Famitsu: 2000, VGChartz: 30 };
+  const score = (g) => { const n = g.reviews !== undefined ? g.reviews : g.rating_source ? TRUST[g.rating_source] || 30 : 5000; return (g.rating * n + 75 * 200) / (n + 200); };
   const scores = byRating.body.data.map(score);
   assert.deepEqual(scores, [...scores].sort((a, b) => b - a));
   assert.ok(byRating.body.data.every((g) => g.rating >= 85), 'los primeros deben tener buena nota');

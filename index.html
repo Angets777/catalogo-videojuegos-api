@@ -137,6 +137,7 @@
   .cover svg { display: block; width: 100%; height: 100%; }
   .cover__img, .cover__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.25s ease; }
   .cover.is-loaded .cover__img, .cover.is-loaded .cover__bg { opacity: 1; }
+  .cover.is-loaded > svg { visibility: hidden; }
   .cover--portrait .cover__img { object-fit: contain; }
   .cover--portrait .cover__bg { filter: blur(14px) brightness(0.7); transform: scale(1.2); }
   @media (prefers-reduced-motion: reduce) { .cover__img, .cover__bg { transition: none; } }
@@ -497,6 +498,197 @@
     .tile, .spotlight__cover, .rail__item, .spotlight__text { transition: none; }
     .detail[open], .palette[open] { animation: none; }
   }
+
+  /* =====================================================================
+     Pulido fino
+     ===================================================================== */
+  :root { color-scheme: dark; --radius: 14px; --ease: cubic-bezier(.2,.8,.2,1); }
+  html { scroll-behavior: smooth; scrollbar-color: #3a4170 var(--night); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; font-feature-settings: "ss01"; }
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: var(--night); }
+  ::-webkit-scrollbar-thumb { background: #2d3358; border-radius: 99px; border: 3px solid var(--night); }
+  ::-webkit-scrollbar-thumb:hover { background: #3d4579; }
+  kbd { font: 600 .78rem/1 inherit; padding: 3px 7px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--edge); border-bottom-width: 2px; color: var(--text); }
+
+  /* Cabecera */
+  .masthead { align-items: center; margin-bottom: 26px; }
+  .masthead h1 { margin-bottom: 4px; }
+  .masthead #summary { font-size: .95rem; font-variant-numeric: tabular-nums; }
+  .quick { gap: 10px; padding: 0 8px 0 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+  .quick svg { opacity: .7; }
+  .quick:hover svg { opacity: 1; }
+  @media (hover: none) { .quick kbd { display: none; } }
+
+  /* Destacado y ranking */
+  .spotlight { border-radius: 24px; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+  .spotlight__why { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: rgba(246,195,58,.12); border: 1px solid rgba(246,195,58,.3); font-size: .88rem; }
+  .spotlight__desc { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .rail-head { align-items: center; }
+  .rail-nav { display: flex; gap: 6px; }
+  .rail-btn { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: var(--text); cursor: pointer; transition: background .15s, opacity .15s; }
+  .rail-btn:hover { background: rgba(255,255,255,.16); }
+  .rail-btn:disabled { opacity: .3; cursor: default; }
+  .rail { mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 48px), transparent 100%); scroll-padding-left: clamp(22px, 4vw, 44px); }
+  .rail__item:focus-visible { outline-offset: 4px; border-radius: 10px; }
+  @media (hover: none) { .rail-nav { display: none; } }
+
+  /* Fichas de género */
+  .genre-rail { mask-image: linear-gradient(90deg, #000 calc(100% - 60px), transparent); padding-right: 60px; margin-bottom: 16px; }
+  .genre-chip { font-variant-numeric: tabular-nums; transition: background .15s, color .15s, border-color .15s, transform .15s var(--ease); }
+  .genre-chip:active { transform: scale(.96); }
+  .genre-chip small { font-size: .78em; }
+
+  /* Formulario */
+  .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 14px; padding: 18px; border-radius: 18px; }
+  .filters .field--wide { grid-column: 1 / -1; }
+  .more { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .field label { font-size: .8rem; letter-spacing: .01em; }
+  .field input, .field select { min-height: 44px; padding: 10px 12px; border-radius: 10px; transition: border-color .15s, box-shadow .15s; }
+  .field input:hover, .field select:hover { border-color: rgba(255,255,255,.2); }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(246,195,58,.18); }
+  .field select {
+    appearance: none; -webkit-appearance: none; padding-right: 36px; text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a2a8cc' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center;
+  }
+  .field input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+  .field input[type=number]::-webkit-inner-spin-button, .field input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .field input[type=search]::-webkit-search-cancel-button { -webkit-appearance: none; height: 16px; width: 16px; cursor: pointer;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a2a8cc' stroke-width='2.6'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / 14px no-repeat; }
+  .field input[type=search] { padding-left: 40px; background: var(--night-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%236d7398' stroke-width='2.2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 13px center / 18px no-repeat; }
+  .actions { gap: 10px; }
+  .btn { min-height: 42px; border-radius: 10px; font-weight: 650; transition: background .15s, border-color .15s, transform .12s var(--ease), box-shadow .15s; }
+  .btn:active { transform: translateY(1px); }
+  .btn--primary { box-shadow: 0 6px 18px rgba(246,195,58,.22); }
+  #toggle-more[aria-expanded="true"] { background: rgba(255,255,255,.08); }
+
+  /* Barra de resultados */
+  .results-bar .count { font-variant-numeric: tabular-nums; }
+  .view-toggle button { display: inline-flex; align-items: center; gap: 7px; }
+  .view-toggle button svg { opacity: .8; }
+
+  /* Tarjetas */
+  .tile { cursor: pointer; display: flex; flex-direction: column; border-radius: var(--radius); }
+  .tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .tile__head { margin-top: 2px; gap: 14px; }
+  .tile__title { font-size: 1.04rem; line-height: 1.25; letter-spacing: -.01em; }
+  .tile__by { font-size: .85rem; }
+  .tile__platforms { font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile__platforms .more-plat { color: var(--text-dim); opacity: .8; }
+  .tile__desc { font-size: .9rem; line-height: 1.5; margin-top: 2px; }
+  .tile__more { display: none; }
+  .tile .cover { flex: none; }
+  .chips { gap: 5px; }
+  .chip { font-size: .76rem; padding: 2px 9px; }
+  .tile__rating { width: 44px; height: 44px; font-size: .8rem; font-variant-numeric: tabular-nums; }
+  .tile__rating.r-none { background: conic-gradient(rgba(255,255,255,.08) 0 100%); }
+  .tile__rating.r-none > span { opacity: .55; }
+  .tiles[aria-busy="true"] .tile:not(.tile--skeleton) { opacity: .5; transition: opacity .2s; }
+  .tile--skeleton { cursor: default; pointer-events: none; padding-bottom: 18px; }
+  .tile--skeleton .cover { background: var(--surface-2); margin-bottom: 14px; }
+  .sk { display: block; height: 12px; margin: 0 16px 10px; border-radius: 6px; background: var(--surface-2); }
+  .sk--title { height: 18px; width: 70%; }
+  .sk--short { width: 45%; }
+  .tile--skeleton .cover, .sk { background: linear-gradient(90deg, var(--surface-2) 0%, #2c3256 50%, var(--surface-2) 100%) 0 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .tile--skeleton .cover, .sk { animation: none; } }
+
+  /* Vista de lista */
+  .tiles.is-list .tile { display: grid; align-content: start; align-items: start; border-radius: 12px; min-height: 116px; }
+  .tiles.is-list .tile__head { align-items: center; }
+  .tiles.is-list .tile__rating { width: 40px; height: 40px; }
+  .tiles.is-list .tile .cover { border-radius: 12px 0 0 12px; }
+
+  /* Avisos */
+  .empty { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 18px 20px; border-radius: 12px; color: var(--text-dim); }
+  .empty strong { color: var(--text); }
+  .linklike { padding: 0; border: 0; background: none; color: var(--gold); font: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .error { border-radius: 12px; padding: 14px 18px; }
+
+  /* Paginación */
+  .pager { margin: 26px 0 8px; gap: 10px; }
+  .pages button { border-radius: 10px; }
+  .pages button:focus-visible { outline-offset: 2px; }
+  .pageinfo { margin-left: auto; font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) {
+    .pager { flex-wrap: nowrap; }
+    .pages li:not(:has([aria-current])) { display: none; }
+    .pageinfo { display: none; }
+    .pager .btn { flex: 1; }
+  }
+
+  /* Pie de página */
+  .site-footer { max-width: none; display: grid; grid-template-columns: 1.1fr 1.3fr 1.6fr; gap: 28px 40px; margin-top: 44px; padding: 30px 0 10px; font-size: .86rem; line-height: 1.55; }
+  .site-footer h2 { margin: 0 0 10px; font-size: .92rem; color: var(--text); }
+  .site-footer__logo { display: inline-block; margin-bottom: 6px; font-size: 1.6rem; font-weight: 800; letter-spacing: -.04em; text-decoration: none;
+    background: linear-gradient(100deg, #fff 15%, #c8d0ff 45%, var(--gold) 80%); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+  .site-footer__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .site-footer__list li { padding-left: 14px; position: relative; }
+  .site-footer__list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.25); }
+  .site-footer a { text-decoration: none; border-bottom: 1px solid rgba(246,195,58,.35); }
+  .site-footer a:hover { border-bottom-color: var(--gold); }
+  .site-footer a.site-footer__logo { border-bottom: 0; }
+  .site-footer__links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px !important; }
+  .site-footer__fine { margin-top: 12px !important; opacity: .7; font-size: .8rem; }
+  .sw { display: inline-block; width: 9px; height: 9px; margin: 0 4px 0 2px; border-radius: 3px; background: var(--c); vertical-align: 0; }
+  @media (max-width: 900px) { .site-footer { grid-template-columns: 1fr; } }
+
+  /* Volver arriba */
+  .to-top { position: fixed; right: 20px; bottom: 20px; z-index: 20; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+    background: rgba(26,30,56,.85); backdrop-filter: blur(8px); border: 1px solid var(--edge); color: var(--text); cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.4); transition: background .15s, transform .2s var(--ease); }
+  .to-top:hover { background: var(--surface-2); transform: translateY(-2px); }
+
+  /* Detalle */
+  .detail__title { line-height: 1.1; margin-bottom: 6px; }
+  .detail__list { gap: 10px 18px; }
+  .detail__list dt { font-size: .86rem; padding-top: 1px; }
+  .scores { display: flex; flex-wrap: wrap; gap: 6px; }
+  .score { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 10px; border-radius: 8px; background: rgba(255,255,255,.06); border: 1px solid var(--edge); font-size: .86rem; }
+  .score b { font-size: 1rem; color: #fff; font-variant-numeric: tabular-nums; }
+  .score small { color: var(--text-dim); font-size: .78rem; }
+  .score--steam b { color: #8fd3ff; }
+  .score--famitsu b { color: #ffb4c4; }
+  .score--metacritic b { color: #a9e88c; }
+  .score--crítica b, .score--vgchartz b { color: var(--gold); }
+  .detail__desc { line-height: 1.6; color: #dde1f7; }
+  .stores { gap: 8px; }
+  .store { background: rgba(255,255,255,.04); transition: background .15s, border-color .15s; }
+  .store:hover { background: rgba(255,255,255,.1); }
+  .store--main { background: var(--gold); border-color: var(--gold) !important; color: var(--night) !important; }
+  .store--main:hover { background: #ffd35c; }
+  .detail__en summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; }
+  .detail__en summary::-webkit-details-marker { display: none; }
+  .detail__en summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .2s; }
+  .detail__en[open] summary::before { transform: rotate(45deg); }
+  .detail__actions { margin-top: 6px; }
+
+  /* Búsqueda instantánea */
+  .palette { overflow: hidden; display: flex; flex-direction: column; }
+  .palette:not([open]) { display: none; }
+  .palette__field { padding: 14px 16px; }
+  .palette__input { font-size: 1.15rem; }
+  .palette__esc { flex: none; }
+  .palette__list { flex: 1; min-height: 0; }
+  .palette__item { transition: background .1s; }
+  .palette__score.is-none { color: var(--text-dim); font-weight: 600; }
+  .palette__foot { display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--edge); color: var(--text-dim); font-size: .8rem; }
+  .palette__foot span { display: inline-flex; align-items: center; gap: 4px; }
+  @media (hover: none) { .palette__foot, .palette__esc { display: none; } }
+
+  @media (max-width: 760px) {
+    .masthead { flex-direction: column; align-items: stretch; gap: 14px; }
+    .quick { justify-content: center; }
+    .quick kbd { display: none; }
+    .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; }
+    .filters .field:nth-child(4) { grid-column: 1 / -1; }
+    .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .actions .btn { flex: 1 1 auto; }
+    .results-bar .count { font-size: .98rem; }
+    .view-toggle button { padding: 0 10px; }
+    .to-top { right: 14px; bottom: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -511,6 +703,7 @@
         <p id="summary">Cargando estadísticas…</p>
       </div>
       <button type="button" class="quick" id="open-palette" aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         Buscar un juego al instante <kbd>/</kbd>
       </button>
     </header>
@@ -533,7 +726,10 @@
       <div class="rail-wrap">
         <div class="rail-head">
           <h2>Los 15 mejor valorados</h2>
-          <p>Desliza para ver más</p>
+          <div class="rail-nav">
+            <button type="button" class="rail-btn" id="rail-prev" aria-label="Ver los anteriores"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" class="rail-btn" id="rail-next" aria-label="Ver los siguientes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
         </div>
         <ol id="rail" class="rail"></ol>
       </div>
@@ -541,7 +737,7 @@
 
     <ul id="genre-rail" class="genre-rail" aria-label="Filtrar por género"></ul>
 
-    <form id="filters" class="filters" autocomplete="off">
+    <form id="filters" class="filters" autocomplete="off" novalidate>
       <div class="field field--wide">
         <label for="q">Buscar</label>
         <input id="q" name="q" type="search" placeholder="Título o abreviatura: gta, cod, botw, ff7, mario n64">
@@ -559,8 +755,8 @@
         <select id="sort" name="sort">
           <option value="">Destacados</option>
           <option value="-reviews">Más populares</option>
-          <option value="-rating">Mejor rating</option>
-          <option value="rating">Menor rating</option>
+          <option value="-rating">Mejor valorados</option>
+          <option value="rating">Peor valorados</option>
           <option value="-year">Más recientes</option>
           <option value="year">Más antiguos</option>
           <option value="title">Título, de A a Z</option>
@@ -569,16 +765,16 @@
       </div>
       <div id="more-filters" class="more" hidden>
       <div class="field">
-        <label for="min_rating">Rating mínimo</label>
+        <label for="min_rating">Valoración mínima</label>
         <input id="min_rating" name="min_rating" type="number" min="0" max="100" inputmode="numeric" placeholder="0 a 100">
       </div>
       <div class="field">
         <label for="year_from">Año desde</label>
-        <input id="year_from" name="year_from" type="number" min="1950" max="2100" inputmode="numeric" placeholder="1991">
+        <input id="year_from" name="year_from" type="number" min="1950" max="2100" inputmode="numeric" placeholder="1977">
       </div>
       <div class="field">
         <label for="year_to">Año hasta</label>
-        <input id="year_to" name="year_to" type="number" min="1950" max="2100" inputmode="numeric" placeholder="2025">
+        <input id="year_to" name="year_to" type="number" min="1950" max="2100" inputmode="numeric" placeholder="2026">
       </div>
       <div class="field">
         <label for="limit">Por página</label>
@@ -601,13 +797,13 @@
     <div class="results-bar">
       <p id="count" class="count" aria-live="polite"></p>
       <div class="view-toggle" role="group" aria-label="Forma de ver los resultados">
-        <button type="button" data-view="grid" aria-pressed="true">Cuadrícula</button>
-        <button type="button" data-view="list" aria-pressed="false">Lista</button>
+        <button type="button" data-view="grid" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Cuadrícula</button>
+        <button type="button" data-view="list" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="2"/><rect x="3" y="10" width="18" height="4" rx="2"/><rect x="3" y="16" width="18" height="4" rx="2"/></svg>Lista</button>
       </div>
     </div>
     <p id="error" class="error" role="alert" hidden></p>
-    <ul id="tiles" class="tiles" aria-busy="false"></ul>
-    <p id="empty" class="empty" hidden>Ningún juego coincide con esos filtros. Quita alguno o limpia la búsqueda.</p>
+    <ul id="tiles" class="tiles" aria-busy="true"><li class="tile tile--skeleton" aria-hidden="true"><div class="cover"></div><span class="sk sk--title"></span><span class="sk"></span><span class="sk sk--short"></span></li><li class="tile tile--skeleton" aria-hidden="true"><div class="cover"></div><span class="sk sk--title"></span><span class="sk"></span><span class="sk sk--short"></span></li><li class="tile tile--skeleton" aria-hidden="true"><div class="cover"></div><span class="sk sk--title"></span><span class="sk"></span><span class="sk sk--short"></span></li><li class="tile tile--skeleton" aria-hidden="true"><div class="cover"></div><span class="sk sk--title"></span><span class="sk"></span><span class="sk sk--short"></span></li><li class="tile tile--skeleton" aria-hidden="true"><div class="cover"></div><span class="sk sk--title"></span><span class="sk"></span><span class="sk sk--short"></span></li><li class="tile tile--skeleton" aria-hidden="true"><div class="cover"></div><span class="sk sk--title"></span><span class="sk"></span><span class="sk sk--short"></span></li><li class="tile tile--skeleton" aria-hidden="true"><div class="cover"></div><span class="sk sk--title"></span><span class="sk"></span><span class="sk sk--short"></span></li><li class="tile tile--skeleton" aria-hidden="true"><div class="cover"></div><span class="sk sk--title"></span><span class="sk"></span><span class="sk sk--short"></span></li></ul>
+    <div id="empty" class="empty" hidden><strong>Ningún juego coincide.</strong> Prueba con otra palabra, una abreviatura como "gta" o "botw", o quita algún filtro. <button type="button" class="linklike" id="empty-clear">Limpiar filtros</button></div>
 
     <nav id="pager" class="pager" aria-label="Paginación" hidden>
       <button class="btn" type="button" id="prev">Anterior</button>
@@ -617,10 +813,32 @@
     </nav>
 
     <footer class="site-footer">
-      <p>Datos: 50 juegos escritos a mano; Switch y Switch 2 de la eShop (titledb), PS4, PS5, Xbox One y Series de VGChartz, notas de Metacritic y Famitsu, y los juegos de 28 consolas clásicas con sus carátulas de <a href="https://github.com/libretro-thumbnails" target="_blank" rel="noopener">libretro-thumbnails</a> y <a href="https://github.com/libretro/libretro-database" target="_blank" rel="noopener">libretro-database</a>; y todos los juegos de la tienda de Steam (25 844) del conjunto <a href="https://www.kaggle.com/datasets/nikdavis/steam-store-games" target="_blank" rel="noopener">Steam Store Games</a> (Nik Davis, CC BY 4.0), con información hasta 2019. Las imágenes se cargan desde Steam y Wikipedia y pertenecen a sus dueños.</p>
-      <p>El color de la franja indica el género principal: violeta para rol, rojo para acción y aventura, turquesa para disparos, lucha y deportes, azul para plataformas, puzles y estrategia, y verde para simulación, supervivencia y mundo abierto. La valoración con % es el porcentaje de reseñas positivas en Steam; sin %, es una nota de referencia de la crítica; en los demás juegos la nota viene de Metacritic, VGChartz o Famitsu (convertida a 100), y sin datos se muestra —. Puedes buscar por abreviatura: gta, cod, botw, ff7, smash…</p>
-      <p class="site-footer__links"><a href="https://github.com/Angets777/catalogo-videojuegos-api" target="_blank" rel="noopener">Código en GitHub</a><a class="tests-link" href="/pruebas">Pruebas del backend</a></p>
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="./" id="footer-home">JETAXX</a>
+        <p>Catálogo de videojuegos de PC y 34 consolas, con su API REST de consulta.</p>
+        <p class="site-footer__links"><a href="https://github.com/Angets777/catalogo-videojuegos-api" target="_blank" rel="noopener">Código en GitHub</a><a class="tests-link" href="/pruebas">Pruebas del backend</a></p>
+      </div>
+      <div>
+        <h2>De dónde salen los datos</h2>
+        <ul class="site-footer__list">
+          <li>PC: <a href="https://www.kaggle.com/datasets/nikdavis/steam-store-games" target="_blank" rel="noopener">Steam Store Games</a> (Nik Davis, CC BY 4.0), hasta 2019.</li>
+          <li>Switch y Switch 2: eShop de Nintendo, vía <a href="https://github.com/blawar/titledb" target="_blank" rel="noopener">titledb</a>.</li>
+          <li>PS4, PS5, Xbox One y Series: VGChartz 2024.</li>
+          <li>Consolas clásicas: <a href="https://github.com/libretro-thumbnails" target="_blank" rel="noopener">libretro-thumbnails</a> y <a href="https://github.com/libretro/libretro-database" target="_blank" rel="noopener">libretro-database</a>.</li>
+          <li>Notas: Steam, Metacritic, VGChartz y Famitsu.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Cómo leer las fichas</h2>
+        <ul class="site-footer__list">
+          <li>El círculo es la nota sobre 100; con %, el porcentaje de reseñas positivas en Steam; con —, sin nota.</li>
+          <li>La franja de color indica el género: <span class="sw" style="--c:#7a4fd6"></span>rol, <span class="sw" style="--c:#cf3a52"></span>acción, <span class="sw" style="--c:#14917f"></span>disparos y deportes, <span class="sw" style="--c:#2f62dd"></span>estrategia y puzles, <span class="sw" style="--c:#3f8f4a"></span>simulación y mundo abierto.</li>
+          <li>Busca por abreviatura: gta, cod, botw, ff7, smash. Pulsa <kbd>/</kbd> para buscar al instante.</li>
+        </ul>
+        <p class="site-footer__fine">Las carátulas pertenecen a sus dueños y se muestran desde sus sitios de origen.</p>
+      </div>
     </footer>
+    <button type="button" class="to-top" id="to-top" aria-label="Volver arriba" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
   </main>
 
 </div>
@@ -628,10 +846,11 @@
 <dialog id="palette" class="palette" aria-label="Búsqueda instantánea">
   <div class="palette__field">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="palette-input" class="palette__input" type="search" placeholder="Un juego o su abreviatura: gta, tlou, smash, mk" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
-    <span class="palette__hint">↑ ↓ para moverte · Enter para abrir · Esc para cerrar</span>
+    <input id="palette-input" class="palette__input" type="text" placeholder="Busca un juego o una abreviatura (gta, botw…)" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+    <kbd class="palette__esc">Esc</kbd>
   </div>
   <ul id="palette-list" class="palette__list" role="listbox" aria-label="Resultados"></ul>
+  <div class="palette__foot"><span><kbd>↑</kbd><kbd>↓</kbd> moverte</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> cerrar</span></div>
 </dialog>
 
 <dialog id="detail" class="detail" aria-labelledby="detail-title">
@@ -2796,6 +3015,18 @@
     : game.rating_source ? `${game.rating}/100 según ${game.rating_source}` : `Nota de referencia de la crítica: ${game.rating}`;
   const fmtNum = (n) => Number(n).toLocaleString('es');
   // "Metacritic 92/100 · Famitsu 40/40 · Steam 87 % (3.046.717 reseñas)"
+  function scoreBadges(game) {
+    const box = el('div', 'scores');
+    for (const r of game.ratings || []) {
+      const b = el('span', `score score--${r.src.toLowerCase()}`);
+      b.append(r.src + ' ', el('b', '', r.src === 'Steam' ? `${r.v} %` : String(r.v).replace('.', ',')));
+      if (r.src !== 'Steam') b.append(el('small', '', `/${r.max}`));
+      else if (r.n) b.append(el('small', '', `${fmtNum(r.n)} reseñas`));
+      box.append(b);
+    }
+    if (!box.children.length) box.append('Sin datos');
+    return box;
+  }
   const ratingsText = (game) => (game.ratings || []).map((r) =>
     r.src === 'Steam' ? `Steam ${r.v} % positivas${r.n ? ` (${fmtNum(r.n)} reseñas)` : ''}`
       : `${r.src} ${String(r.v).replace('.', ',')}/${r.max}`).join(' · ');
@@ -3009,9 +3240,10 @@
       if (res.ok) SAMPLE = withImages(await res.json());
     } catch (e) { /* se queda con los datos incluidos */ }
   }
+  const SIM_TRUST = { Metacritic: 3000, Famitsu: 2000, VGChartz: 30 };
   const simScore = (g) => {
     if (g.rating === null || g.rating === undefined) return -1;
-    const n = g.reviews === undefined ? 5000 : g.reviews;
+    const n = g.reviews !== undefined ? g.reviews : g.rating_source ? SIM_TRUST[g.rating_source] || 30 : 5000;
     return (g.rating * n + 75 * 200) / (n + 200);
   };
   const STATUS_TEXT = { 200: 'OK', 400: 'Bad Request', 404: 'Not Found' };
@@ -3219,9 +3451,17 @@
     return result.body;
   }
 
+  const FRIENDLY = {
+    min_rating: 'La valoración mínima debe ser un número entre 0 y 100.',
+    year_from: 'El "año desde" debe ser un año entre 1950 y 2100.',
+    year_to: 'El "año hasta" debe ser un año entre 1950 y 2100.',
+    year: 'El año debe estar entre 1950 y 2100.'
+  };
   function showError(message) {
-    errorMsg.textContent = message;
+    const field = (String(message).match(/'([a-z_]+)'/) || [])[1];
+    errorMsg.textContent = FRIENDLY[field] || message;
     errorMsg.hidden = false;
+    emptyMsg.hidden = true;
   }
 
   // ---------- Carga inicial ----------
@@ -3239,7 +3479,7 @@
     for (const [select, list] of [[$('#genre'), mainGenres], [$('#platform'), platforms.data]]) {
       for (const item of list) {
         const label = select.id === 'genre' ? genreLabel(item.name) : item.name;
-        const option = el('option', '', `${label} (${item.count})`);
+        const option = el('option', '', `${label} (${fmtNum(item.count)})`);
         option.value = item.name;
         select.append(option);
       }
@@ -3275,18 +3515,21 @@
     const chips = el('ul', 'chips');
     for (const genre of game.genres) chips.append(el('li', 'chip', genreLabel(genre)));
 
-    const more = el('button', 'tile__more', 'Ver detalle');
-    more.type = 'button';
-    more.setAttribute('aria-label', `Ver detalle de ${game.title}`);
-    more.addEventListener('click', () => openDetail(game.id));
+    const more = el('span', 'tile__more', 'Ver detalle');
+    item.tabIndex = 0;
+    item.setAttribute('role', 'button');
+    item.setAttribute('aria-label', `${game.title}: ver detalle`);
+    item.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openDetail(game.id); }
+    });
 
     item.append(
       buildCover(game, 'cover'),
       head,
       el('p', 'tile__by', byLine(game)),
       chips,
-      el('p', 'tile__platforms', game.platforms.join(', ')),
-      el('p', 'tile__desc', game.description),
+      platformLine(game),
+      el('p', 'tile__desc', shortDesc(game)),
       more
     );
     // Toda la tarjeta abre el detalle (el botón sigue para el teclado)
@@ -3294,6 +3537,21 @@
       if (!event.target.closest('button, a')) openDetail(game.id);
     });
     return item;
+  }
+
+  // En la tarjeta: solo la parte propia de la descripción (los datos ya se ven aparte)
+  function shortDesc(game) {
+    const d = String(game.description || '');
+    const cut = d.search(/\s(Fue desarrollado|Salió en|Ha vendido|Tiene [\d.]+ reseñas|La revista japonesa|Admite hasta)/);
+    return (cut > 30 ? d.slice(0, cut) : d).trim();
+  }
+  function platformLine(game) {
+    const p = el('p', 'tile__platforms');
+    const shown = game.platforms.slice(0, 3);
+    p.append(shown.join(', '));
+    if (game.platforms.length > 3) p.append(' ', el('span', 'more-plat', `+${game.platforms.length - 3}`));
+    p.title = game.platforms.join(', ');
+    return p;
   }
 
   // Números de página: 1 … 4 5 [6] 7 8 … 88
@@ -3306,7 +3564,7 @@
     nums.forEach((n, i) => {
       if (i && n - nums[i - 1] > 1) items.push(el('li', 'gap', '…'));
       const li = el('li');
-      const b = el('button', '', String(n));
+      const b = el('button', '', fmtNum(n));
       b.type = 'button';
       b.setAttribute('aria-label', `Página ${n}`);
       if (n === current) b.setAttribute('aria-current', 'page');
@@ -3328,9 +3586,9 @@
   function render(games, meta) {
     tiles.replaceChildren(...games.map(buildTile));
     emptyMsg.hidden = games.length > 0;
-    countLine.textContent = meta.total === 1 ? '1 juego encontrado.' : `${meta.total} juegos encontrados.`;
+    countLine.textContent = meta.total === 1 ? '1 juego' : `${fmtNum(meta.total)} juegos`;
     pager.hidden = meta.pages <= 1;
-    pageInfo.textContent = `Página ${meta.page} de ${meta.pages}`;
+    pageInfo.textContent = `Página ${fmtNum(meta.page)} de ${fmtNum(meta.pages)}`;
     renderPages(meta.page, meta.pages);
     prevBtn.disabled = meta.page <= 1;
     nextBtn.disabled = meta.page >= meta.pages;
@@ -3389,6 +3647,9 @@
       render(data, meta);
     } catch (err) {
       if (seq !== searchSeq) return;
+      tiles.replaceChildren();
+      countLine.textContent = '';
+      pager.hidden = true;
       showError(err.message);
     } finally {
       if (seq === searchSeq) tiles.setAttribute('aria-busy', 'false');
@@ -3403,7 +3664,7 @@
     const list = $('#detail-list');
     list.replaceChildren();
     const rows = [
-      ['Valoraciones', ratingsText(game) || 'Sin datos'],
+      ['Valoraciones', scoreBadges(game)],
       ['Año', game.year ? String(game.year) : 'Sin datos'],
       ['Géneros', game.genres.map(genreLabel).join(', ')],
       ['Plataformas', game.platforms.join(', ')],
@@ -3411,14 +3672,18 @@
       ['Distribuidora', game.publisher]
     ];
     if (game.sales) rows.push(['Ventas', `${String(game.sales).replace('.', ',')} millones (VGChartz)`]);
-    for (const [term, value] of rows) list.append(el('dt', '', term), el('dd', '', value));
+    for (const [term, value] of rows) {
+      const dd = el('dd');
+      dd.append(value);
+      list.append(el('dt', '', term), dd);
+    }
     $('#detail-desc').textContent = game.description;
     $('#detail-en').hidden = !game.summary_en;
     $('#detail-en').open = false;
     $('#detail-en-text').textContent = game.summary_en || '';
-    $('#detail-stores').replaceChildren(...storeLinks(game).map(([label, url]) => {
+    $('#detail-stores').replaceChildren(...storeLinks(game).map(([label, url], i) => {
       const li = el('li');
-      const a = el('a', 'store', label);
+      const a = el('a', i === 0 ? 'store store--main' : 'store', label);
       a.href = url;
       a.target = '_blank';
       a.rel = 'noopener';
@@ -3564,11 +3829,30 @@
     tilt();
   }
 
+  function railStep(dir) {
+    const rail = $('#rail');
+    rail.scrollBy({ left: dir * rail.clientWidth * 0.8, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+  function updateRailNav() {
+    const rail = $('#rail');
+    $('#rail-prev').disabled = rail.scrollLeft < 8;
+    $('#rail-next').disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8;
+  }
+  $('#rail-prev').addEventListener('click', () => railStep(-1));
+  $('#rail-next').addEventListener('click', () => railStep(1));
+  $('#rail').addEventListener('scroll', () => requestAnimationFrame(updateRailNav), { passive: true });
+
+  const toTop = $('#to-top');
+  window.addEventListener('scroll', () => { toTop.hidden = window.scrollY < 1200; }, { passive: true });
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+  $('#empty-clear').addEventListener('click', () => $('#clear-filters').click());
+
   async function initShowcase() {
     try {
       const { data } = await api('/api/games?sort=-rating&limit=30');
       if (!data.length) return;
       buildRail(data.slice(0, 15));
+      updateRailNav();
       spotPool = data.filter((g) => firstImage(g)).sort(() => Math.random() - 0.5);
       if (!spotPool.length) spotPool = data;
       showSpot(spotPool[0]);
@@ -3592,7 +3876,7 @@
       const b = el('button', 'genre-chip');
       b.type = 'button';
       b.dataset.value = o.value;
-      const m = o.textContent.match(/^(.*) \((\d+)\)$/);
+      const m = o.textContent.match(/^(.*) \(([\d.]+)\)$/);
       b.append(document.createTextNode(m ? m[1] : o.textContent));
       if (m) b.append(el('small', '', m[2]));
       b.addEventListener('click', () => {
@@ -3673,7 +3957,7 @@
       const title = el('span', 'palette__title');
       title.append(highlightText(game.title, q));
       text.append(title, el('span', 'palette__sub', `${game.platforms.join(', ')} · ${[game.year, game.genres.slice(0, 2).map(genreLabel).join(', ')].filter(Boolean).join(' · ')}`));
-      li.append(buildCover(game, 'cover'), text, el('span', 'palette__score', ratingText(game)));
+      li.append(buildCover(game, 'cover'), text, el('span', hasRating(game) ? 'palette__score' : 'palette__score is-none', ratingText(game)));
       li.addEventListener('mousemove', () => { if (pActive !== i) { pActive = i; markActive(); } });
       li.addEventListener('click', () => choose(i));
       return li;
@@ -3715,6 +3999,7 @@
   }
   pInput.addEventListener('input', () => { clearTimeout(pTimer); pTimer = setTimeout(queryPalette, 140); });
   pInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') { event.preventDefault(); palette.close(); return; }
     if (event.key === 'ArrowDown') { event.preventDefault(); pActive = Math.min(pActive + 1, pResults.length - 1); markActive(); }
     else if (event.key === 'ArrowUp') { event.preventDefault(); pActive = Math.max(pActive - 1, 0); markActive(); }
     else if (event.key === 'Enter') { event.preventDefault(); choose(pActive); }
@@ -3737,6 +4022,7 @@
     }
     // JETAXX lleva a la página principal: la misma dirección, sin búsqueda ni filtros
     $('#home-link').href = location.pathname;
+    $('#footer-home').href = location.pathname;
     applyURL();
     buildGenreRail();
     initShowcase();

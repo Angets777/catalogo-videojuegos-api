@@ -10,23 +10,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --plastic: #d8d7df;
-    --panel: #f3f2f7;
-    --ink: #1d2135;
-    --ink-soft: #545a72;
-    --line: #b9b8c8;
-    --cobalt: #2c46d6;
-    --pass: #1d7a4a;
-    --pass-bg: #dff3e7;
-    --fail: #a3172a;
-    --fail-bg: #fde4e4;
-    --server: #141a2e;
+    color-scheme: dark;
+    --plastic: #0c0e1c;
+    --panel: #1a1e38;
+    --ink: #eef0ff;
+    --ink-soft: #a2a8cc;
+    --line: rgba(255,255,255,.12);
+    --cobalt: #f6c33a;
+    --pass: #69d39a;
+    --pass-bg: rgba(105,211,154,.14);
+    --fail: #ff8a9a;
+    --fail-bg: rgba(255,138,154,.14);
+    --server: #141730;
   }
   *, *::before, *::after { box-sizing: border-box; }
   body {
     margin: 0;
-    background: var(--plastic);
+    background: radial-gradient(1200px 600px at 80% -10%, rgba(111,134,255,.18), transparent 60%), var(--plastic);
     color: var(--ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
     font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
     line-height: 1.5;
   }
@@ -35,13 +38,14 @@
   code, .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
 
   .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 56px; }
+  h1 a { background: linear-gradient(100deg, #fff 15%, #c8d0ff 45%, #f6c33a 80%); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
   h1 { margin: 0 0 6px; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.02; letter-spacing: -0.025em; font-weight: 760; }
   .lead { margin: 0 0 18px; color: var(--ink-soft); max-width: 70ch; }
 
   .bar {
     display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
-    margin: 0 0 16px; padding: 14px 16px;
-    background: var(--server); color: #fff; border-radius: 10px;
+    margin: 0 0 16px; padding: 16px 18px;
+    background: var(--server); color: #fff; border-radius: 16px; border: 1px solid var(--line);
   }
   .score { margin: 0; font-size: 1.25rem; font-weight: 700; flex: 1 1 260px; }
   .score .mono { font-size: 0.95rem; font-weight: 400; color: #98a3cc; display: block; }
@@ -49,7 +53,7 @@
   .score.is-bad { color: #ff9494; }
   .btn {
     min-height: 40px; padding: 9px 16px; border-radius: 6px; font-weight: 600; cursor: pointer;
-    background: var(--cobalt); border: 1px solid var(--cobalt); color: #fff; text-decoration: none;
+    background: var(--cobalt); border: 1px solid var(--cobalt); color: #0c0e1c; text-decoration: none;
     display: inline-flex; align-items: center;
   }
   .btn--ghost { background: transparent; border-color: #98a3cc; color: #fff; }
@@ -60,27 +64,27 @@
     display: grid;
     grid-template-columns: 2.2rem minmax(0, 1.25fr) minmax(0, 1.5fr) minmax(0, 1.3fr) 7.5rem;
     gap: 6px 16px; align-items: start;
-    padding: 12px 14px; background: var(--panel); border-radius: 6px;
+    padding: 14px 16px; background: var(--panel); border-radius: 12px; border: 1px solid var(--line);
     border-left: 6px solid var(--line);
   }
   .test.is-pass { border-left-color: var(--pass); }
-  .test.is-fail { border-left-color: var(--fail); background: #fff4f4; }
+  .test.is-fail { border-left-color: var(--fail); background: #2a1622; }
   .test__n { font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
   .test__name { font-weight: 650; }
   .test__req { font-size: 0.85rem; word-break: break-all; }
-  .test__req .verb { color: var(--cobalt); font-weight: 500; }
+  .test__req .verb { color: #9db4ff; font-weight: 500; }
   .test__got { font-size: 0.9rem; color: var(--ink-soft); }
   .test__got b { color: var(--ink); }
   .k { display: block; font-size: 0.75rem; font-weight: 600; color: var(--ink-soft); }
   .badge {
     justify-self: end; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
-    background: #e6e5ee; color: var(--ink-soft);
+    background: rgba(255,255,255,.08); color: var(--ink-soft);
   }
   .is-pass .badge { background: var(--pass-bg); color: var(--pass); }
   .is-fail .badge { background: var(--fail-bg); color: var(--fail); }
 
   .note { margin: 18px 0 0; font-size: 0.88rem; color: var(--ink-soft); max-width: 75ch; }
-  .down { margin: 0 0 16px; padding: 14px 16px; background: var(--fail-bg); color: #7a1620; border: 1px solid #e9a3a8; border-radius: 6px; }
+  .down { margin: 0 0 16px; padding: 14px 16px; background: var(--fail-bg); color: #ffc4cc; border: 1px solid #7a2a3a; border-radius: 10px; }
 
   @media (max-width: 860px) {
     .test { grid-template-columns: 2rem minmax(0, 1fr) auto; }
@@ -133,7 +137,7 @@
       check: (r) => {
         if (r.status !== 200) fail(`código ${r.status}`);
         if (r.body.data.length !== 10) fail(`llegaron ${r.body.data.length} juegos`);
-        return `${r.body.data.length} juegos de ${r.body.meta.total} en total`;
+        return `${r.body.data.length} juegos de ${r.body.meta.total.toLocaleString('es')} en total`;
       }
     },
     {
@@ -141,7 +145,7 @@
       path: '/api/games?page=2&limit=5', expect: '200, página 2 con 5 juegos',
       check: (r) => {
         if (r.body.meta.page !== 2 || r.body.data.length !== 5) fail(`página ${r.body.meta.page}, ${r.body.data.length} juegos`);
-        return `página ${r.body.meta.page} de ${r.body.meta.pages}, ${r.body.data.length} juegos`;
+        return `página ${r.body.meta.page} de ${r.body.meta.pages.toLocaleString('es')}, ${r.body.data.length} juegos`;
       }
     },
     {
@@ -151,7 +155,7 @@
         const t = titles(r.body);
         if (!t.some((x) => /zelda/i.test(x))) fail('no trajo juegos de Zelda');
         if (!r.body.data.every((g) => /zelda/i.test(`${g.title} ${g.developer} ${g.publisher} ${g.description}`))) fail('trajo juegos que no mencionan Zelda');
-        return `${t.length} juegos: ${t.join(', ')}`;
+        return `${t.length} juegos: ${t.slice(0, 3).join(', ')}${t.length > 3 ? '…' : ''}`;
       }
     },
     {
@@ -208,7 +212,7 @@
       check: (r) => {
         const d = r.body.data;
         if (r.status !== 200 || !d.total_games) fail(`código ${r.status}`);
-        return `${d.total_games} juegos, de ${d.oldest_year} a ${d.newest_year}`;
+        return `${d.total_games.toLocaleString('es')} juegos, de ${d.oldest_year} a ${d.newest_year}`;
       }
     },
     {
