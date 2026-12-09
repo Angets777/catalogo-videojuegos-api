@@ -3,7 +3,7 @@
 API REST de solo consulta (GET) sobre 88 186 videojuegos de PC y 34 consolas, con una página web que la consulta. Hecha con Node.js y Express.
 
 - **Backend:** `server.js`, con los datos en `games.json`.
-- **Frontend:** `index.html`, que consulta la API con `fetch()`.
+- **Frontend:** `index.html`, que consulta la API con `fetch()`. Tiene portada con destacados, sección Explorar con filtros, Consolas, Los 100 mejores y una ficha por juego (`#/juego/7`). La tipografía (Archivo, licencia SIL OFL) está en `fonts/`.
 - **Pruebas:** `/pruebas` en el navegador y `npm test` en la terminal.
 
 ## Ejecutar en local

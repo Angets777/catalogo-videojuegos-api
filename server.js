@@ -166,6 +166,9 @@ app.get('/search.js', (req, res) => {
   res.sendFile(path.join(__dirname, 'search.js'));
 });
 
+// Tipografía de la página (Archivo, licencia SIL OFL), servida desde el propio servidor
+app.use('/fonts', express.static(path.join(__dirname, 'fonts'), { maxAge: '30d', immutable: true }));
+
 app.get('/pruebas', (req, res) => {
   res.sendFile(path.join(__dirname, 'pruebas.html'));
 });

@@ -31,6 +31,12 @@ test('GET / sirve el frontend HTML', async () => {
   assert.match(await res.text(), /JETAXX/);
 });
 
+test('la tipografía de la página se sirve desde el propio servidor', async () => {
+  const res = await fetch(`${base}/fonts/archivo-latin.woff2`);
+  assert.equal(res.status, 200);
+  assert.ok((await res.arrayBuffer()).byteLength > 10000);
+});
+
 test('index.html incluye los juegos escritos a mano de games.json', async () => {
   const html = await (await fetch(base + '/')).text();
   const match = html.match(/<script id="games-data" type="application\/json">([\s\S]*?)<\/script>/);
