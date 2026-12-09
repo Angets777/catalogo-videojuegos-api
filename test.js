@@ -28,7 +28,7 @@ test('GET / sirve el frontend HTML', async () => {
   const res = await fetch(base + '/');
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type'), /text\/html/);
-  assert.match(await res.text(), /Catálogo de videojuegos/);
+  assert.match(await res.text(), /JETAXX/);
 });
 
 test('index.html incluye los juegos escritos a mano de games.json', async () => {

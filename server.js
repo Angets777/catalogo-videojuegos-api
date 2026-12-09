@@ -169,7 +169,7 @@ app.get('/pruebas', (req, res) => {
 
 app.get('/api', (req, res) => {
   res.json({
-    name: 'API de videojuegos',
+    name: 'API de JETAXX',
     version: '1.0.0',
     endpoints: {
       'GET /': 'Frontend web que consume esta API',
@@ -322,7 +322,7 @@ app.use((err, req, res, next) => {
 if (require.main === module) {
   const port = process.env.PORT || 3000;
   app.listen(port, () => {
-    console.log(`API de videojuegos escuchando en http://localhost:${port}`);
+    console.log(`JETAXX: API de videojuegos escuchando en http://localhost:${port}`);
     console.log(`Frontend: http://localhost:${port}   Pruebas: http://localhost:${port}/pruebas`);
     console.log('Cada petición que llegue se mostrará aquí. Ctrl + C para apagar el servidor.\n');
   });

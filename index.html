@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catálogo de videojuegos</title>
+<title>JETAXX · Catálogo de videojuegos</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%232c46d6%22/%3E%3Cpath d=%22M20 19h24c7.5 0 12.5 5.2 13.6 12.6l2 13.2c.8 5.2-5.4 8.4-9.2 4.7L44 43H20l-6.4 6.5c-3.8 3.7-10-.5-9.2-4.7l2-13.2C7.5 24.2 12.5 19 20 19z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M17 27h5v5h5v5h-5v5h-5v-5h-5v-5h5z%22 fill=%22%231d2135%22/%3E%3Ccircle cx=%2245%22 cy=%2229.5%22 r=%223.6%22 fill=%22%23f2c230%22/%3E%3Ccircle cx=%2245%22 cy=%2239.5%22 r=%223.6%22 fill=%22%23f2c230%22/%3E%3Ccircle cx=%2240%22 cy=%2234.5%22 r=%223.6%22 fill=%22%23f2c230%22/%3E%3Ccircle cx=%2250%22 cy=%2234.5%22 r=%223.6%22 fill=%22%23f2c230%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -280,10 +280,11 @@
     letter-spacing: -0.045em;
     line-height: 0.92;
     font-variation-settings: "opsz" 96;
-    background: linear-gradient(100deg, #fff 30%, #c8d0ff 60%, var(--gold) 100%);
+    background: linear-gradient(100deg, #fff 15%, #c8d0ff 45%, var(--gold) 80%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .masthead p { color: var(--text-dim); }
+  .masthead .tagline { margin: 2px 0 4px; color: var(--text); font-size: 1.15rem; font-weight: 650; letter-spacing: .01em; }
   .quick {
     display: inline-flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 10px 0 16px;
     background: var(--surface); border: 1px solid var(--edge); border-radius: 999px; color: var(--text-dim);
@@ -502,7 +503,8 @@
   <main class="catalog">
     <header class="masthead">
       <div>
-        <h1>Catálogo de videojuegos</h1>
+        <h1>JETAXX</h1>
+        <p class="tagline">Catálogo de videojuegos</p>
         <p id="summary">Cargando estadísticas…</p>
       </div>
       <button type="button" class="quick" id="open-palette" aria-haspopup="dialog">

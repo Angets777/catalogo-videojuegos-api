@@ -1,4 +1,4 @@
-# Catálogo de videojuegos: API REST de consulta
+# JETAXX: catálogo de videojuegos
 
 API REST de solo consulta (GET) sobre 88 186 videojuegos de PC y 34 consolas, con una página web que la consulta. Hecha con Node.js y Express.
 
