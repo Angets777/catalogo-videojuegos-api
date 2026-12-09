@@ -165,10 +165,10 @@
     },
     {
       name: 'Búsqueda sin tildes',
-      path: '/api/games?q=mitologia', expect: '200 y encuentra "mitología"',
+      path: '/api/games?q=pokemon&limit=5', expect: '200 y encuentra "Pokémon"',
       check: (r) => {
-        if (!r.body.data.length) fail('no encontró nada');
-        return titles(r.body).join(', ');
+        if (!r.body.data.length || !r.body.data.every((g) => /pok[eé]mon/i.test(g.title))) fail('no encontró juegos de Pokémon');
+        return titles(r.body).slice(0, 3).join(', ');
       }
     },
     {

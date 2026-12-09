@@ -195,6 +195,14 @@
   .tile__rating.r-mid { background: #dfe3ee; }
   .tile__rating.r-low { background: #f6cfd2; }
   .detail__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .detail__sub { margin: 18px 0 8px; font-size: 1rem; }
+  .stores { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; padding: 0; list-style: none; }
+  .store { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); color: inherit; font-weight: 600; text-decoration: none; }
+  .store:hover { border-color: currentColor; }
+  .detail__note { margin: 0 0 18px; font-size: .82rem; opacity: .7; }
+  .detail__en { margin: 0 0 6px; }
+  .detail__en summary { cursor: pointer; font-weight: 600; opacity: .85; }
+  .detail__en p { margin: 8px 0 0; opacity: .85; }
   .site-footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); max-width: 80ch; font-size: 0.88rem; color: var(--ink-soft); }
   .site-footer p { margin: 0 0 10px; }
   .site-footer a { color: var(--cobalt); font-weight: 600; text-underline-offset: 3px; }
@@ -604,8 +612,8 @@
     </nav>
 
     <footer class="site-footer">
-      <p>Datos: 50 juegos escritos a mano; los juegos de 28 consolas con sus carátulas de <a href="https://github.com/libretro-thumbnails" target="_blank" rel="noopener">libretro-thumbnails</a> y <a href="https://github.com/libretro/libretro-database" target="_blank" rel="noopener">libretro-database</a>; y todos los juegos de la tienda de Steam (25 844) del conjunto <a href="https://www.kaggle.com/datasets/nikdavis/steam-store-games" target="_blank" rel="noopener">Steam Store Games</a> (Nik Davis, CC BY 4.0), con información hasta 2019. Las imágenes se cargan desde Steam y Wikipedia y pertenecen a sus dueños.</p>
-      <p>El color de la franja indica el género principal: violeta para rol, rojo para acción y aventura, turquesa para disparos, lucha y deportes, azul para plataformas, puzles y estrategia, y verde para simulación, supervivencia y mundo abierto. La valoración con % es el porcentaje de reseñas positivas en Steam; sin %, es una nota de referencia de la crítica; los juegos de consola no tienen valoración (—). Puedes buscar por abreviatura: gta, cod, botw, ff7, smash…</p>
+      <p>Datos: 50 juegos escritos a mano; Switch y Switch 2 de la eShop (titledb), PS4, PS5, Xbox One y Series de VGChartz, notas de Metacritic y Famitsu, y los juegos de 28 consolas clásicas con sus carátulas de <a href="https://github.com/libretro-thumbnails" target="_blank" rel="noopener">libretro-thumbnails</a> y <a href="https://github.com/libretro/libretro-database" target="_blank" rel="noopener">libretro-database</a>; y todos los juegos de la tienda de Steam (25 844) del conjunto <a href="https://www.kaggle.com/datasets/nikdavis/steam-store-games" target="_blank" rel="noopener">Steam Store Games</a> (Nik Davis, CC BY 4.0), con información hasta 2019. Las imágenes se cargan desde Steam y Wikipedia y pertenecen a sus dueños.</p>
+      <p>El color de la franja indica el género principal: violeta para rol, rojo para acción y aventura, turquesa para disparos, lucha y deportes, azul para plataformas, puzles y estrategia, y verde para simulación, supervivencia y mundo abierto. La valoración con % es el porcentaje de reseñas positivas en Steam; sin %, es una nota de referencia de la crítica; en los demás juegos la nota viene de Metacritic, VGChartz o Famitsu (convertida a 100), y sin datos se muestra —. Puedes buscar por abreviatura: gta, cod, botw, ff7, smash…</p>
       <p class="site-footer__links"><a href="https://github.com/Angets777/catalogo-videojuegos-api" target="_blank" rel="noopener">Código en GitHub</a><a class="tests-link" href="/pruebas">Pruebas del backend</a></p>
     </footer>
   </main>
@@ -629,9 +637,15 @@
     <p id="detail-by" class="detail__by"></p>
     <dl id="detail-list" class="detail__list"></dl>
     <p id="detail-desc" class="detail__desc"></p>
+    <details id="detail-en" class="detail__en" hidden>
+      <summary>Resumen original de Metacritic (en inglés)</summary>
+      <p id="detail-en-text" lang="en"></p>
+    </details>
+    <h3 class="detail__sub">Dónde conseguirlo</h3>
+    <ul id="detail-stores" class="stores"></ul>
+    <p class="detail__note">Steam enlaza directo a la ficha del juego; las demás tiendas abren su búsqueda con el nombre del juego.</p>
     <div class="detail__actions">
       <button class="btn btn--primary" type="button" data-close>Cerrar</button>
-      <a id="detail-steam" class="btn" href="#" target="_blank" rel="noopener" hidden>Ver en Steam</a>
     </div>
   </div>
 </dialog>
@@ -652,13 +666,38 @@
     "developer": "Nintendo EPD",
     "publisher": "Nintendo",
     "rating": 97,
-    "description": "Exploración libre de un Hyrule en ruinas, con física y sistemas que invitan a improvisar.",
+    "description": "Exploración libre de un Hyrule en ruinas, con física y sistemas que invitan a improvisar. Fue desarrollado por Nintendo EPD y publicado por Nintendo y salió en 2017 para Nintendo Switch y Wii U. La revista japonesa Famitsu le dio 40 de 40 puntos.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/2ec5744b83f03e16e24903607f28e1e174ed50e53b99a2c42b35eebfa0b624d4.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/16259342084f704aa52da956cf1b1a9c2ad1f88b3de6c3e263c350813e7ccd1f.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/The_Legend_of_Zelda_Breath_of_the_Wild.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/The_Legend_of_Zelda_-_Breath_of_the_Wild.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Breath_of_the_Wild_cover.jpg"
     ],
-    "boxart": "Nintendo_-_Wii_U/Legend of Zelda, The - Breath of the Wild (USA) (En,Fr,Es)"
+    "boxart": "Nintendo_-_Wii_U/Legend of Zelda, The - Breath of the Wild (USA) (En,Fr,Es)",
+    "summary_en": "Ignore everything you know about The Legend of Zelda games. Step into a world of discovery, exploration and adventure in The Legend of Zelda: Breath of the Wild.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 97,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 97,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 10,
+        "max": 10
+      },
+      {
+        "src": "Famitsu",
+        "v": 40,
+        "max": 40
+      }
+    ]
   },
   {
     "id": 2,
@@ -677,12 +716,29 @@
     "developer": "CD Projekt Red",
     "publisher": "CD Projekt",
     "rating": 92,
-    "description": "Geralt de Rivia busca a su hija adoptiva en un mundo abierto lleno de decisiones morales.",
+    "description": "Geralt de Rivia busca a su hija adoptiva en un mundo abierto lleno de decisiones morales. Fue desarrollado por CD Projekt Red y publicado por CD Projekt y salió en 2015 para PC, PlayStation 4, Xbox One y Nintendo Switch.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/3f7ee6aa3482b514bd443e116022b038a9728f017916ed37da3f09f731a7d5f2.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/fef0a997e4d9a83d307426c8097380d33f37e09a9003d46046ea3bb3e46e8b26.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_7461389AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_4545317AmericaFrontccc.jpg"
     ],
-    "steam_appid": 292030
+    "steam_appid": 292030,
+    "summary_en": "With the Empire attacking the Kingdoms of the North and the Wild Hunt, a cavalcade of ghastly riders, breathing down your neck, the only way to survive is to fight back.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 92,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 92,
+        "max": 100
+      }
+    ]
   },
   {
     "id": 3,
@@ -700,12 +756,38 @@
     "developer": "Rockstar Games",
     "publisher": "Rockstar Games",
     "rating": 97,
-    "description": "Arthur Morgan y la banda de Van der Linde en el ocaso del Salvaje Oeste.",
+    "description": "Arthur Morgan y la banda de Van der Linde en el ocaso del Salvaje Oeste. Fue desarrollado por Rockstar Games y salió en 2018 para PlayStation 4, Xbox One y PC. Ha vendido unos 19,71 millones de copias según VGChartz. La revista japonesa Famitsu le dio 39 de 40 puntos.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_4653215AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_1425733AmericaFrontccc.jpg"
     ],
-    "steam_appid": 1174180
+    "steam_appid": 1174180,
+    "summary_en": "Developed by the creators of Grand Theft Auto V and Red Dead Redemption, Red Dead Redemption 2 is an epic tale of life in America’s unforgiving heartland.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 97,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 97,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.8,
+        "max": 10
+      },
+      {
+        "src": "Famitsu",
+        "v": 39,
+        "max": 40
+      }
+    ],
+    "sales": 19.71
   },
   {
     "id": 4,
@@ -719,17 +801,34 @@
       "PC",
       "Nintendo Switch",
       "PlayStation 4",
-      "Xbox One"
+      "Xbox One",
+      "Nintendo Switch 2"
     ],
     "developer": "Team Cherry",
     "publisher": "Team Cherry",
     "rating": 87,
-    "description": "Un caballero sin nombre desciende a Hallownest, un reino subterráneo de insectos.",
+    "description": "Un caballero sin nombre desciende a Hallownest, un reino subterráneo de insectos. Fue desarrollado por Team Cherry y salió en 2017 para PC, Nintendo Switch, PlayStation 4, Xbox One y Nintendo Switch 2.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/4643fb058642335c523910f3a7910575f56372f612f7c0c9a497aaae978d3e51.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/91540557d07599fd6b8d63e544320fc682e71ec8d30f2b7c3d13568af18323be.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_2628768AmericaFrontccc.jpeg"
     ],
-    "steam_appid": 367520
+    "steam_appid": 367520,
+    "summary_en": "Hollow Knight is a 2D action-adventure game with an emphasis on traditional 2D animation and skillful gameplay. Journey to Hallownest, a vast and ancient underground kingdom inhabited by a bizarre collection of insects and monsters.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 87,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 90,
+        "max": 100
+      }
+    ]
   },
   {
     "id": 5,
@@ -750,12 +849,31 @@
     "developer": "Supergiant Games",
     "publisher": "Supergiant Games",
     "rating": 93,
-    "description": "Zagreus intenta escapar del inframundo griego en un roguelike donde cada intento avanza la historia.",
+    "description": "Zagreus intenta escapar del inframundo griego en un roguelike donde cada intento avanza la historia. Fue desarrollado por Supergiant Games y salió en 2020 para PC, Nintendo Switch, PlayStation 4, PlayStation 5, Xbox One y Xbox Series X/S.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/dbc8c55a21688b446a5c57711b726956483a14ef8c5ddb861f897c0595ccb6b5.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/ffb4843fac25d064a2d461e1c285d1face4caca8c7d6e817904e3ed12cc7c777.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_6711644AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_3992441AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_8427914AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_3890270AmericaFrontccc.jpg"
     ],
-    "steam_appid": 1145360
+    "steam_appid": 1145360,
+    "summary_en": "Defy the god of death as you hack and slash your way out of the Underworld in this rogue-like dungeon crawler from the creators of Bastion and Transistor.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 93,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 93,
+        "max": 100
+      }
+    ]
   },
   {
     "id": 6,
@@ -773,12 +891,34 @@
     "developer": "Maddy Makes Games",
     "publisher": "Maddy Makes Games",
     "rating": 94,
-    "description": "Madeline escala la montaña Celeste en un plataformas exigente sobre ansiedad y superación.",
+    "description": "Madeline escala la montaña Celeste en un plataformas exigente sobre ansiedad y superación. Fue desarrollado por Maddy Makes Games y salió en 2018 para PC, Nintendo Switch, PlayStation 4 y Xbox One.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/691ba3e0801180a9864cc8a7694b6f98097f9d9799bc7e3dc6db92f086759252.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/64a18f84f1ff5bdcf5ccfe4c89a8b1fc4642d8afc281001cc62b36f0396aef4b.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/504230/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/504230/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_7090562AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_3901199AmericaFrontccc.png"
     ],
-    "steam_appid": 504230
+    "steam_appid": 504230,
+    "summary_en": "Help Madeline survive her journey to the top of Celeste Mountain in this super-tight, hand-crafted platformer from the creators of TowerFall.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 94,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 92,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.3,
+        "max": 10
+      }
+    ]
   },
   {
     "id": 7,
@@ -798,12 +938,34 @@
     "developer": "FromSoftware",
     "publisher": "Bandai Namco Entertainment",
     "rating": 96,
-    "description": "Mundo abierto de FromSoftware creado junto a George R. R. Martin, en las Tierras Intermedias.",
+    "description": "Mundo abierto de FromSoftware creado junto a George R. R. Martin, en las Tierras Intermedias. Fue desarrollado por FromSoftware y publicado por Bandai Namco Entertainment y salió en 2022 para PC, PlayStation 4, PlayStation 5, Xbox One y Xbox Series X/S. La revista japonesa Famitsu le dio 39 de 40 puntos.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_4672017AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_8177486AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_4795232AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_5081355AmericaFrontccc.jpg"
     ],
-    "steam_appid": 1245620
+    "steam_appid": 1245620,
+    "summary_en": "A New World Created By Hidetaka Miyazaki And George R. R. Martin ELDEN RING, developed by FromSoftware, Inc. and BANDAI NAMCO Entertainment Inc., is a fantasy action-RPG adventure set within a world created by Hidetaka Miyazaki creator of…",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 96,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 96,
+        "max": 100
+      },
+      {
+        "src": "Famitsu",
+        "v": 39,
+        "max": 40
+      }
+    ]
   },
   {
     "id": 8,
@@ -820,13 +982,32 @@
     "developer": "FromSoftware",
     "publisher": "Namco Bandai Games",
     "rating": 89,
-    "description": "El juego que popularizó el combate castigador y el diseño de niveles interconectado de la saga.",
+    "description": "El juego que popularizó el combate castigador y el diseño de niveles interconectado de la saga. Fue desarrollado por FromSoftware y publicado por Namco Bandai Games y salió en 2011 para PC, PlayStation 3 y Xbox 360. Ha vendido unos 2,05 millones de copias según VGChartz.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570940/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/570940/header.jpg"
     ],
     "steam_appid": 570940,
-    "boxart": "Sony_-_PlayStation_3/Dark Souls (Japan)"
+    "boxart": "Sony_-_PlayStation_3/Dark Souls (Japan)",
+    "summary_en": "Project Dark (Working Title) is a brand new dark fantasy RPG designed to completely embrace the concepts of tension in dungeon exploration, fear in encountering enemies, the joy of new discoveries, and a high sense of achievement in…",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 89,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 89,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.1,
+        "max": 10
+      }
+    ],
+    "sales": 2.05
   },
   {
     "id": 9,
@@ -846,12 +1027,35 @@
     "developer": "Mojang Studios",
     "publisher": "Mojang Studios",
     "rating": 93,
-    "description": "Mundo de bloques para construir, explorar y sobrevivir, solo o en compañía.",
+    "description": "Mundo de bloques para construir, explorar y sobrevivir, solo o en compañía. Fue desarrollado por Mojang Studios y salió en 2011 para PC, PlayStation 4, Xbox One, Nintendo Switch y Mobile. Ha vendido unos 13,65 millones de copias según VGChartz.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/a28a81253e919298beab2295e39a56b7a5140ef15abdb56135655e5c221b2a3a.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/f87d7f4df76ea03ede6dabdee79ae96a6f9c05201b07fa9fe45196b3692ad476.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Minecraft_cover.png",
       "https://en.wikipedia.org/wiki/Special:FilePath/Minecraft_cover.jpg",
-      "https://en.wikipedia.org/wiki/Special:FilePath/Minecraft_Java_Edition_cover.png"
-    ]
+      "https://en.wikipedia.org/wiki/Special:FilePath/Minecraft_Java_Edition_cover.png",
+      "https://www.vgchartz.com/games/boxart/full_6776646AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_6418584AmericaFrontccc.jpg"
+    ],
+    "summary_en": "The game involves players creating and destroying various types of blocks in a three dimensional environment. The player takes an avatar that can destroy or create blocks, forming fantastic structures, creations and artwork across the…",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 93,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 93,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 10,
+        "max": 10
+      }
+    ],
+    "sales": 13.65
   },
   {
     "id": 10,
@@ -868,13 +1072,32 @@
     "developer": "Valve",
     "publisher": "Valve",
     "rating": 95,
-    "description": "Puzzles con portales, humor negro y cooperativo para dos jugadores en Aperture Science.",
+    "description": "Puzzles con portales, humor negro y cooperativo para dos jugadores en Aperture Science. Fue desarrollado por Valve y salió en 2011 para PC, PlayStation 3 y Xbox 360. Ha vendido unos 3,79 millones de copias según VGChartz.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/620/header.jpg"
     ],
     "steam_appid": 620,
-    "boxart": "Microsoft_-_Xbox_360/Portal 2 (USA)"
+    "boxart": "Microsoft_-_Xbox_360/Portal 2 (USA)",
+    "summary_en": "Valve is working on a full-length sequel to its award-winning, mind-bending puzzle action game for the Xbox 360 and PC.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 95,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 95,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.7,
+        "max": 10
+      }
+    ],
+    "sales": 3.79
   },
   {
     "id": 11,
@@ -889,12 +1112,30 @@
     "developer": "Valve",
     "publisher": "Valve",
     "rating": 96,
-    "description": "Gordon Freeman regresa a City 17 en un shooter que impulsó la física en los videojuegos.",
+    "description": "Gordon Freeman regresa a City 17 en un shooter que impulsó la física en los videojuegos. Fue desarrollado por Valve y salió en 2004.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/220/header.jpg"
     ],
-    "steam_appid": 220
+    "steam_appid": 220,
+    "summary_en": "[Metacritic's 2004 PC Game of the Year] By taking the suspense, challenge and visceral charge of the original, and adding startling new realism and responsiveness, Half-Life 2 opens the door to a world where the player's presence affects…",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 96,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 96,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.7,
+        "max": 10
+      }
+    ]
   },
   {
     "id": 12,
@@ -909,17 +1150,41 @@
       "PlayStation 4",
       "Xbox One",
       "Nintendo Switch",
-      "Mobile"
+      "Mobile",
+      "Nintendo Switch 2"
     ],
     "developer": "ConcernedApe",
     "publisher": "ConcernedApe",
     "rating": 89,
-    "description": "Heredas una granja abandonada y construyes una vida tranquila en el pueblo.",
+    "description": "Heredas una granja abandonada y construyes una vida tranquila en el pueblo. Fue desarrollado por ConcernedApe y salió en 2016 para PC, PlayStation 4, Xbox One, Nintendo Switch, Mobile y Nintendo Switch 2. Ha vendido unos 0,13 millones de copias según VGChartz.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/fdd40fff63a10bb6c7bd16e84bb9d2b5b8324848f9d3ed3dc80f31bd27c6594d.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/2c2d14a11ac7ee9439cfc88449360d238db52cedd921ac31309eea04053c08e7.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_9906330AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_6698813AmericaFrontccc.jpg"
     ],
-    "steam_appid": 413150
+    "steam_appid": 413150,
+    "summary_en": "Stardew Valley is an RPG-style farming game. It's up to you to choose your path... Will you devote your time to raising crops and caring for animals? Will you spend time in the local village, befriending the local townspeople?",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 89,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 89,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.2,
+        "max": 10
+      }
+    ],
+    "sales": 0.13
   },
   {
     "id": 13,
@@ -934,11 +1199,36 @@
     "developer": "Nintendo EPD",
     "publisher": "Nintendo",
     "rating": 97,
-    "description": "Mario viaja entre reinos con ayuda de Cappy, que le permite capturar enemigos y objetos.",
+    "description": "Mario viaja entre reinos con ayuda de Cappy, que le permite capturar enemigos y objetos. Fue desarrollado por Nintendo EPD y publicado por Nintendo y salió en 2017. La revista japonesa Famitsu le dio 39 de 40 puntos.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/13bb6064b2e6641ec17736d61209b87f3f6744042bd7a4a2cfa605d3a294a4ed.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/ad4d31f664a1ce704f0219da2805f8459595bc3c01c3f04df2e32ba34a05b8c6.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Super_Mario_Odyssey.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Super_Mario_Odyssey_box_art.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Super_Mario_Odyssey_cover.jpg"
+    ],
+    "summary_en": "New Evolution of Mario Sandbox-Style Gameplay. Mario embarks on a new journey through unknown worlds, running and jumping through huge 3D worlds in the first sandbox-style Mario game since Super Mario 64 and Super Mario Sunshine.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 97,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 97,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.9,
+        "max": 10
+      },
+      {
+        "src": "Famitsu",
+        "v": 39,
+        "max": 40
+      }
     ]
   },
   {
@@ -955,12 +1245,25 @@
     "developer": "Santa Monica Studio",
     "publisher": "Sony Interactive Entertainment",
     "rating": 94,
-    "description": "Kratos y su hijo Atreus recorren la mitología nórdica con una cámara sin cortes.",
+    "description": "Kratos y su hijo Atreus recorren la mitología nórdica con una cámara sin cortes. Fue desarrollado por Santa Monica Studio y publicado por Sony Interactive Entertainment y salió en 2018 para PlayStation 4 y PC.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/header.jpg"
     ],
-    "steam_appid": 1593500
+    "steam_appid": 1593500,
+    "summary_en": "His vengeance against the gods of Olympus far behind him, Kratos now lives as a man in the lands of Norse Gods and monsters. It is in this harsh, unforgiving world that he must fight to survive… and teach his son to do the same.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 94,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 94,
+        "max": 100
+      }
+    ]
   },
   {
     "id": 15,
@@ -977,12 +1280,30 @@
     "developer": "Naughty Dog",
     "publisher": "Sony Computer Entertainment",
     "rating": 95,
-    "description": "Joel y Ellie cruzan unos Estados Unidos devastados por una pandemia.",
+    "description": "Joel y Ellie cruzan unos Estados Unidos devastados por una pandemia. Fue desarrollado por Naughty Dog y publicado por Sony Computer Entertainment y salió en 2013 para PlayStation 3 y PlayStation 4.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888930/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/1888930/header.jpg"
     ],
-    "steam_appid": 1888930
+    "steam_appid": 1888930,
+    "summary_en": "Twenty years after a pandemic radically transformed known civilization, infected humans run amuck and survivors kill one another for sustenance and weapons - literally whatever they can get their hands on.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 95,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 95,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.5,
+        "max": 10
+      }
+    ]
   },
   {
     "id": 16,
@@ -1000,12 +1321,27 @@
     "developer": "ZA/UM",
     "publisher": "ZA/UM",
     "rating": 91,
-    "description": "Un detective amnésico investiga un asesinato en un RPG basado casi por completo en diálogo.",
+    "description": "Un detective amnésico investiga un asesinato en un RPG basado casi por completo en diálogo. Fue desarrollado por ZA/UM y salió en 2019 para PC, PlayStation 4, Xbox One y Nintendo Switch.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632470/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/632470/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/632470/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_4803136AmericaFrontccc.jpeg",
+      "https://www.vgchartz.com/games/boxart/full_9233508AmericaFrontccc.jpeg"
     ],
-    "steam_appid": 632470
+    "steam_appid": 632470,
+    "summary_en": "Disco Elysium is an open world role playing game. You’re a detective with a unique skill system at your disposal and a whole city block to carve your path across. Interrogate unforgettable characters, crack murders or take bribes.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 91,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 91,
+        "max": 100
+      }
+    ]
   },
   {
     "id": 17,
@@ -1023,12 +1359,25 @@
     "developer": "Larian Studios",
     "publisher": "Larian Studios",
     "rating": 96,
-    "description": "RPG por turnos basado en Dungeons & Dragons, con libertad para resolver casi todo a tu manera.",
+    "description": "RPG por turnos basado en Dungeons & Dragons, con libertad para resolver casi todo a tu manera. Fue desarrollado por Larian Studios y salió en 2023 para PC, PlayStation 5 y Xbox Series X/S.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/header.jpg"
     ],
-    "steam_appid": 1086940
+    "steam_appid": 1086940,
+    "summary_en": "An ancient evil has returned to Baldur's Gate, intent on devouring it from the inside out. The fate of Faerun lies in your hands. Alone, you may resist. But together, you can overcome.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 96,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 96,
+        "max": 100
+      }
+    ]
   },
   {
     "id": 18,
@@ -1048,12 +1397,29 @@
     "developer": "CD Projekt Red",
     "publisher": "CD Projekt",
     "rating": 86,
-    "description": "V persigue un implante que le puede costar la vida en la megaciudad de Night City.",
+    "description": "V persigue un implante que le puede costar la vida en la megaciudad de Night City. Fue desarrollado por CD Projekt Red y publicado por CD Projekt y salió en 2020 para PC, PlayStation 4, PlayStation 5, Xbox One y Xbox Series X/S.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_5490429AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_8342263PALFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_5648028AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_190826PALFrontccc.jpg"
     ],
-    "steam_appid": 1091500
+    "steam_appid": 1091500,
+    "summary_en": "Cyberpunk 2077 is an open-world, action-adventure story set in Night City, a megalopolis obsessed with power, glamour and body modification.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 86,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 86,
+        "max": 100
+      }
+    ]
   },
   {
     "id": 19,
@@ -1073,12 +1439,30 @@
     "developer": "id Software",
     "publisher": "Bethesda Softworks",
     "rating": 88,
-    "description": "Shooter frenético donde matar demonios es la forma de recuperar vida y munición.",
+    "description": "Shooter frenético donde matar demonios es la forma de recuperar vida y munición. Fue desarrollado por id Software y publicado por Bethesda Softworks y salió en 2020 para PC, PlayStation 4, PlayStation 5, Xbox One, Xbox Series X/S y Nintendo Switch.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/09fde58766118f7aec9f6ff30f3a8d6e7ba37ace336e79097643431c911d99c1.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/b9ac599f7915b7c1bace5e22fae109d1c657b8b1848d984db2f6c3a818918cfd.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/782330/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/782330/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/782330/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_1393294AmericaFrontccc.png",
+      "https://www.vgchartz.com/games/boxart/full_217504AmericaFrontccc.png",
+      "https://www.vgchartz.com/games/boxart/full_4414394AmericaFrontccc.jpg"
     ],
-    "steam_appid": 782330
+    "steam_appid": 782330,
+    "summary_en": "DOOM Eternal is the direct sequel to 2016's DOOM. Developed by id Software, DOOM Eternal delivers the ultimate combination of speed and power, along with the next leap in push-forward, first-person combat.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 88,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 88,
+        "max": 100
+      }
+    ]
   },
   {
     "id": 20,
@@ -1096,12 +1480,34 @@
     "developer": "Toby Fox",
     "publisher": "Toby Fox",
     "rating": 92,
-    "description": "Un RPG en el que puedes superar cada combate sin matar a nadie.",
+    "description": "Un RPG en el que puedes superar cada combate sin matar a nadie. Fue desarrollado por Toby Fox y salió en 2015 para PC, PlayStation 4, Nintendo Switch y Xbox One. Ha vendido unos 0,03 millones de copias según VGChartz.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/1294e0494227b8a02e69325b105fff5ebb12807655622f17071600c221458a78.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/c0e24decb54ff6e59c1555aedf0cda06bf6e41e5751758984c8e9bfa792fe592.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/391540/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/391540/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/391540/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_9176275AmericaFrontccc.png"
     ],
-    "steam_appid": 391540
+    "steam_appid": 391540,
+    "summary_en": "Welcome to UNDERTALE. In this RPG, you control a human who falls underground into the world of monsters. Now you must find your way out... or stay trapped forever.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 92,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 92,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.7,
+        "max": 10
+      }
+    ],
+    "sales": 0.03
   },
   {
     "id": 21,
@@ -1116,17 +1522,35 @@
       "PC",
       "Nintendo Switch",
       "PlayStation 5",
-      "Xbox Series X/S"
+      "Xbox Series X/S",
+      "Xbox One"
     ],
     "developer": "Atlus",
     "publisher": "Atlus",
     "rating": 95,
-    "description": "Estudiantes que actúan como ladrones fantasma mientras viven un año escolar en Tokio.",
+    "description": "Estudiantes que actúan como ladrones fantasma mientras viven un año escolar en Tokio. Fue desarrollado por Atlus y salió en 2019 para PlayStation 4, PC, Nintendo Switch, PlayStation 5, Xbox Series X/S y Xbox One.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/684bd8b00abcbf6dd122727a27c01a337f667bef825f4f4662efad9854b72fd4.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/2b53be41a90e61f45bf02505e77351945b1b2b3c74f1c5757f62717d076cd106.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1687950/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1687950/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1687950/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_8057920AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_838494AmericaFrontccc.jpg"
     ],
-    "steam_appid": 1687950
+    "steam_appid": 1687950,
+    "summary_en": "Prepare for an all-new RPG experience in Persona 5 Royal based in the universe of the award-winning series, Persona! Don the mask of Joker and join the Phantom Thieves of Hearts.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 95,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 95,
+        "max": 100
+      }
+    ]
   },
   {
     "id": 22,
@@ -1143,12 +1567,27 @@
     "developer": "FromSoftware",
     "publisher": "Activision",
     "rating": 90,
-    "description": "Un shinobi en el Japón del periodo Sengoku, con combate basado en desviar y romper la postura.",
+    "description": "Un shinobi en el Japón del periodo Sengoku, con combate basado en desviar y romper la postura. Fue desarrollado por FromSoftware y publicado por Activision y salió en 2019 para PC, PlayStation 4 y Xbox One.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/814380/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/814380/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_1542486AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_3978330AmericaFrontccc.png"
     ],
-    "steam_appid": 814380
+    "steam_appid": 814380,
+    "summary_en": "Your death won’t come easily. Enter the world of late 1500s Sengoku Japan; a brutal, bloody period of constant life-and-death conflict. As tensions rise, a compelling new story unfolds amongst the chaos.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 90,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 90,
+        "max": 100
+      }
+    ]
   },
   {
     "id": 23,
@@ -1161,17 +1600,36 @@
     "platforms": [
       "PC",
       "PlayStation 4",
-      "Xbox One"
+      "Xbox One",
+      "PlayStation 5",
+      "Xbox Series X/S"
     ],
     "developer": "Mobius Digital",
     "publisher": "Annapurna Interactive",
     "rating": 85,
-    "description": "Exploras un sistema solar atrapado en un bucle de 22 minutos, guiado solo por tu curiosidad.",
+    "description": "Exploras un sistema solar atrapado en un bucle de 22 minutos, guiado solo por tu curiosidad. Fue desarrollado por Mobius Digital y publicado por Annapurna Interactive y salió en 2019 para PC, PlayStation 4, Xbox One, PlayStation 5 y Xbox Series X/S.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/753640/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/753640/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/753640/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_1423656AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_6181337AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_54738AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_3149362AmericaFrontccc.jpg"
     ],
-    "steam_appid": 753640
+    "steam_appid": 753640,
+    "summary_en": "Outer Wilds is an open world mystery about a solar system trapped in an endless time loop.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 85,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 85,
+        "max": 100
+      }
+    ]
   },
   {
     "id": 24,
@@ -1187,13 +1645,25 @@
     "developer": "Nintendo R&D1",
     "publisher": "Nintendo",
     "rating": 92,
-    "description": "Samus Aran regresa a Zebes en el clásico que dio nombre a medio género.",
+    "description": "Samus Aran regresa a Zebes en el clásico que dio nombre a medio género. Fue desarrollado por Nintendo R&D1 y publicado por Nintendo y salió en 1994.",
     "image": [
       "https://en.wikipedia.org/wiki/Special:FilePath/Smetroidbox.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Super_Metroid_box_art.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Super_Metroid.jpg"
     ],
-    "boxart": "Nintendo_-_Super_Nintendo_Entertainment_System/Super Metroid (Japan, USA) (En,Ja)"
+    "boxart": "Nintendo_-_Super_Nintendo_Entertainment_System/Super Metroid (Japan, USA) (En,Ja)",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 92,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 8,
+        "max": 10
+      }
+    ]
   },
   {
     "id": 25,
@@ -1209,7 +1679,7 @@
     "developer": "Capcom",
     "publisher": "Capcom",
     "rating": 88,
-    "description": "El juego que encendió la fiebre de los arcades de pelea de los años noventa.",
+    "description": "El juego que encendió la fiebre de los arcades de pelea de los años noventa. Fue desarrollado por Capcom y salió en 1991 para Arcade y Super Nintendo.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/586200/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/586200/header.jpg",
@@ -1217,7 +1687,14 @@
       "https://en.wikipedia.org/wiki/Special:FilePath/Street_Fighter_II_flyer.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Street_Fighter_II.jpg"
     ],
-    "boxart": "Nintendo_-_Super_Nintendo_Entertainment_System/Street Fighter II (USA)"
+    "boxart": "Nintendo_-_Super_Nintendo_Entertainment_System/Street Fighter II (USA)",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 88,
+        "max": 100
+      }
+    ]
   },
   {
     "id": 26,
@@ -1232,11 +1709,31 @@
     "developer": "Nintendo EPD",
     "publisher": "Nintendo",
     "rating": 92,
-    "description": "Carreras caóticas con objetos, pistas antigravedad y hasta ocho jugadores en línea.",
+    "description": "Carreras caóticas con objetos, pistas antigravedad y hasta ocho jugadores en línea. Fue desarrollado por Nintendo EPD y publicado por Nintendo y salió en 2017.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/69aa558b587914e9bfe76817fd1bc3765ce254958ef612c717967a2c50da7123.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/55e0720b1a064e28b5df173d30b343ecd91287dc86942f833ffbf979a7a66ec9.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/MarioKart8Boxart.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Mario_Kart_8_Deluxe_cover.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Mario_Kart_8_Deluxe.jpg"
+    ],
+    "summary_en": "Race and battle your friends in the definitive version of Mario Kart 8. Hit the road with the definitive version of Mario Kart 8 and play anytime, anywhere!",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 92,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 92,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.3,
+        "max": 10
+      }
     ]
   },
   {
@@ -1252,13 +1749,36 @@
     "developer": "Nintendo EAD",
     "publisher": "Nintendo",
     "rating": 99,
-    "description": "Link viaja entre dos épocas de Hyrule para detener a Ganondorf, en el Zelda que fijó el estándar en 3D.",
+    "description": "Link viaja entre dos épocas de Hyrule para detener a Ganondorf, en el Zelda que fijó el estándar en 3D. Fue desarrollado por Nintendo EAD y publicado por Nintendo y salió en 1998. La revista japonesa Famitsu le dio 40 de 40 puntos.",
     "image": [
       "https://en.wikipedia.org/wiki/Special:FilePath/The_Legend_of_Zelda_Ocarina_of_Time.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Ocarina_of_Time_box_art.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Zelda_Ocarina_of_Time.jpg"
     ],
-    "boxart": "Nintendo_-_Nintendo_64/Legend of Zelda, The - Ocarina of Time (USA)"
+    "boxart": "Nintendo_-_Nintendo_64/Legend of Zelda, The - Ocarina of Time (USA)",
+    "summary_en": "As a young boy, Link is tricked by Ganondorf, the King of the Gerudo Thieves. The evil human uses Link to gain access to the Sacred Realm, where he places his tainted hands on Triforce and transforms the beautiful Hyrulean landscape into a…",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 99,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 99,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.9,
+        "max": 10
+      },
+      {
+        "src": "Famitsu",
+        "v": 40,
+        "max": 40
+      }
+    ]
   },
   {
     "id": 28,
@@ -1273,13 +1793,36 @@
     "developer": "Nintendo EAD",
     "publisher": "Nintendo",
     "rating": 94,
-    "description": "Mario explora el castillo de Peach y salta dentro de sus cuadros, en el juego que definió el plataformas en 3D.",
+    "description": "Mario explora el castillo de Peach y salta dentro de sus cuadros, en el juego que definió el plataformas en 3D. Fue desarrollado por Nintendo EAD y publicado por Nintendo y salió en 1996. La revista japonesa Famitsu le dio 39 de 40 puntos.",
     "image": [
       "https://en.wikipedia.org/wiki/Special:FilePath/Super_Mario_64_box_cover.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Super_Mario_64_box_art.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Super_Mario_64.jpg"
     ],
-    "boxart": "Nintendo_-_Nintendo_64/Super Mario 64 (USA)"
+    "boxart": "Nintendo_-_Nintendo_64/Super Mario 64 (USA)",
+    "summary_en": "Super Mario 64, the genre-defining Nintendo 64 classic, arrives on the Nintendo DS with all-new features that take full advantage of the new portable system's dual screens, touch screen and wireless multiplayer capability.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 94,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 85,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.7,
+        "max": 10
+      },
+      {
+        "src": "Famitsu",
+        "v": 39,
+        "max": 40
+      }
+    ]
   },
   {
     "id": 29,
@@ -1296,13 +1839,31 @@
     "developer": "Konami Computer Entertainment Japan",
     "publisher": "Konami",
     "rating": 94,
-    "description": "Solid Snake se infiltra en una base nuclear en Alaska, en un clásico del sigilo con estilo de cine.",
+    "description": "Solid Snake se infiltra en una base nuclear en Alaska, en un clásico del sigilo con estilo de cine. Fue desarrollado por Konami Computer Entertainment Japan y publicado por Konami y salió en 1998 para PlayStation y PC.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2131630/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/2131630/header.jpg"
     ],
     "steam_appid": 2131630,
-    "boxart": "Sony_-_PlayStation/Metal Gear Solid (USA)"
+    "boxart": "Sony_-_PlayStation/Metal Gear Solid (USA)",
+    "summary_en": "You are Snake, a government agent on a mission to regain control of a secret nuclear weapons base from terrorist hands. Lightly armed and facing an army of foes, Snake must avoid firefights in order to survive.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 94,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 94,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.3,
+        "max": 10
+      }
+    ]
   },
   {
     "id": 30,
@@ -1322,13 +1883,35 @@
     "developer": "Square",
     "publisher": "Square",
     "rating": 92,
-    "description": "Cloud se une a un grupo rebelde contra la corporación Shinra, en un JRPG que acercó el género a millones de jugadores.",
+    "description": "Cloud se une a un grupo rebelde contra la corporación Shinra, en un JRPG que acercó el género a millones de jugadores. Fue desarrollado por Square y salió en 1997 para PlayStation, PC, PlayStation 4, Nintendo Switch y Xbox One.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/24b0a5eb3cb807082cac29c409969b18426b74b87d172029373cfcff1feda755.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/561db8795e4efbdad7c7e30e80e7a73e91cbf640cbb22d2970323c77a76e2d75.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/39140/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/39140/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/39140/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_1987373AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_2193480AmericaFrontccc.png"
     ],
     "steam_appid": 39140,
-    "boxart": "Sony_-_PlayStation/Final Fantasy VII (USA)"
+    "boxart": "Sony_-_PlayStation/Final Fantasy VII (USA)",
+    "summary_en": "An evil and powerful corporation is slowly draining life from the planet in an effort to control the universe. However, a small rebellion, known as AVALANCHE, has vowed to put an end to this destructive plan.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 92,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 92,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.6,
+        "max": 10
+      }
+    ]
   },
   {
     "id": 31,
@@ -1347,13 +1930,31 @@
     "developer": "Square",
     "publisher": "Square",
     "rating": 92,
-    "description": "Un grupo de amigos viaja entre épocas para evitar la destrucción del mundo, con varios finales posibles.",
+    "description": "Un grupo de amigos viaja entre épocas para evitar la destrucción del mundo, con varios finales posibles. Fue desarrollado por Square y salió en 1995 para Super Nintendo, PlayStation, Nintendo DS y PC.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/613830/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/613830/header.jpg"
     ],
     "steam_appid": 613830,
-    "boxart": "Nintendo_-_Super_Nintendo_Entertainment_System/Chrono Trigger (USA)"
+    "boxart": "Nintendo_-_Super_Nintendo_Entertainment_System/Chrono Trigger (USA)",
+    "summary_en": "[Metacritic's 2008 DS Game of the Year] When a newly developed teleportation device malfunctions at the Millennial Fair, young Crono must travel through time to rescue his unfortunate companion from an intricate web of past and present…",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 92,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 92,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.2,
+        "max": 10
+      }
+    ]
   },
   {
     "id": 32,
@@ -1374,12 +1975,38 @@
     "developer": "Bethesda Game Studios",
     "publisher": "Bethesda Softworks",
     "rating": 94,
-    "description": "El Sangre de Dragón recorre Skyrim entre dragones y una guerra civil, con libertad casi total.",
+    "description": "El Sangre de Dragón recorre Skyrim entre dragones y una guerra civil, con libertad casi total. Fue desarrollado por Bethesda Game Studios y publicado por Bethesda Softworks y salió en 2011 para PC, PlayStation 3, Xbox 360, PlayStation 4, Xbox One y Nintendo Switch. Ha vendido unos 20,51 millones de copias según VGChartz. La revista japonesa Famitsu le dio 40 de 40 puntos.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/3a41386d4b0999365727a21cc5c13853cfc244abca39b689bb79a339601e48c3.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/e9b1545083c46c612295a6f76ac609c355f04aefa90db09cf94ceeca682460be.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/489830/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/489830/header.jpg"
     ],
-    "steam_appid": 489830
+    "steam_appid": 489830,
+    "summary_en": "The next chapter in the Elder Scrolls saga arrives from the Bethesda Game Studios. Skyrim reimagines the open-world fantasy epic, bringing to life a complete virtual world open for you to explore any way you choose.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 94,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 96,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.3,
+        "max": 10
+      },
+      {
+        "src": "Famitsu",
+        "v": 40,
+        "max": 40
+      }
+    ],
+    "sales": 20.51
   },
   {
     "id": 33,
@@ -1397,12 +2024,31 @@
     "developer": "Obsidian Entertainment",
     "publisher": "Bethesda Softworks",
     "rating": 84,
-    "description": "Un mensajero herido en el desierto de Mojave influye en el destino de la región, entre facciones y consecuencias.",
+    "description": "Un mensajero herido en el desierto de Mojave influye en el destino de la región, entre facciones y consecuencias. Fue desarrollado por Obsidian Entertainment y publicado por Bethesda Softworks y salió en 2010 para PC, PlayStation 3 y Xbox 360. Ha vendido unos 7,25 millones de copias según VGChartz.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/22380/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/22380/header.jpg"
     ],
-    "steam_appid": 22380
+    "steam_appid": 22380,
+    "summary_en": "The latest game in the post-nuclear RPG series is being developed by many members of the Fallout 1 and 2 team at Obsidian Entertainment using the Fallout 3 engine.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 84,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 84,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 8.3,
+        "max": 10
+      }
+    ],
+    "sales": 7.25
   },
   {
     "id": 34,
@@ -1419,12 +2065,31 @@
     "developer": "BioWare",
     "publisher": "Electronic Arts",
     "rating": 96,
-    "description": "El comandante Shepard recluta un equipo para una misión casi suicida contra los Recolectores.",
+    "description": "El comandante Shepard recluta un equipo para una misión casi suicida contra los Recolectores. Fue desarrollado por BioWare y publicado por Electronic Arts y salió en 2010 para PC, Xbox 360 y PlayStation 3. Ha vendido unos 4,95 millones de copias según VGChartz.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1328670/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/1328670/header.jpg"
     ],
-    "steam_appid": 1328670
+    "steam_appid": 1328670,
+    "summary_en": "The Mass Effect trilogy is a science fiction adventure set in a vast universe filled with dangerous alien life forms and mysterious uncharted planets.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 96,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 96,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.6,
+        "max": 10
+      }
+    ],
+    "sales": 4.95
   },
   {
     "id": 35,
@@ -1439,11 +2104,30 @@
     "developer": "FromSoftware",
     "publisher": "Sony Computer Entertainment",
     "rating": 92,
-    "description": "Un cazador recorre la gótica ciudad de Yharnam, con un combate rápido y agresivo.",
+    "description": "Un cazador recorre la gótica ciudad de Yharnam, con un combate rápido y agresivo. Fue desarrollado por FromSoftware y publicado por Sony Computer Entertainment y salió en 2015.",
     "image": [
       "https://en.wikipedia.org/wiki/Special:FilePath/Bloodborne_Cover_Wallpaper.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Bloodborne_cover_art.jpg",
-      "https://en.wikipedia.org/wiki/Special:FilePath/Bloodborne.jpg"
+      "https://en.wikipedia.org/wiki/Special:FilePath/Bloodborne.jpg",
+      "https://www.vgchartz.com/games/boxart/full_157272AmericaFrontccc.png"
+    ],
+    "summary_en": "Bloodborne is an action RPG in which you hunt for answers in the ancient city of Yharnam, now cursed with a strange endemic illness spreading through the streets like a disease.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 92,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 92,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 8.2,
+        "max": 10
+      }
     ]
   },
   {
@@ -1463,13 +2147,31 @@
     "developer": "Capcom",
     "publisher": "Capcom",
     "rating": 96,
-    "description": "Leon S. Kennedy viaja a una aldea europea para rescatar a la hija del presidente, en un survival horror que reinventó el género.",
+    "description": "Leon S. Kennedy viaja a una aldea europea para rescatar a la hija del presidente, en un survival horror que reinventó el género. Fue desarrollado por Capcom y salió en 2005 para GameCube, PlayStation 2, Wii y PC.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/254700/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/254700/header.jpg"
     ],
     "steam_appid": 254700,
-    "boxart": "Nintendo_-_GameCube/Resident Evil 4 (USA)"
+    "boxart": "Nintendo_-_GameCube/Resident Evil 4 (USA)",
+    "summary_en": "Resident Evil 4, 2005’s legendary survival horror, is brought fully up-to-date in this ground-up remake. Six years after the events of Resident Evil 2, Raccoon City survivor Leon Kennedy has been dispatched to a secluded European village…",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 96,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 93,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.6,
+        "max": 10
+      }
+    ]
   },
   {
     "id": 37,
@@ -1486,7 +2188,7 @@
     "developer": "Team Silent",
     "publisher": "Konami",
     "rating": 89,
-    "description": "James Sunderland llega a Silent Hill tras recibir una carta de su esposa fallecida, en un clásico del terror psicológico.",
+    "description": "James Sunderland llega a Silent Hill tras recibir una carta de su esposa fallecida, en un clásico del terror psicológico. Fue desarrollado por Team Silent y publicado por Konami y salió en 2001 para PlayStation 2, Xbox y PC.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124490/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/2124490/header.jpg",
@@ -1494,7 +2196,20 @@
       "https://en.wikipedia.org/wiki/Special:FilePath/Silent_Hill_2_cover.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/SilentHill2.jpg"
     ],
-    "boxart": "Sony_-_PlayStation_2/Silent Hill 2 (USA) (En,Ja) (v1.20)"
+    "boxart": "Sony_-_PlayStation_2/Silent Hill 2 (USA) (En,Ja) (v1.20)",
+    "summary_en": "Having received a letter from his deceased wife, James heads to where they shared so many memories, in the hope of seeing her one more time: Silent Hill. There, by the lake, he finds a woman eerily similar to her...",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 89,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 86,
+        "max": 100
+      }
+    ]
   },
   {
     "id": 38,
@@ -1511,12 +2226,31 @@
     "developer": "Valve",
     "publisher": "Valve",
     "rating": 89,
-    "description": "Cuatro supervivientes cruzan ciudades infestadas en cooperativo, con un director de juego que ajusta la tensión.",
+    "description": "Cuatro supervivientes cruzan ciudades infestadas en cooperativo, con un director de juego que ajusta la tensión. Fue desarrollado por Valve y salió en 2009 para PC y Xbox 360. Ha vendido unos 0,36 millones de copias según VGChartz.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/550/header.jpg"
     ],
-    "steam_appid": 550
+    "steam_appid": 550,
+    "summary_en": "Set in the zombie apocalypse, Left 4 Dead 2 (L4D2) is the highly anticipated sequel to the award-winning Left 4 Dead. This co-operative action horror FPS takes you and your friends through the cities, swamps and cemeteries of the Deep…",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 89,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 89,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9,
+        "max": 10
+      }
+    ],
+    "sales": 0.36
   },
   {
     "id": 39,
@@ -1534,12 +2268,35 @@
     "developer": "Psyonix",
     "publisher": "Psyonix",
     "rating": 86,
-    "description": "Fútbol con coches propulsados por cohetes, en partidos rápidos y competitivos.",
+    "description": "Fútbol con coches propulsados por cohetes, en partidos rápidos y competitivos. Fue desarrollado por Psyonix y salió en 2015 para PC, PlayStation 4, Xbox One y Nintendo Switch. Ha vendido unos 3,92 millones de copias según VGChartz.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/2d4ff04aa53cecb77402ca37ab732edfae63ba8ea2b7611259dd3d1910a6b276.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/1530ac7cede994e4eebb338e70af6f7e1ac1f17704dec93f742f81a759eb73a4.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252950/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/252950/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/252950/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_9866011AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_9015416AmericaFrontccc.png"
     ],
-    "steam_appid": 252950
+    "steam_appid": 252950,
+    "summary_en": "Features improved physics, faster gameplay, and better visuals. An all-new Season Mode with unlockable items, multiple arenas, and more The return of 2-, 3- and 4-player split-screen.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 86,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 85,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.2,
+        "max": 10
+      }
+    ],
+    "sales": 3.92
   },
   {
     "id": 40,
@@ -1554,11 +2311,31 @@
     "developer": "Bandai Namco Studios y Sora Ltd.",
     "publisher": "Nintendo",
     "rating": 93,
-    "description": "Peleas entre personajes de decenas de franquicias, con una plantilla de más de 70 luchadores.",
+    "description": "Peleas entre personajes de decenas de franquicias, con una plantilla de más de 70 luchadores. Fue desarrollado por Bandai Namco Studios y Sora Ltd. y publicado por Nintendo y salió en 2018.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/1e7221fb573874fad75fc72eda39365ca6d348ec5fa695ee2016c046d2e53390.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/08af58551a19df2a73ccb36f720388434a1965776b34675c6f69af3f93280330.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Super_Smash_Bros._Ultimate.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Super_Smash_Bros_Ultimate.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Super_Smash_Bros._Ultimate_cover.jpg"
+    ],
+    "summary_en": "Inklings from the Splatoon series, as well as returning Smash characters like Mario and Link will be making appearances in this classic Nintendo franchise's Switch debut.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 93,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 93,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.4,
+        "max": 10
+      }
     ]
   },
   {
@@ -1575,12 +2352,30 @@
     "developer": "Valve",
     "publisher": "Valve",
     "rating": 93,
-    "description": "Alyx Vance lucha contra el Combine en un juego de realidad virtual ambientado entre Half-Life y Half-Life 2.",
+    "description": "Alyx Vance lucha contra el Combine en un juego de realidad virtual ambientado entre Half-Life y Half-Life 2. Fue desarrollado por Valve y salió en 2020.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/546560/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/546560/header.jpg"
     ],
-    "steam_appid": 546560
+    "steam_appid": 546560,
+    "summary_en": "Half-Life: Alyx is Valve's VR return to the Half-Life series. It's the story of an impossible fight against a vicious alien race known as the Combine, set between the events of Half-Life and Half-Life 2.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 93,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 93,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.3,
+        "max": 10
+      }
+    ]
   },
   {
     "id": 42,
@@ -1599,12 +2394,29 @@
     "developer": "Moon Studios",
     "publisher": "Xbox Game Studios",
     "rating": 90,
-    "description": "Ori regresa en una aventura de plataformas con combate ágil y mundos de gran belleza.",
+    "description": "Ori regresa en una aventura de plataformas con combate ágil y mundos de gran belleza. Fue desarrollado por Moon Studios y publicado por Xbox Game Studios y salió en 2020 para Xbox One, PC, Nintendo Switch y Xbox Series X/S.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/cf74916275780188fd850512efe6c678318d7317bf987599205d2a3fc76dbd79.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/53e3504c6e60eed018b4ea7ef1dfec76445d98be8e45374edd4c2a5036986c6f.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1057090/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1057090/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1057090/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_8319724AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_526975AmericaFrontccc.jpg"
     ],
-    "steam_appid": 1057090
+    "steam_appid": 1057090,
+    "summary_en": "The little spirit Ori is no stranger to peril, but when a fateful flight puts the owlet Ku in harm’s way, it will take more than bravery to bring a family back together, heal a broken land, and discover Ori’s true destiny.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 90,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 90,
+        "max": 100
+      }
+    ]
   },
   {
     "id": 43,
@@ -1624,12 +2436,35 @@
     "developer": "Motion Twin",
     "publisher": "Motion Twin",
     "rating": 89,
-    "description": "Un roguelike de acción con exploración tipo Metroidvania, donde cada muerte reinicia el castillo.",
+    "description": "Un roguelike de acción con exploración tipo Metroidvania, donde cada muerte reinicia el castillo. Fue desarrollado por Motion Twin y salió en 2018 para PC, Nintendo Switch, PlayStation 4, Xbox One y Mobile. Ha vendido unos 0,16 millones de copias según VGChartz.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/bb0e6f620098683ff06d306700a18c945adbcc897aa4cc65f41f97dd69621745.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/da66204a9af95bdab454b895166749f11ff5b492febfb274607e58f3ff07fe21.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/588650/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/588650/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/588650/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_5428149AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_6680907AmericaFrontccc.jpg"
     ],
-    "steam_appid": 588650
+    "steam_appid": 588650,
+    "summary_en": "Dead Cells is a rogue-lite, metroidvania action-platformer. You'll explore a sprawling, ever-changing castle... assuming you’re able to fight your way past its keepers in 2D souls-lite combat. No checkpoints. Kill, die, learn, repeat.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 89,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 89,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.3,
+        "max": 10
+      }
+    ],
+    "sales": 0.16
   },
   {
     "id": 44,
@@ -1649,12 +2484,28 @@
     "developer": "Mega Crit",
     "publisher": "Mega Crit",
     "rating": 89,
-    "description": "Construyes un mazo de cartas mientras asciendes una torre, en un roguelike por turnos.",
+    "description": "Construyes un mazo de cartas mientras asciendes una torre, en un roguelike por turnos. Fue desarrollado por Mega Crit y salió en 2019 para PC, Nintendo Switch, PlayStation 4, Xbox One y Mobile.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/6d1d0c45eef34e20f352bd2222e036b619fa382f47385f2a8f80c137a523533e.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/1a85dceca45405dc2797da0dd2a58b9098abee1439f8063de1bc5f29636522f9.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/646570/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/646570/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/646570/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_489598AmericaFrontccc.jpg"
     ],
-    "steam_appid": 646570
+    "steam_appid": 646570,
+    "summary_en": "We fused card games and roguelikes together to make the best single player deckbuilder we could. Craft a unique deck, encounter bizarre creatures, discover relics of immense power, and Slay the Spire!",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 89,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 89,
+        "max": 100
+      }
+    ]
   },
   {
     "id": 45,
@@ -1671,12 +2522,31 @@
     "developer": "Guerrilla Games",
     "publisher": "Sony Interactive Entertainment",
     "rating": 89,
-    "description": "Aloy explora un mundo posapocalíptico dominado por máquinas con forma de animales.",
+    "description": "Aloy explora un mundo posapocalíptico dominado por máquinas con forma de animales. Fue desarrollado por Guerrilla Games y publicado por Sony Interactive Entertainment y salió en 2017 para PlayStation 4 y PC.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1151640/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1151640/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1151640/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_719511AmericaFrontccc.jpg"
     ],
-    "steam_appid": 1151640
+    "steam_appid": 1151640,
+    "summary_en": "Horizon Zero Dawn is a PS4-exclusive action role playing game developed by Guerrilla Games, creators of the Killzone franchise.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 89,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 89,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.1,
+        "max": 10
+      }
+    ]
   },
   {
     "id": 46,
@@ -1693,12 +2563,31 @@
     "developer": "Insomniac Games",
     "publisher": "Sony Interactive Entertainment",
     "rating": 87,
-    "description": "Peter Parker patrulla una Nueva York abierta, con balanceo fluido y combate acrobático.",
+    "description": "Peter Parker patrulla una Nueva York abierta, con balanceo fluido y combate acrobático. Fue desarrollado por Insomniac Games y publicado por Sony Interactive Entertainment y salió en 2018 para PlayStation 4 y PC.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_7960565AmericaFrontccc.jpg"
     ],
-    "steam_appid": 1817070
+    "steam_appid": 1817070,
+    "summary_en": "This isn't the Spider-Man you've known before, or seen in a movie. This is an experienced Peter Parker who is more masterful in fighting major crimes in New York City.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 87,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 87,
+        "max": 100
+      },
+      {
+        "src": "VGChartz",
+        "v": 9.1,
+        "max": 10
+      }
+    ]
   },
   {
     "id": 47,
@@ -1708,16 +2597,32 @@
       "Simulation"
     ],
     "platforms": [
-      "Nintendo Switch"
+      "Nintendo Switch",
+      "Nintendo Switch 2"
     ],
     "developer": "Nintendo EPD",
     "publisher": "Nintendo",
     "rating": 90,
-    "description": "Vives en una isla desierta donde pescas, decoras y haces amigos al ritmo del calendario real.",
+    "description": "Vives en una isla desierta donde pescas, decoras y haces amigos al ritmo del calendario real. Fue desarrollado por Nintendo EPD y publicado por Nintendo y salió en 2020 para Nintendo Switch y Nintendo Switch 2.",
     "image": [
+      "https://img-eshop.cdn.nintendo.net/i/1194c35fb26a1ac0c46c60857ac80b7ebf5f054aa2132c443eb2ec3bad7782a4.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/4a320d37cd85f49d6e4a675b6d7b82f5ad13ae10b212d5b220fe4208c7d7c2f8.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Animal_Crossing_New_Horizons.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Animal_Crossing_-_New_Horizons.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Animal_Crossing_New_Horizons_cover.jpg"
+    ],
+    "summary_en": "If the hustle and bustle of modern life’s got you down, Tom Nook has a new business venture up his sleeve that he knows you’ll adore: the Nook Inc. Deserted Island Getaway Package.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 90,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 90,
+        "max": 100
+      }
     ]
   },
   {
@@ -1735,12 +2640,31 @@
     "developer": "Kojima Productions",
     "publisher": "Sony Interactive Entertainment",
     "rating": 82,
-    "description": "Sam Porter Bridges reconecta unos Estados Unidos fragmentados entregando paquetes a pie.",
+    "description": "Sam Porter Bridges reconecta unos Estados Unidos fragmentados entregando paquetes a pie. Fue desarrollado por Kojima Productions y publicado por Sony Interactive Entertainment y salió en 2019 para PlayStation 4, PC y PlayStation 5. La revista japonesa Famitsu le dio 40 de 40 puntos.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1190460/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1190460/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1190460/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_3725238AmericaFrontccc.jpg"
     ],
-    "steam_appid": 1190460
+    "steam_appid": 1190460,
+    "summary_en": "Besieged by death's tide at every turn Sam Bridges must brave a world utterly transformed by the Death Stranding. Carrying the stranded remnants of the future in his hands, Sam embarks on a journey to reunite the shattered world one step…",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 82,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 82,
+        "max": 100
+      },
+      {
+        "src": "Famitsu",
+        "v": 40,
+        "max": 40
+      }
+    ]
   },
   {
     "id": 49,
@@ -1757,12 +2681,27 @@
     "developer": "Game Science",
     "publisher": "Game Science",
     "rating": 81,
-    "description": "Un guerrero simio recorre una China mítica inspirada en Viaje al Oeste, con combates contra jefes.",
+    "description": "Un guerrero simio recorre una China mítica inspirada en Viaje al Oeste, con combates contra jefes. Fue desarrollado por Game Science y salió en 2024 para PC, PlayStation 5 y Xbox Series X/S.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg",
+      "https://www.vgchartz.com/games/boxart/full_3089189AmericaFrontccc.jpg",
+      "https://www.vgchartz.com/games/boxart/full_818371AmericaFrontccc.jpg"
     ],
-    "steam_appid": 2358720
+    "steam_appid": 2358720,
+    "summary_en": "Black Myth: Wukong is an action RPG rooted in Chinese mythology. The story is based on Journey to the West, one of the Four Great Classical Novels of Chinese literature.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 81,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 81,
+        "max": 100
+      }
+    ]
   },
   {
     "id": 50,
@@ -1780,12 +2719,25 @@
     "developer": "Sandfall Interactive",
     "publisher": "Kepler Interactive",
     "rating": 92,
-    "description": "Un grupo de expedicionarios intenta detener a la Pintora, en un RPG por turnos con acciones en tiempo real.",
+    "description": "Un grupo de expedicionarios intenta detener a la Pintora, en un RPG por turnos con acciones en tiempo real. Fue desarrollado por Sandfall Interactive y publicado por Kepler Interactive y salió en 2025 para PC, PlayStation 5 y Xbox Series X/S.",
     "image": [
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/1903340/header.jpg"
     ],
-    "steam_appid": 1903340
+    "steam_appid": 1903340,
+    "summary_en": "Once a year, the Paintress wakes and paints upon her monolith. Paints her cursed number. And everyone of that age turns to smoke and fades away. Year by year, that number ticks down and more of us are erased.",
+    "ratings": [
+      {
+        "src": "Crítica",
+        "v": 92,
+        "max": 100
+      },
+      {
+        "src": "Metacritic",
+        "v": 93,
+        "max": 100
+      }
+    ]
   }
 ]</script>
 
@@ -1835,7 +2787,39 @@
   const ratingText = (game) => !hasRating(game) ? '—' : isSteamRating(game) ? `${game.rating}%` : String(game.rating);
   const ratingTier = (r) => (r === null || r === undefined ? 'r-none' : r >= 85 ? '' : r >= 70 ? 'r-mid' : 'r-low');
   const ratingInfoOf = (game) => !hasRating(game) ? 'Sin valoración disponible'
-    : isSteamRating(game) ? `${game.rating} % de reseñas positivas en Steam` : `Nota de referencia de la crítica: ${game.rating}`;
+    : isSteamRating(game) ? `${game.rating} % de reseñas positivas en Steam`
+    : game.rating_source ? `${game.rating}/100 según ${game.rating_source}` : `Nota de referencia de la crítica: ${game.rating}`;
+  const fmtNum = (n) => Number(n).toLocaleString('es');
+  // "Metacritic 92/100 · Famitsu 40/40 · Steam 87 % (3.046.717 reseñas)"
+  const ratingsText = (game) => (game.ratings || []).map((r) =>
+    r.src === 'Steam' ? `Steam ${r.v} % positivas${r.n ? ` (${fmtNum(r.n)} reseñas)` : ''}`
+      : `${r.src} ${String(r.v).replace('.', ',')}/${r.max}`).join(' · ');
+
+  // Tiendas oficiales según la plataforma
+  const PS_STORE = new Set(['PlayStation 4', 'PlayStation 5']);
+  const XBOX_STORE = new Set(['Xbox One', 'Xbox Series X/S', 'Xbox 360']);
+  const NINTENDO_STORE = new Set(['Nintendo Switch', 'Nintendo Switch 2']);
+  const PC = new Set(['PC', 'Mac', 'Linux']);
+  function storeLinks(game) {
+    const q = encodeURIComponent(game.title);
+    const qp = encodeURIComponent(`${game.title} ${game.platforms[0]}`);
+    const out = [];
+    const plats = new Set(game.platforms);
+    if (game.steam_appid) out.push(['Steam', `https://store.steampowered.com/app/${game.steam_appid}/`]);
+    if ([...plats].some((p) => PC.has(p))) {
+      if (!game.steam_appid) out.push(['Steam', `https://store.steampowered.com/search/?term=${q}`]);
+      out.push(['GOG', `https://www.gog.com/es/games?query=${q}`]);
+      out.push(['Epic Games Store', `https://store.epicgames.com/es-ES/browse?q=${q}`]);
+      out.push(['Humble Store', `https://www.humblebundle.com/store/search?search=${q}`]);
+    }
+    if ([...plats].some((p) => PS_STORE.has(p))) out.push(['PlayStation Store', `https://store.playstation.com/es-es/search/${q}`]);
+    if ([...plats].some((p) => XBOX_STORE.has(p))) out.push(['Xbox Store', `https://www.xbox.com/es-ES/search/results/games?q=${q}`]);
+    if ([...plats].some((p) => NINTENDO_STORE.has(p))) out.push(['Nintendo eShop', `https://www.nintendo.com/es-es/Buscar/Buscar-299117.html?q=${q}`]);
+    const retro = [...plats].some((p) => !PC.has(p) && !PS_STORE.has(p) && !XBOX_STORE.has(p) && !NINTENDO_STORE.has(p));
+    if (retro) out.push(['eBay (copias físicas)', `https://www.ebay.com/sch/i.html?_nkw=${qp}`]);
+    out.push(['Amazon', `https://www.amazon.com/s?k=${retro || !game.steam_appid ? qp : q}`]);
+    return out;
+  }
   // "2004, Rockstar North"; sin año o empresa: solo lo que se sepa
   const byLine = (game, sep = ', ') => [game.year, game.developer !== 'Desconocida' ? game.developer : null].filter(Boolean).join(sep) || game.platforms.join(', ');
 
@@ -2414,19 +3398,28 @@
     const list = $('#detail-list');
     list.replaceChildren();
     const rows = [
-      [!hasRating(game) ? 'Valoración' : isSteamRating(game) ? 'Reseñas positivas' : 'Nota de la crítica',
-        !hasRating(game) ? 'Sin datos' : isSteamRating(game) ? `${game.rating} % en Steam` : String(game.rating)],
+      ['Valoraciones', ratingsText(game) || 'Sin datos'],
       ['Año', game.year ? String(game.year) : 'Sin datos'],
       ['Géneros', game.genres.map(genreLabel).join(', ')],
       ['Plataformas', game.platforms.join(', ')],
       ['Desarrolladora', game.developer],
       ['Distribuidora', game.publisher]
     ];
+    if (game.sales) rows.push(['Ventas', `${String(game.sales).replace('.', ',')} millones (VGChartz)`]);
     for (const [term, value] of rows) list.append(el('dt', '', term), el('dd', '', value));
     $('#detail-desc').textContent = game.description;
-    const steamLink = $('#detail-steam');
-    steamLink.hidden = !game.steam_appid;
-    if (game.steam_appid) steamLink.href = `https://store.steampowered.com/app/${game.steam_appid}/`;
+    $('#detail-en').hidden = !game.summary_en;
+    $('#detail-en').open = false;
+    $('#detail-en-text').textContent = game.summary_en || '';
+    $('#detail-stores').replaceChildren(...storeLinks(game).map(([label, url]) => {
+      const li = el('li');
+      const a = el('a', 'store', label);
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      li.append(a);
+      return li;
+    }));
     $('#detail-cover').replaceWith(Object.assign(buildCover(game, 'cover cover--wide'), { id: 'detail-cover' }));
     $('#detail-body').style.setProperty('--spine', spineColor(game));
     if (typeof detail.showModal === 'function') {

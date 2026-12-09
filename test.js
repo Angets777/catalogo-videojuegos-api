@@ -57,7 +57,8 @@ test('cada juego del catálogo tiene todos sus campos', () => {
     assert.ok(g.title && g.developer && g.publisher && g.description, `faltan textos en el id ${g.id}`);
     // Los juegos de consola pueden no tener año ni valoración (null)
     const okNum = (v, allowNull) => Number.isInteger(v) || (allowNull && v === null);
-    assert.ok(okNum(g.year, g.source === 'consola') && okNum(g.rating, g.source === 'consola'), `year o rating inválido en el id ${g.id}`);
+    const nullable = g.source && g.source !== 'steam';
+    assert.ok(okNum(g.year, nullable) && okNum(g.rating, nullable), `year o rating inválido en el id ${g.id}`);
     assert.ok(g.image || g.steam_appid || g.boxart, `sin carátula en el id ${g.id}`);
     assert.ok(g.genres.length > 0 && g.platforms.length > 0, `faltan géneros o plataformas en el id ${g.id}`);
   }
@@ -151,8 +152,9 @@ test('casos límite: página enorme, parámetro repetido y tildes', async () => 
   assert.ok(repeated.body.data.length > 0);
   assert.ok(repeated.body.data.every((g) => g.genres.includes('RPG')));
 
-  const accents = await request('/api/games?q=' + encodeURIComponent('MITOLOGÍA'));
-  assert.ok(accents.body.data.map((g) => g.title).includes('God of War'));
+  const accents = await request('/api/games?q=' + encodeURIComponent('POKÉMON') + '&limit=5');
+  assert.ok(accents.body.meta.total > 10);
+  assert.ok(accents.body.data.every((g) => /pok[eé]mon/i.test(g.title)));
 
   const zero = await request('/api/games/0');
   assert.match(zero.body.error.message, /mayor o igual a 1/);
@@ -192,6 +194,24 @@ test('hay juegos de consolas con su carátula de caja', async () => {
   for (const p of ['PlayStation 2', 'Game Boy Advance', 'Nintendo DS', 'Super Nintendo', 'Xbox']) assert.ok(plats.includes(p), p);
 });
 
+test('hay juegos de PS4, PS5, Xbox One, Series, Switch y Switch 2', async () => {
+  for (const p of ['PlayStation 4', 'PlayStation 5', 'Xbox One', 'Xbox Series X/S', 'Nintendo Switch', 'Nintendo Switch 2']) {
+    const { body } = await request('/api/games?limit=3&platform=' + encodeURIComponent(p));
+    assert.ok(body.meta.total > 10, p);
+    assert.ok(body.data.every((g) => Array.isArray(g.image) && g.image.length), p);
+  }
+  const mk = await request('/api/games?q=' + encodeURIComponent('mario kart world'));
+  assert.ok(mk.body.data[0].platforms.includes('Nintendo Switch 2'));
+});
+
+test('los juegos de consola traen valoraciones de fuentes externas', async () => {
+  const { body } = await request('/api/games?q=' + encodeURIComponent('ghost of tsushima') + '&limit=5');
+  const g = body.data.find((x) => x.title === 'Ghost of Tsushima');
+  const srcs = g.ratings.map((r) => r.src);
+  assert.ok(srcs.includes('Metacritic') && srcs.includes('Famitsu'));
+  assert.equal(g.ratings.find((r) => r.src === 'Famitsu').v, 40);
+});
+
 test('GET /search.js sirve el módulo de búsqueda', async () => {
   const res = await fetch(base + '/search.js');
   assert.equal(res.status, 200);
@@ -229,7 +249,7 @@ test('GET /api/stats resume el catálogo', async () => {
   assert.equal(body.data.total_games, require('./games.json').length);
   assert.ok(body.data.oldest_year <= 1991);
   assert.ok(body.data.platforms >= 25);
-  assert.equal(body.data.newest_year, 2025);
+  assert.ok(body.data.newest_year >= 2025 && body.data.newest_year <= 2026);
 });
 
 test('métodos de escritura devuelven 405', async () => {

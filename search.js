@@ -80,7 +80,8 @@
     return {
       title,
       titleWords: title.split(/[^a-z0-9]+/).filter(Boolean),
-      text: norm(`${g.title} ${g.developer} ${g.publisher} ${g.description} ${(g.platforms || []).join(' ')}`),
+      // Sin la descripción: así el índice ocupa poca memoria con decenas de miles de juegos
+      text: norm(`${g.title} ${g.developer} ${g.publisher} ${(g.platforms || []).join(' ')} ${(g.genres || []).join(' ')}`),
       acr: acronyms(g.title),
       popularity: g.source === 'steam' ? Math.log10((g.reviews || 0) + 1) * 6 : g.source === 'consola' ? 8 : 30
     };

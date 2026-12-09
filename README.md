@@ -1,6 +1,6 @@
 # Catálogo de videojuegos: API REST de consulta
 
-API REST de solo consulta (GET) sobre 66 176 videojuegos de PC y 28 consolas, con una página web que la consulta. Hecha con Node.js y Express.
+API REST de solo consulta (GET) sobre 88 186 videojuegos de PC y 34 consolas, con una página web que la consulta. Hecha con Node.js y Express.
 
 - **Backend:** `server.js`, con los datos en `games.json`.
 - **Frontend:** `index.html`, que consulta la API con `fetch()`.
@@ -11,7 +11,7 @@ API REST de solo consulta (GET) sobre 66 176 videojuegos de PC y 28 consolas, co
 ```bash
 npm install
 npm start      # http://localhost:3000
-npm test       # 27 pruebas automáticas
+npm test       # 29 pruebas automáticas
 ```
 
 ## Endpoints
@@ -49,6 +49,10 @@ El parámetro `q` entiende abreviaturas: `gta` (Grand Theft Auto), `cod` (Call o
 
 ## Origen de los datos
 
+- **Switch y Switch 2** (`"source": "switch"`, 19 098 juegos): catálogo de la eShop de Nintendo en español de [titledb](https://github.com/blawar/titledb), con su imagen oficial y su descripción. Los de Switch 2 se reconocen por su código (empieza por 04) y por las ediciones "Nintendo Switch 2 Edition".
+- **PS4, PS5, Xbox One y Xbox Series X/S** (`"source": "moderna"`, 2 932 juegos con carátula): conjunto de datos VGChartz 2024, con carátula, ventas y nota de la crítica.
+- **Valoraciones externas** (`ratings`): Metacritic ("Best Games of All Time", 13 834 juegos), VGChartz (nota sobre 10) y Famitsu (los juegos con 40/40 y 39/40, según Wikipedia). `rating` es la nota principal sobre 100 y `rating_source` dice de dónde sale. Las notas de Metacritic se asignan por título, así que un juego que salió en varias consolas recibe la misma nota en todas.
+- **Ventas** (`sales`, `sales_jp`): millones de copias según VGChartz.
 - **Los juegos de consola** (`"source": "consola"`, unos 40 000 de 28 consolas: NES, Super Nintendo, Nintendo 64, GameCube, Wii, Wii U, Game Boy, Game Boy Color, Game Boy Advance, Nintendo DS, Nintendo 3DS, Virtual Boy, PlayStation 1, 2 y 3, PSP, PS Vita, Xbox, Xbox 360, Sega Genesis, Master System, Saturn, Dreamcast, Game Gear, Atari 2600, TurboGrafx-16, Neo Geo Pocket Color y WonderSwan Color) salen de [libretro-thumbnails](https://github.com/libretro-thumbnails), que tiene la carátula escaneada de cada uno, y de [libretro-database](https://github.com/libretro/libretro-database) (año, género y empresas cuando existen). El campo `boxart` dice dónde está su carátula. No tienen valoración (`rating: null`) y algunos no tienen año (`year: null`).
 - **Los primeros 50 juegos** (id 1 a 50) se escribieron a mano; su `rating` es una nota de referencia cercana a la de la crítica.
 - **Los otros 25 844** (id 51 en adelante) son todos los juegos de la tienda de Steam del conjunto de datos [Steam Store Games](https://www.kaggle.com/datasets/nikdavis/steam-store-games) de Nik Davis (licencia CC BY 4.0, datos hasta mayo de 2019). Se quitaron programas que no son juegos, contenido sexual y juegos que ya estaban en el catálogo. Su carátula oficial se arma con su número de Steam (`steam_appid`), y `reviews` es su cantidad de reseñas. Para ordenar por rating se usa una nota ponderada por la cantidad de reseñas, y `sort=-reviews` ordena por popularidad. Su `rating` es el porcentaje de reseñas positivas de los usuarios de Steam, su descripción se genera en español a partir de sus datos y llevan `"source": "steam"`.

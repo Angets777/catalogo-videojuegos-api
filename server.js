@@ -2,7 +2,28 @@
 
 const path = require('path');
 const express = require('express');
-const games = require('./games.json');
+// games.json tiene un juego por línea: se lee por partes para no cargar 50 MB de texto de una vez
+function loadGames(file) {
+  const fs = require('fs');
+  const fd = fs.openSync(file, 'r');
+  const buf = Buffer.alloc(1 << 20);
+  const list = [];
+  let rest = '';
+  const take = (line) => {
+    line = line.trim().replace(/,$/, '');
+    if (line && line !== '[' && line !== ']') list.push(JSON.parse(line));
+  };
+  let n;
+  while ((n = fs.readSync(fd, buf, 0, buf.length, null)) > 0) {
+    const lines = (rest + buf.toString('utf8', 0, n)).split('\n');
+    rest = lines.pop();
+    lines.forEach(take);
+  }
+  take(rest);
+  fs.closeSync(fd);
+  return list;
+}
+const games = loadGames(path.join(__dirname, 'games.json'));
 
 // Los juegos de Steam guardan solo su número; la carátula oficial se arma a partir de él
 const steamImages = (appid) => [
@@ -18,19 +39,23 @@ const boxartImages = (boxart) => {
     `https://raw.githubusercontent.com/libretro-thumbnails/${repo}/master/Named_Boxarts/${enc}`
   ];
 };
-for (const g of games) {
-  if (!g.image && g.steam_appid) g.image = steamImages(g.steam_appid);
+// Las carátulas se arman al responder (no se guardan): ahorra mucha memoria con ~90 000 juegos
+function withImages(g) {
+  if (!g.steam_appid && !g.boxart) return g;
+  let image = [].concat(g.image || []);
+  if (g.steam_appid && !image.some((u) => /steamstatic/.test(u))) image = [...steamImages(g.steam_appid), ...image];
   if (g.boxart) {
     const box = boxartImages(g.boxart);
-    const own = [].concat(g.image || []);
     // Steam primero (imagen horizontal); si no, la carátula de la caja antes que las de Wikipedia
-    g.image = own.some((u) => /steamstatic/.test(u)) ? [...own, ...box] : [...box, ...own];
+    image = image.some((u) => /steamstatic/.test(u)) ? [...image, ...box] : [...box, ...image];
   }
+  return { ...g, image };
 }
 
 // Índice de búsqueda (texto, abreviaturas y popularidad), calculado una vez
 const GameSearch = require('./search.js');
 const searchIndex = new Map(games.map((g) => [g, GameSearch.indexGame(g)]));
+if (global.gc) global.gc();
 
 // Para ordenar por rating se usa una nota ponderada: un 100 % con 3 reseñas
 // no debe quedar por encima de un 97 % con 100 000. Los 50 juegos escritos a mano
@@ -231,21 +256,21 @@ app.get('/api/games', (req, res) => {
   const start = (page - 1) * limit;
 
   res.json({
-    data: results.slice(start, start + limit),
+    data: results.slice(start, start + limit).map(withImages),
     meta: { total, page, limit, pages }
   });
 });
 
 // Debe ir antes de /api/games/:id para que "random" no se interprete como un id
 app.get('/api/games/random', (req, res) => {
-  res.json({ data: games[Math.floor(Math.random() * games.length)] });
+  res.json({ data: withImages(games[Math.floor(Math.random() * games.length)]) });
 });
 
 app.get('/api/games/:id', (req, res) => {
   const id = parseInteger(req.params.id, 'id', { min: 1 });
   const game = games.find((g) => g.id === id);
   if (!game) throw new ApiError(404, `No existe un juego con id ${id}.`);
-  res.json({ data: game });
+  res.json({ data: withImages(game) });
 });
 
 const COUNTS = { genres: countBy('genres'), platforms: countBy('platforms') };
