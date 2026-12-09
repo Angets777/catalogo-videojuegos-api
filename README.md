@@ -1,6 +1,6 @@
 # Catálogo de videojuegos: API REST de consulta
 
-API REST de solo consulta (GET) sobre 25 894 videojuegos, con una página web que la consulta. Hecha con Node.js y Express.
+API REST de solo consulta (GET) sobre 66 176 videojuegos de PC y 28 consolas, con una página web que la consulta. Hecha con Node.js y Express.
 
 - **Backend:** `server.js`, con los datos en `games.json`.
 - **Frontend:** `index.html`, que consulta la API con `fetch()`.
@@ -11,7 +11,7 @@ API REST de solo consulta (GET) sobre 25 894 videojuegos, con una página web qu
 ```bash
 npm install
 npm start      # http://localhost:3000
-npm test       # 22 pruebas automáticas
+npm test       # 27 pruebas automáticas
 ```
 
 ## Endpoints
@@ -43,8 +43,13 @@ Si la imagen no carga, la página vuelve a mostrar la portada ilustrada. `image`
 
 38 de los 50 juegos usan la imagen oficial de su página en Steam. Los otros 12, que no están en Steam, intentan cargar la carátula de su artículo en Wikipedia. Las imágenes pertenecen a sus respectivos dueños y se enlazan desde esos sitios, sin copiarse al proyecto. Si alguna no carga, se muestra la portada ilustrada.
 
+## Búsqueda por abreviatura
+
+El parámetro `q` entiende abreviaturas: `gta` (Grand Theft Auto), `cod` (Call of Duty), `tlou`, `botw`, `ff7`, `smash`, `kh`, `gta sa`, `mario n64`… Salen de las iniciales de cada título (con números y romanos: `ff7` = `ffvii`) y de una lista de abreviaturas populares en `search.js`, que comparten el servidor y la página. Sin un orden elegido, los resultados van por relevancia.
+
 ## Origen de los datos
 
+- **Los juegos de consola** (`"source": "consola"`, unos 40 000 de 28 consolas: NES, Super Nintendo, Nintendo 64, GameCube, Wii, Wii U, Game Boy, Game Boy Color, Game Boy Advance, Nintendo DS, Nintendo 3DS, Virtual Boy, PlayStation 1, 2 y 3, PSP, PS Vita, Xbox, Xbox 360, Sega Genesis, Master System, Saturn, Dreamcast, Game Gear, Atari 2600, TurboGrafx-16, Neo Geo Pocket Color y WonderSwan Color) salen de [libretro-thumbnails](https://github.com/libretro-thumbnails), que tiene la carátula escaneada de cada uno, y de [libretro-database](https://github.com/libretro/libretro-database) (año, género y empresas cuando existen). El campo `boxart` dice dónde está su carátula. No tienen valoración (`rating: null`) y algunos no tienen año (`year: null`).
 - **Los primeros 50 juegos** (id 1 a 50) se escribieron a mano; su `rating` es una nota de referencia cercana a la de la crítica.
 - **Los otros 25 844** (id 51 en adelante) son todos los juegos de la tienda de Steam del conjunto de datos [Steam Store Games](https://www.kaggle.com/datasets/nikdavis/steam-store-games) de Nik Davis (licencia CC BY 4.0, datos hasta mayo de 2019). Se quitaron programas que no son juegos, contenido sexual y juegos que ya estaban en el catálogo. Su carátula oficial se arma con su número de Steam (`steam_appid`), y `reviews` es su cantidad de reseñas. Para ordenar por rating se usa una nota ponderada por la cantidad de reseñas, y `sort=-reviews` ordena por popularidad. Su `rating` es el porcentaje de reseñas positivas de los usuarios de Steam, su descripción se genera en español a partir de sus datos y llevan `"source": "steam"`.
 

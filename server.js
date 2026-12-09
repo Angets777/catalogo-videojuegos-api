@@ -9,12 +9,34 @@ const steamImages = (appid) => [
   `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appid}/header.jpg`,
   `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg`
 ];
-for (const g of games) if (!g.image && g.steam_appid) g.image = steamImages(g.steam_appid);
+// Los juegos de consola guardan "carpeta/archivo" de su carátula en libretro-thumbnails
+const boxartImages = (boxart) => {
+  const [repo, file] = [boxart.slice(0, boxart.indexOf('/')), boxart.slice(boxart.indexOf('/') + 1)];
+  const enc = encodeURIComponent(file + '.png');
+  return [
+    `https://thumbnails.libretro.com/${encodeURIComponent(repo.replace(/_/g, ' '))}/Named_Boxarts/${enc}`,
+    `https://raw.githubusercontent.com/libretro-thumbnails/${repo}/master/Named_Boxarts/${enc}`
+  ];
+};
+for (const g of games) {
+  if (!g.image && g.steam_appid) g.image = steamImages(g.steam_appid);
+  if (g.boxart) {
+    const box = boxartImages(g.boxart);
+    const own = [].concat(g.image || []);
+    // Steam primero (imagen horizontal); si no, la carátula de la caja antes que las de Wikipedia
+    g.image = own.some((u) => /steamstatic/.test(u)) ? [...own, ...box] : [...box, ...own];
+  }
+}
+
+// Índice de búsqueda (texto, abreviaturas y popularidad), calculado una vez
+const GameSearch = require('./search.js');
+const searchIndex = new Map(games.map((g) => [g, GameSearch.indexGame(g)]));
 
 // Para ordenar por rating se usa una nota ponderada: un 100 % con 3 reseñas
 // no debe quedar por encima de un 97 % con 100 000. Los 50 juegos escritos a mano
 // (nota de la crítica) cuentan como muy confiables.
 const score = (g) => {
+  if (g.rating === null || g.rating === undefined) return -1;   // juegos de consola sin valoración
   const n = g.reviews === undefined ? 5000 : g.reviews;
   return (g.rating * n + 75 * 200) / (n + 200);
 };
@@ -112,6 +134,10 @@ app.get('/', (req, res) => {
 });
 
 // Pruebas del backend en el navegador: llaman a esta API en vivo y muestran el resultado
+app.get('/search.js', (req, res) => {
+  res.sendFile(path.join(__dirname, 'search.js'));
+});
+
 app.get('/pruebas', (req, res) => {
   res.sendFile(path.join(__dirname, 'pruebas.html'));
 });
@@ -167,22 +193,34 @@ app.get('/api/games', (req, res) => {
   }
 
   let results = games.filter((g) => {
-    if (q && !norm(`${g.title} ${g.developer} ${g.publisher} ${g.description}`).includes(norm(q))) return false;
     if (genre && !g.genres.some((x) => norm(x) === norm(genre))) return false;
     if (platform && !g.platforms.some((x) => norm(x) === norm(platform))) return false;
     if (developer && norm(g.developer) !== norm(developer)) return false;
     if (exactYear !== null && g.year !== exactYear) return false;
-    if (from !== null && g.year < from) return false;
-    if (to !== null && g.year > to) return false;
-    if (minRating !== null && g.rating < minRating) return false;
+    if (from !== null && (g.year === null || g.year < from)) return false;
+    if (to !== null && (g.year === null || g.year > to)) return false;
+    if (minRating !== null && (g.rating === null || g.rating < minRating)) return false;
     return true;
   });
+
+  // Búsqueda por texto o abreviatura ("gta", "cod", "botw"); sin orden elegido, lo más relevante primero
+  if (q) {
+    const scored = [];
+    for (const g of results) {
+      const r = GameSearch.relevance(searchIndex.get(g), q);
+      if (r) scored.push([r, g]);
+    }
+    if (!sortField) scored.sort((a, b) => b[0] - a[0]);
+    results = scored.map((x) => x[1]);
+  }
 
   if (sortField) {
     results = [...results].sort((a, b) => {
       const key = (g) => (sortField === 'rating' ? score(g) : sortField === 'reviews' ? (g.reviews === undefined ? -1 : g.reviews) : g[sortField]);
       const av = key(a);
       const bv = key(b);
+      // Los juegos sin año van al final, en cualquier sentido
+      if (av === null || bv === null) return av === bv ? a.id - b.id : av === null ? 1 : -1;
       const cmp = typeof av === 'string' ? av.localeCompare(bv) : av - bv;
       return cmp * sortDir || a.id - b.id;
     });
@@ -210,31 +248,36 @@ app.get('/api/games/:id', (req, res) => {
   res.json({ data: game });
 });
 
-app.get('/api/genres', (req, res) => res.json({ data: countBy('genres') }));
-app.get('/api/platforms', (req, res) => res.json({ data: countBy('platforms') }));
+const COUNTS = { genres: countBy('genres'), platforms: countBy('platforms') };
+app.get('/api/genres', (req, res) => res.json({ data: COUNTS.genres }));
+app.get('/api/platforms', (req, res) => res.json({ data: COUNTS.platforms }));
 app.get('/api/developers', (req, res) => res.json({ data: countBy('developer') }));
 
-app.get('/api/stats', (req, res) => {
-  const years = games.map((g) => g.year);
+// Las estadísticas no cambian: se calculan una vez
+const STATS = (() => {
+  const years = games.map((g) => g.year).filter((y) => y !== null && y !== undefined);
+  const rated = games.filter((g) => g.rating !== null && g.rating !== undefined);
   const byDecade = {};
-  for (const g of games) {
-    const decade = `${Math.floor(g.year / 10) * 10}s`;
+  for (const y of years) {
+    const decade = `${Math.floor(y / 10) * 10}s`;
     byDecade[decade] = (byDecade[decade] || 0) + 1;
   }
-  const average = games.reduce((sum, g) => sum + g.rating, 0) / games.length;
-  const best = games.reduce((a, b) => (b.rating > a.rating ? b : a));
+  const byPlatform = {};
+  for (const g of games) for (const p of g.platforms) byPlatform[p] = (byPlatform[p] || 0) + 1;
+  const best = rated.reduce((a, b) => (score(b) > score(a) ? b : a));
+  return {
+    total_games: games.length,
+    rated_games: rated.length,
+    platforms: Object.keys(byPlatform).length,
+    oldest_year: years.reduce((a, b) => Math.min(a, b)),
+    newest_year: years.reduce((a, b) => Math.max(a, b)),
+    average_rating: Math.round((rated.reduce((sum, g) => sum + g.rating, 0) / rated.length) * 10) / 10,
+    top_rated: { id: best.id, title: best.title, rating: best.rating },
+    games_by_decade: byDecade
+  };
+})();
 
-  res.json({
-    data: {
-      total_games: games.length,
-      oldest_year: Math.min(...years),
-      newest_year: Math.max(...years),
-      average_rating: Math.round(average * 10) / 10,
-      top_rated: { id: best.id, title: best.title, rating: best.rating },
-      games_by_decade: byDecade
-    }
-  });
-});
+app.get('/api/stats', (req, res) => res.json({ data: STATS }));
 
 // ---------- Errores ----------
 

@@ -35,7 +35,7 @@ test('index.html incluye los juegos escritos a mano de games.json', async () => 
   const html = await (await fetch(base + '/')).text();
   const match = html.match(/<script id="games-data" type="application\/json">([\s\S]*?)<\/script>/);
   assert.ok(match, 'no se encontró el bloque games-data');
-  assert.deepEqual(JSON.parse(match[1]), require('./games.json').filter((g) => g.source !== 'steam'));
+  assert.deepEqual(JSON.parse(match[1]), JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'games.json'), 'utf8')).filter((g) => !g.source));
 });
 
 test('GET /pruebas sirve la página de pruebas', async () => {
@@ -55,7 +55,10 @@ test('cada juego del catálogo tiene todos sus campos', () => {
   assert.equal(new Set(games.map((g) => g.id)).size, games.length, 'hay ids repetidos');
   for (const g of games) {
     assert.ok(g.title && g.developer && g.publisher && g.description, `faltan textos en el id ${g.id}`);
-    assert.ok(Number.isInteger(g.year) && Number.isInteger(g.rating), `year o rating inválido en el id ${g.id}`);
+    // Los juegos de consola pueden no tener año ni valoración (null)
+    const okNum = (v, allowNull) => Number.isInteger(v) || (allowNull && v === null);
+    assert.ok(okNum(g.year, g.source === 'consola') && okNum(g.rating, g.source === 'consola'), `year o rating inválido en el id ${g.id}`);
+    assert.ok(g.image || g.steam_appid || g.boxart, `sin carátula en el id ${g.id}`);
     assert.ok(g.genres.length > 0 && g.platforms.length > 0, `faltan géneros o plataformas en el id ${g.id}`);
   }
 });
@@ -126,7 +129,9 @@ test('ordena por rating descendente y por año ascendente', async () => {
   assert.equal(popular.body.data[0].title, 'Counter-Strike: Global Offensive');
 
   const byYear = await request('/api/games?sort=year&limit=50');
-  assert.equal(byYear.body.data[0].title, 'Street Fighter II');
+  const years = require('./games.json').map((g) => g.year).filter((y) => y !== null);
+  assert.equal(byYear.body.data[0].year, Math.min(...years));
+  assert.ok(byYear.body.data.every((g, i, arr) => !i || arr[i - 1].year <= g.year));
 });
 
 test('parámetros inválidos devuelven 400', async () => {
@@ -168,6 +173,31 @@ test('los juegos de Steam traen su carátula oficial', async () => {
   }
 });
 
+test('la búsqueda entiende abreviaturas', async () => {
+  const cases = {
+    gta: /grand theft auto/i, cod: /call of duty/i, tlou: /the last of us/i, botw: /breath of the wild/i,
+    ff7: /final fantasy vii/i, smash: /smash bros/i, pubg: /battlegrounds/i, kh: /kingdom hearts/i, 'gta sa': /san andreas/i
+  };
+  for (const [q, re] of Object.entries(cases)) {
+    const { body } = await request('/api/games?q=' + encodeURIComponent(q) + '&limit=3');
+    assert.match(body.data[0].title, re, `"${q}" devolvió primero ${body.data[0] && body.data[0].title}`);
+  }
+});
+
+test('hay juegos de consolas con su carátula de caja', async () => {
+  const { body } = await request('/api/games?platform=Nintendo%2064&q=mario&limit=10');
+  assert.ok(body.meta.total > 3);
+  for (const g of body.data) assert.match(g.image[0], /Named_Boxarts\/.+\.png$/);
+  const plats = (await request('/api/platforms')).body.data.map((p) => p.name);
+  for (const p of ['PlayStation 2', 'Game Boy Advance', 'Nintendo DS', 'Super Nintendo', 'Xbox']) assert.ok(plats.includes(p), p);
+});
+
+test('GET /search.js sirve el módulo de búsqueda', async () => {
+  const res = await fetch(base + '/search.js');
+  assert.equal(res.status, 200);
+  assert.match(await res.text(), /GameSearch/);
+});
+
 test('GET /api/games/:id devuelve el juego', async () => {
   const { status, body } = await request('/api/games/7');
   assert.equal(status, 200);
@@ -197,7 +227,8 @@ test('géneros, plataformas y desarrolladoras traen conteos', async () => {
 test('GET /api/stats resume el catálogo', async () => {
   const { body } = await request('/api/stats');
   assert.equal(body.data.total_games, require('./games.json').length);
-  assert.equal(body.data.oldest_year, 1991);
+  assert.ok(body.data.oldest_year <= 1991);
+  assert.ok(body.data.platforms >= 25);
   assert.equal(body.data.newest_year, 2025);
 });
 

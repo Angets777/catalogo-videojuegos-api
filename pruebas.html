@@ -155,6 +155,15 @@
       }
     },
     {
+      name: 'Búsqueda por abreviatura',
+      path: '/api/games?q=gta&limit=5', expect: '200 y "gta" encuentra Grand Theft Auto',
+      check: (r) => {
+        const t = titles(r.body);
+        if (!t.length || !/grand theft auto/i.test(t[0])) fail('el primer resultado no es un GTA');
+        return t.slice(0, 3).join(', ');
+      }
+    },
+    {
       name: 'Búsqueda sin tildes',
       path: '/api/games?q=mitologia', expect: '200 y encuentra "mitología"',
       check: (r) => {

@@ -401,6 +401,7 @@
   .tile__rating::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--surface); }
   .tile__rating > span { position: relative; }
   .tile__rating.r-mid { --ring: #8fa0ff; background: conic-gradient(var(--ring) calc(var(--r, 0) * 1%), rgba(255,255,255,.1) 0); }
+  .tile__rating.r-none { --ring: transparent; color: var(--text-dim); }
   .tile__rating.r-low { --ring: #ff7a8a; background: conic-gradient(var(--ring) calc(var(--r, 0) * 1%), rgba(255,255,255,.1) 0); }
 
   /* Vista de lista */
@@ -530,7 +531,7 @@
     <form id="filters" class="filters" autocomplete="off">
       <div class="field field--wide">
         <label for="q">Buscar</label>
-        <input id="q" name="q" type="search" placeholder="Título, desarrolladora o palabra clave: zelda, valve, granja">
+        <input id="q" name="q" type="search" placeholder="Título o abreviatura: gta, cod, botw, ff7, mario n64">
       </div>
       <div class="field">
         <label for="genre">Género</label>
@@ -603,8 +604,8 @@
     </nav>
 
     <footer class="site-footer">
-      <p>Datos: 50 juegos escritos a mano y todos los juegos de la tienda de Steam (25 844) del conjunto <a href="https://www.kaggle.com/datasets/nikdavis/steam-store-games" target="_blank" rel="noopener">Steam Store Games</a> (Nik Davis, CC BY 4.0), con información hasta 2019. Las imágenes se cargan desde Steam y Wikipedia y pertenecen a sus dueños.</p>
-      <p>El color de la franja indica el género principal: violeta para rol, rojo para acción y aventura, turquesa para disparos, lucha y deportes, azul para plataformas, puzles y estrategia, y verde para simulación, supervivencia y mundo abierto. La valoración con % es el porcentaje de reseñas positivas en Steam; sin %, es una nota de referencia de la crítica.</p>
+      <p>Datos: 50 juegos escritos a mano; los juegos de 28 consolas con sus carátulas de <a href="https://github.com/libretro-thumbnails" target="_blank" rel="noopener">libretro-thumbnails</a> y <a href="https://github.com/libretro/libretro-database" target="_blank" rel="noopener">libretro-database</a>; y todos los juegos de la tienda de Steam (25 844) del conjunto <a href="https://www.kaggle.com/datasets/nikdavis/steam-store-games" target="_blank" rel="noopener">Steam Store Games</a> (Nik Davis, CC BY 4.0), con información hasta 2019. Las imágenes se cargan desde Steam y Wikipedia y pertenecen a sus dueños.</p>
+      <p>El color de la franja indica el género principal: violeta para rol, rojo para acción y aventura, turquesa para disparos, lucha y deportes, azul para plataformas, puzles y estrategia, y verde para simulación, supervivencia y mundo abierto. La valoración con % es el porcentaje de reseñas positivas en Steam; sin %, es una nota de referencia de la crítica; los juegos de consola no tienen valoración (—). Puedes buscar por abreviatura: gta, cod, botw, ff7, smash…</p>
       <p class="site-footer__links"><a href="https://github.com/Angets777/catalogo-videojuegos-api" target="_blank" rel="noopener">Código en GitHub</a><a class="tests-link" href="/pruebas">Pruebas del backend</a></p>
     </footer>
   </main>
@@ -614,7 +615,7 @@
 <dialog id="palette" class="palette" aria-label="Búsqueda instantánea">
   <div class="palette__field">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="palette-input" class="palette__input" type="search" placeholder="Escribe un juego, una desarrolladora o un género" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+    <input id="palette-input" class="palette__input" type="search" placeholder="Un juego o su abreviatura: gta, tlou, smash, mk" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
     <span class="palette__hint">↑ ↓ para moverte · Enter para abrir · Esc para cerrar</span>
   </div>
   <ul id="palette-list" class="palette__list" role="listbox" aria-label="Resultados"></ul>
@@ -656,7 +657,8 @@
       "https://en.wikipedia.org/wiki/Special:FilePath/The_Legend_of_Zelda_Breath_of_the_Wild.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/The_Legend_of_Zelda_-_Breath_of_the_Wild.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Breath_of_the_Wild_cover.jpg"
-    ]
+    ],
+    "boxart": "Nintendo_-_Wii_U/Legend of Zelda, The - Breath of the Wild (USA) (En,Fr,Es)"
   },
   {
     "id": 2,
@@ -823,7 +825,8 @@
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570940/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/570940/header.jpg"
     ],
-    "steam_appid": 570940
+    "steam_appid": 570940,
+    "boxart": "Sony_-_PlayStation_3/Dark Souls (Japan)"
   },
   {
     "id": 9,
@@ -870,7 +873,8 @@
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/620/header.jpg"
     ],
-    "steam_appid": 620
+    "steam_appid": 620,
+    "boxart": "Microsoft_-_Xbox_360/Portal 2 (USA)"
   },
   {
     "id": 11,
@@ -1188,7 +1192,8 @@
       "https://en.wikipedia.org/wiki/Special:FilePath/Smetroidbox.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Super_Metroid_box_art.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Super_Metroid.jpg"
-    ]
+    ],
+    "boxart": "Nintendo_-_Super_Nintendo_Entertainment_System/Super Metroid (Japan, USA) (En,Ja)"
   },
   {
     "id": 25,
@@ -1211,7 +1216,8 @@
       "https://en.wikipedia.org/wiki/Special:FilePath/SF2_JPN_flyer.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Street_Fighter_II_flyer.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Street_Fighter_II.jpg"
-    ]
+    ],
+    "boxart": "Nintendo_-_Super_Nintendo_Entertainment_System/Street Fighter II (USA)"
   },
   {
     "id": 26,
@@ -1251,7 +1257,8 @@
       "https://en.wikipedia.org/wiki/Special:FilePath/The_Legend_of_Zelda_Ocarina_of_Time.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Ocarina_of_Time_box_art.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Zelda_Ocarina_of_Time.jpg"
-    ]
+    ],
+    "boxart": "Nintendo_-_Nintendo_64/Legend of Zelda, The - Ocarina of Time (USA)"
   },
   {
     "id": 28,
@@ -1271,7 +1278,8 @@
       "https://en.wikipedia.org/wiki/Special:FilePath/Super_Mario_64_box_cover.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Super_Mario_64_box_art.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Super_Mario_64.jpg"
-    ]
+    ],
+    "boxart": "Nintendo_-_Nintendo_64/Super Mario 64 (USA)"
   },
   {
     "id": 29,
@@ -1293,7 +1301,8 @@
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2131630/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/2131630/header.jpg"
     ],
-    "steam_appid": 2131630
+    "steam_appid": 2131630,
+    "boxart": "Sony_-_PlayStation/Metal Gear Solid (USA)"
   },
   {
     "id": 30,
@@ -1318,7 +1327,8 @@
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/39140/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/39140/header.jpg"
     ],
-    "steam_appid": 39140
+    "steam_appid": 39140,
+    "boxart": "Sony_-_PlayStation/Final Fantasy VII (USA)"
   },
   {
     "id": 31,
@@ -1342,7 +1352,8 @@
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/613830/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/613830/header.jpg"
     ],
-    "steam_appid": 613830
+    "steam_appid": 613830,
+    "boxart": "Nintendo_-_Super_Nintendo_Entertainment_System/Chrono Trigger (USA)"
   },
   {
     "id": 32,
@@ -1457,7 +1468,8 @@
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/254700/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/254700/header.jpg"
     ],
-    "steam_appid": 254700
+    "steam_appid": 254700,
+    "boxart": "Nintendo_-_GameCube/Resident Evil 4 (USA)"
   },
   {
     "id": 37,
@@ -1481,7 +1493,8 @@
       "https://en.wikipedia.org/wiki/Special:FilePath/Silent_Hill_2.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/Silent_Hill_2_cover.jpg",
       "https://en.wikipedia.org/wiki/Special:FilePath/SilentHill2.jpg"
-    ]
+    ],
+    "boxart": "Sony_-_PlayStation_2/Silent Hill 2 (USA) (En,Ja) (v1.20)"
   },
   {
     "id": 38,
@@ -1776,6 +1789,7 @@
   }
 ]</script>
 
+<script src="search.js"></script>
 <script>
 (() => {
   'use strict';
@@ -1811,14 +1825,19 @@
   }
 
   // ---------- Textos en español ----------
-  const GENRE_ES = {"1980s": "los años 80", "2D Fighter": "lucha 2D", "3D Platformer": "plataformas 3D", "4X": "estrategia 4X", "Action": "acción", "Action RPG": "rol de acción", "Action-Adventure": "acción y aventura", "Adventure": "aventura", "Agriculture": "agricultura", "Aliens": "alienígenas", "America": "Estados Unidos", "Anime": "anime", "Arcade": "arcade", "Arena Shooter": "disparos en arena", "Assassin": "asesinos", "Base-Building": "construcción de bases", "Basketball": "baloncesto", "Batman": "Batman", "Battle Royale": "battle royale", "Beat 'em up": "beat 'em up", "Board Game": "juego de mesa", "Bowling": "bolos", "Building": "construcción", "Bullet Hell": "bullet hell", "Bullet Time": "cámara lenta", "Capitalism": "negocios", "Card Game": "cartas", "Cartoon": "dibujos animados", "Casual": "casual", "Character Action Game": "acción", "Choose Your Own Adventure": "elige tu aventura", "City Builder": "construcción de ciudades", "Clicker": "clics", "Co-op": "cooperativo", "Comedy": "humor", "Cooking": "cocina", "Crafting": "fabricación", "Crime": "crimen", "Cyberpunk": "ciberpunk", "Dark Fantasy": "fantasía oscura", "Dark Humor": "humor negro", "Dating Sim": "citas", "Deckbuilder": "construcción de mazos", "Destruction": "destrucción", "Detective": "detectives", "Dinosaurs": "dinosaurios", "Dog": "perros", "Drama": "drama", "Driving": "conducción", "Dungeon Crawler": "exploración de mazmorras", "Dystopian ": "distopía", "Early Access": "acceso anticipado", "Economy": "economía", "Education": "educación", "Experimental": "experimental", "Exploration": "exploración", "FMV": "video interactivo", "FPS": "disparos (FPS)", "Fantasy": "fantasía", "Farming": "granjas", "Fast-Paced": "ritmo rápido", "Fighting": "lucha", "Fishing": "pesca", "Flight": "vuelo", "Football": "fútbol", "Free to Play": "gratuito", "Gambling": "apuestas", "Games Workshop": "Games Workshop", "God Game": "dioses", "Gothic": "estilo gótico", "Grand Strategy": "gran estrategia", "Hack and Slash": "combate cuerpo a cuerpo", "Hacking": "hackeo", "Hex Grid": "casillas hexagonales", "Hidden Object": "objetos ocultos", "Historical": "historia", "Horror": "terror", "Hunting": "caza", "Illuminati": "conspiraciones", "Indie": "independiente", "Interactive Fiction": "ficción interactiva", "Isometric": "vista isométrica", "JRPG": "rol japonés", "LEGO": "LEGO", "Lara Croft": "Lara Croft", "Lego": "LEGO", "Life Sim": "simulación de vida", "Linear": "historia lineal", "Local Co-Op": "cooperativo local", "Lovecraftian": "horror cósmico", "MMORPG": "MMORPG", "MOBA": "MOBA", "Magic": "magia", "Management": "gestión", "Martial Arts": "artes marciales", "Massively Multiplayer": "multijugador masivo", "Match 3": "combinar tres", "Mechs": "robots gigantes", "Medieval": "época medieval", "Metroidvania": "metroidvania", "Military": "temática militar", "Mini Golf": "minigolf", "Mining": "minería", "Mod": "mod", "Music": "música", "Mystery": "misterio", "Mythology": "mitología", "Narration": "narración", "Naval": "combate naval", "Ninja": "ninjas", "Noir": "cine negro", "Offroad": "todoterreno", "Online Co-Op": "cooperativo en línea", "Open World": "mundo abierto", "Parkour": "parkour", "Party Game": "juego de fiesta", "Pirates": "piratas", "Platformer": "plataformas", "Point & Click": "aventura gráfica", "Political": "política", "Politics": "política", "Post-apocalyptic": "mundo posapocalíptico", "Programming": "programación", "Psychological Horror": "terror psicológico", "Puzzle": "puzles", "PvP": "jugador contra jugador", "Quick-Time Events": "eventos rápidos", "RPG": "rol (RPG)", "RTS": "estrategia en tiempo real", "Racing": "carreras", "Real-Time": "tiempo real", "Real-Time with Pause": "tiempo real con pausa", "Resource Management": "gestión de recursos", "Rhythm": "ritmo", "Robots": "robots", "Rogue-like": "roguelike", "Rogue-lite": "roguelite", "Roguelike": "roguelike", "Rome": "la antigua Roma", "Sandbox": "mundo libre", "Satire": "sátira", "Sci-fi": "ciencia ficción", "Shoot 'Em Up": "shoot 'em up", "Shooter": "disparos", "Simulation": "simulación", "Sniper": "francotiradores", "Soccer": "fútbol", "Souls-like": "soulslike", "Space": "espacio", "Space Sim": "simulación espacial", "Sports": "deportes", "Star Wars": "Star Wars", "Stealth": "sigilo", "Steampunk": "steampunk", "Strategy": "estrategia", "Strategy RPG": "rol táctico", "Superhero": "superhéroes", "Supernatural": "lo sobrenatural", "Surreal": "surrealismo", "Survival": "supervivencia", "Survival Horror": "terror de supervivencia", "Swordplay": "combate con espadas", "Tactical": "táctica", "Tanks": "tanques", "Team-Based": "equipos", "Text-Based": "texto", "Third-Person Shooter": "disparos en tercera persona", "Time Manipulation": "manipulación del tiempo", "Top-Down": "vista cenital", "Tower Defense": "defensa de torres", "Trading Card Game": "cartas coleccionables", "Trains": "trenes", "Turn-Based": "turnos", "Turn-Based Combat": "combate por turnos", "Turn-Based Strategy": "estrategia por turnos", "Twin Stick Shooter": "disparos de doble stick", "VR": "realidad virtual", "Vampire": "vampiros", "Visual Novel": "novela visual", "Walking Simulator": "exploración narrativa", "War": "guerra", "Wargame": "juego de guerra", "Warhammer 40K": "Warhammer 40K", "Western": "el Viejo Oeste", "World War I": "Primera Guerra Mundial", "World War II": "Segunda Guerra Mundial", "Zombies": "zombis"};
+  const GENRE_ES = {"1980s": "los años 80", "2D Fighter": "lucha 2D", "3D Platformer": "plataformas 3D", "4X": "estrategia 4X", "Action": "acción", "Action RPG": "rol de acción", "Action-Adventure": "acción y aventura", "Adventure": "aventura", "Agriculture": "agricultura", "Aliens": "alienígenas", "America": "Estados Unidos", "Anime": "anime", "Arcade": "arcade", "Arena Shooter": "disparos en arena", "Assassin": "asesinos", "Base-Building": "construcción de bases", "Basketball": "baloncesto", "Batman": "Batman", "Battle Royale": "battle royale", "Beat 'em up": "beat 'em up", "Board Game": "juego de mesa", "Bowling": "bolos", "Building": "construcción", "Bullet Hell": "bullet hell", "Bullet Time": "cámara lenta", "Capitalism": "negocios", "Card Game": "cartas", "Cartoon": "dibujos animados", "Casual": "casual", "Character Action Game": "acción", "Choose Your Own Adventure": "elige tu aventura", "City Builder": "construcción de ciudades", "Clicker": "clics", "Co-op": "cooperativo", "Comedy": "humor", "Cooking": "cocina", "Crafting": "fabricación", "Crime": "crimen", "Cyberpunk": "ciberpunk", "Dark Fantasy": "fantasía oscura", "Dark Humor": "humor negro", "Dating Sim": "citas", "Deckbuilder": "construcción de mazos", "Destruction": "destrucción", "Detective": "detectives", "Dinosaurs": "dinosaurios", "Dog": "perros", "Drama": "drama", "Driving": "conducción", "Dungeon Crawler": "exploración de mazmorras", "Dystopian ": "distopía", "Early Access": "acceso anticipado", "Economy": "economía", "Education": "educación", "Experimental": "experimental", "Exploration": "exploración", "FMV": "video interactivo", "FPS": "disparos (FPS)", "Fantasy": "fantasía", "Farming": "granjas", "Fast-Paced": "ritmo rápido", "Fighting": "lucha", "Fishing": "pesca", "Flight": "vuelo", "Football": "fútbol", "Free to Play": "gratuito", "Gambling": "apuestas", "Games Workshop": "Games Workshop", "God Game": "dioses", "Gothic": "estilo gótico", "Grand Strategy": "gran estrategia", "Hack and Slash": "combate cuerpo a cuerpo", "Hacking": "hackeo", "Hex Grid": "casillas hexagonales", "Hidden Object": "objetos ocultos", "Historical": "historia", "Horror": "terror", "Hunting": "caza", "Illuminati": "conspiraciones", "Indie": "independiente", "Interactive Fiction": "ficción interactiva", "Isometric": "vista isométrica", "JRPG": "rol japonés", "LEGO": "LEGO", "Lara Croft": "Lara Croft", "Lego": "LEGO", "Life Sim": "simulación de vida", "Linear": "historia lineal", "Local Co-Op": "cooperativo local", "Lovecraftian": "horror cósmico", "MMORPG": "MMORPG", "MOBA": "MOBA", "Magic": "magia", "Management": "gestión", "Martial Arts": "artes marciales", "Massively Multiplayer": "multijugador masivo", "Match 3": "combinar tres", "Mechs": "robots gigantes", "Medieval": "época medieval", "Metroidvania": "metroidvania", "Military": "temática militar", "Mini Golf": "minigolf", "Mining": "minería", "Mod": "mod", "Music": "música", "Mystery": "misterio", "Mythology": "mitología", "Narration": "narración", "Naval": "combate naval", "Ninja": "ninjas", "Noir": "cine negro", "Offroad": "todoterreno", "Online Co-Op": "cooperativo en línea", "Open World": "mundo abierto", "Parkour": "parkour", "Party Game": "juego de fiesta", "Pirates": "piratas", "Platformer": "plataformas", "Point & Click": "aventura gráfica", "Political": "política", "Politics": "política", "Post-apocalyptic": "mundo posapocalíptico", "Programming": "programación", "Psychological Horror": "terror psicológico", "Puzzle": "puzles", "PvP": "jugador contra jugador", "Quick-Time Events": "eventos rápidos", "RPG": "rol (RPG)", "RTS": "estrategia en tiempo real", "Racing": "carreras", "Real-Time": "tiempo real", "Real-Time with Pause": "tiempo real con pausa", "Resource Management": "gestión de recursos", "Rhythm": "ritmo", "Robots": "robots", "Rogue-like": "roguelike", "Rogue-lite": "roguelite", "Roguelike": "roguelike", "Rome": "la antigua Roma", "Sandbox": "mundo libre", "Satire": "sátira", "Sci-fi": "ciencia ficción", "Shoot 'Em Up": "shoot 'em up", "Shooter": "disparos", "Simulation": "simulación", "Sniper": "francotiradores", "Soccer": "fútbol", "Souls-like": "soulslike", "Space": "espacio", "Space Sim": "simulación espacial", "Sports": "deportes", "Star Wars": "Star Wars", "Stealth": "sigilo", "Steampunk": "steampunk", "Strategy": "estrategia", "Strategy RPG": "rol táctico", "Superhero": "superhéroes", "Supernatural": "lo sobrenatural", "Surreal": "surrealismo", "Survival": "supervivencia", "Survival Horror": "terror de supervivencia", "Swordplay": "combate con espadas", "Tactical": "táctica", "Tanks": "tanques", "Team-Based": "equipos", "Text-Based": "texto", "Third-Person Shooter": "disparos en tercera persona", "Time Manipulation": "manipulación del tiempo", "Top-Down": "vista cenital", "Tower Defense": "defensa de torres", "Trading Card Game": "cartas coleccionables", "Trains": "trenes", "Turn-Based": "turnos", "Turn-Based Combat": "combate por turnos", "Turn-Based Strategy": "estrategia por turnos", "Twin Stick Shooter": "disparos de doble stick", "VR": "realidad virtual", "Vampire": "vampiros", "Visual Novel": "novela visual", "Walking Simulator": "exploración narrativa", "War": "guerra", "Wargame": "juego de guerra", "Warhammer 40K": "Warhammer 40K", "Western": "el Viejo Oeste", "World War I": "Primera Guerra Mundial", "World War II": "Segunda Guerra Mundial", "Zombies": "zombis", "Varios": "varios", "Compilation": "recopilación", "Quiz": "preguntas", "Pinball": "pinball", "Mahjong": "mahjong", "Wrestling": "lucha libre", "Tennis": "tenis", "Boxing": "boxeo", "Shogi": "shogi", "Chess": "ajedrez", "Interactive Movie": "película interactiva"};
   const genreLabel = (g) => {
     const t = GENRE_ES[g] || g;
     return t.charAt(0).toUpperCase() + t.slice(1);
   };
   const isSteamRating = (game) => game.source === 'steam';
-  const ratingText = (game) => isSteamRating(game) ? `${game.rating}%` : String(game.rating);
-  const ratingTier = (r) => (r >= 85 ? '' : r >= 70 ? 'r-mid' : 'r-low');
+  const hasRating = (game) => game.rating !== null && game.rating !== undefined;
+  const ratingText = (game) => !hasRating(game) ? '—' : isSteamRating(game) ? `${game.rating}%` : String(game.rating);
+  const ratingTier = (r) => (r === null || r === undefined ? 'r-none' : r >= 85 ? '' : r >= 70 ? 'r-mid' : 'r-low');
+  const ratingInfoOf = (game) => !hasRating(game) ? 'Sin valoración disponible'
+    : isSteamRating(game) ? `${game.rating} % de reseñas positivas en Steam` : `Nota de referencia de la crítica: ${game.rating}`;
+  // "2004, Rockstar North"; sin año o empresa: solo lo que se sepa
+  const byLine = (game, sep = ', ') => [game.year, game.developer !== 'Desconocida' ? game.developer : null].filter(Boolean).join(sep) || game.platforms.join(', ');
 
   // ---------- Portadas ----------
   // Si un juego trae "image" en games.json se muestra esa imagen. Si no la trae,
@@ -1904,7 +1923,7 @@
       ${coverPattern(kind, seeded(game.id))}
       <rect width="320" height="180" fill="url(#${gid})"/>
       <text x="16" y="152" fill="#fff" font-size="54" font-weight="800" letter-spacing="-2" style="font-family: inherit">${text}</text>
-      <text x="18" y="44" fill="#fff" font-size="16" font-weight="600" opacity="0.85" style="font-family: inherit">${game.year}</text>
+      <text x="18" y="44" fill="#fff" font-size="16" font-weight="600" opacity="0.85" style="font-family: inherit">${game.year || ''}</text>
     </svg>`;
   }
 
@@ -1969,8 +1988,26 @@
     `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appid}/header.jpg`,
     `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg`
   ];
+  const boxartImages = (boxart) => {
+    const i = boxart.indexOf('/');
+    const repo = boxart.slice(0, i);
+    const enc = encodeURIComponent(boxart.slice(i + 1) + '.png');
+    return [
+      `https://thumbnails.libretro.com/${encodeURIComponent(repo.replace(/_/g, ' '))}/Named_Boxarts/${enc}`,
+      `https://raw.githubusercontent.com/libretro-thumbnails/${repo}/master/Named_Boxarts/${enc}`
+    ];
+  };
+  const SEARCH = window.GameSearch;
+  const simIndex = new WeakMap();
   const withImages = (list) => {
-    for (const g of list) if (!g.image && g.steam_appid) g.image = steamImages(g.steam_appid);
+    for (const g of list) {
+      if (!g.image && g.steam_appid) g.image = steamImages(g.steam_appid);
+      if (g.boxart) {
+        const own = [].concat(g.image || []);
+        const box = boxartImages(g.boxart);
+        g.image = own.some((u) => /steamstatic/.test(u)) ? [...own, ...box] : [...box, ...own];
+      }
+    }
     return list;
   };
   let SAMPLE = withImages(JSON.parse($('#games-data').textContent));
@@ -1984,6 +2021,7 @@
     } catch (e) { /* se queda con los datos incluidos */ }
   }
   const simScore = (g) => {
+    if (g.rating === null || g.rating === undefined) return -1;
     const n = g.reviews === undefined ? 5000 : g.reviews;
     return (g.rating * n + 75 * 200) / (n + 200);
   };
@@ -2028,19 +2066,22 @@
   }
 
   function simStats() {
-    const years = SAMPLE.map((g) => g.year);
+    const years = SAMPLE.map((g) => g.year).filter((y) => y !== null && y !== undefined);
+    const rated = SAMPLE.filter((g) => g.rating !== null && g.rating !== undefined);
     const byDecade = {};
-    for (const g of SAMPLE) {
-      const decade = `${Math.floor(g.year / 10) * 10}s`;
+    for (const y of years) {
+      const decade = `${Math.floor(y / 10) * 10}s`;
       byDecade[decade] = (byDecade[decade] || 0) + 1;
     }
-    const average = SAMPLE.reduce((sum, g) => sum + g.rating, 0) / SAMPLE.length;
-    const best = SAMPLE.reduce((a, b) => (b.rating > a.rating ? b : a));
+    const average = rated.reduce((sum, g) => sum + g.rating, 0) / rated.length;
+    const best = rated.reduce((a, b) => (simScore(b) > simScore(a) ? b : a));
     return {
       data: {
         total_games: SAMPLE.length,
-        oldest_year: Math.min(...years),
-        newest_year: Math.max(...years),
+        rated_games: rated.length,
+        platforms: new Set(SAMPLE.flatMap((g) => g.platforms)).size,
+        oldest_year: years.reduce((a, b) => Math.min(a, b)),
+        newest_year: years.reduce((a, b) => Math.max(a, b)),
         average_rating: Math.round(average * 10) / 10,
         top_rated: { id: best.id, title: best.title, rating: best.rating },
         games_by_decade: byDecade
@@ -2076,22 +2117,33 @@
     const developer = get('developer');
 
     let results = SAMPLE.filter((g) => {
-      if (q && !norm(`${g.title} ${g.developer} ${g.publisher} ${g.description}`).includes(norm(q))) return false;
       if (genre && !g.genres.some((x) => norm(x) === norm(genre))) return false;
       if (platform && !g.platforms.some((x) => norm(x) === norm(platform))) return false;
       if (developer && norm(g.developer) !== norm(developer)) return false;
       if (exactYear !== null && g.year !== exactYear) return false;
-      if (from !== null && g.year < from) return false;
-      if (to !== null && g.year > to) return false;
-      if (minRating !== null && g.rating < minRating) return false;
+      if (from !== null && (g.year === null || g.year < from)) return false;
+      if (to !== null && (g.year === null || g.year > to)) return false;
+      if (minRating !== null && (g.rating === null || g.rating < minRating)) return false;
       return true;
     });
+
+    if (q) {
+      const scored = [];
+      for (const g of results) {
+        if (!simIndex.has(g)) simIndex.set(g, SEARCH.indexGame(g));
+        const r = SEARCH.relevance(simIndex.get(g), q);
+        if (r) scored.push([r, g]);
+      }
+      if (!sortField) scored.sort((a, b) => b[0] - a[0]);
+      results = scored.map((x) => x[1]);
+    }
 
     if (sortField) {
       results = [...results].sort((a, b) => {
         const key = (g) => (sortField === 'rating' ? simScore(g) : sortField === 'reviews' ? (g.reviews === undefined ? -1 : g.reviews) : g[sortField]);
         const av = key(a);
         const bv = key(b);
+        if (av === null || bv === null) return av === bv ? a.id - b.id : av === null ? 1 : -1;
         const cmp = typeof av === 'string' ? av.localeCompare(bv) : av - bv;
         return cmp * sortDir || a.id - b.id;
       });
@@ -2188,14 +2240,13 @@
   async function loadStats() {
     const { data } = await api('/api/stats');
     $('#summary').textContent =
-      `${data.total_games} juegos, de ${data.oldest_year} a ${data.newest_year}, ` +
-      `con rating promedio de ${data.average_rating.toLocaleString('es')}.`;
+      `${data.total_games.toLocaleString('es')} juegos de ${data.platforms || 1} plataformas, de ${data.oldest_year} a ${data.newest_year}.`;
   }
 
   async function loadFilters() {
     const [genres, platforms] = await Promise.all([api('/api/genres'), api('/api/platforms')]);
     // Con más de mil juegos hay muchos géneros: el filtro muestra los que tienen al menos 5
-    const mainGenres = genres.data.filter((g) => g.count >= 5);
+    const mainGenres = genres.data.filter((g) => g.count >= 5 && g.name !== 'Varios');
     for (const [select, list] of [[$('#genre'), mainGenres], [$('#platform'), platforms.data]]) {
       for (const item of list) {
         const label = select.id === 'genre' ? genreLabel(item.name) : item.name;
@@ -2224,11 +2275,9 @@
 
     const head = el('div', 'tile__head');
     const rating = el('span', `tile__rating ${ratingTier(game.rating)}`.trim(), ratingText(game));
-    const ratingInfo = isSteamRating(game)
-      ? `${game.rating} % de reseñas positivas en Steam`
-      : `Nota de referencia de la crítica: ${game.rating}`;
+    const ratingInfo = ratingInfoOf(game);
     rating.title = ratingInfo;
-    rating.style.setProperty('--r', game.rating);
+    rating.style.setProperty('--r', hasRating(game) ? game.rating : 0);
     rating.textContent = '';
     rating.append(el('span', '', ratingText(game)));
     rating.setAttribute('aria-label', ratingInfo);
@@ -2245,7 +2294,7 @@
     item.append(
       buildCover(game, 'cover'),
       head,
-      el('p', 'tile__by', `${game.year}, ${game.developer}`),
+      el('p', 'tile__by', byLine(game)),
       chips,
       el('p', 'tile__platforms', game.platforms.join(', ')),
       el('p', 'tile__desc', game.description),
@@ -2361,11 +2410,13 @@
 
   function openGame(game) {
     $('#detail-title').textContent = game.title;
-    $('#detail-by').textContent = `${game.year}, ${game.developer}`;
+    $('#detail-by').textContent = byLine(game);
     const list = $('#detail-list');
     list.replaceChildren();
     const rows = [
-      [isSteamRating(game) ? 'Reseñas positivas' : 'Nota de la crítica', isSteamRating(game) ? `${game.rating} % en Steam` : String(game.rating)],
+      [!hasRating(game) ? 'Valoración' : isSteamRating(game) ? 'Reseñas positivas' : 'Nota de la crítica',
+        !hasRating(game) ? 'Sin datos' : isSteamRating(game) ? `${game.rating} % en Steam` : String(game.rating)],
+      ['Año', game.year ? String(game.year) : 'Sin datos'],
       ['Géneros', game.genres.map(genreLabel).join(', ')],
       ['Plataformas', game.platforms.join(', ')],
       ['Desarrolladora', game.developer],
@@ -2474,11 +2525,9 @@
       const bg = $('#spot-bg');
       bg.style.setProperty('--spot-color', spineColor(game));
       bg.style.backgroundImage = firstImage(game) ? `url("${firstImage(game)}")` : 'none';
-      $('#spot-why').textContent = isSteamRating(game)
-        ? `${game.rating} % de reseñas positivas en Steam`
-        : `Nota de la crítica: ${game.rating}`;
+      $('#spot-why').textContent = ratingInfoOf(game);
       $('#spot-title').textContent = game.title;
-      $('#spot-meta').textContent = `${game.year} · ${game.developer} · ${game.genres.slice(0, 2).map(genreLabel).join(', ')}`;
+      $('#spot-meta').textContent = `${byLine(game, ' · ')} · ${game.genres.slice(0, 2).map(genreLabel).join(', ')}`;
       $('#spot-desc').textContent = game.description;
       $('#spot-cover').replaceChildren(buildCover(game, 'cover'));
       box.classList.remove('is-swapping');
@@ -2625,7 +2674,7 @@
       const text = el('div');
       const title = el('span', 'palette__title');
       title.append(highlightText(game.title, q));
-      text.append(title, el('span', 'palette__sub', `${game.year} · ${game.developer} · ${game.genres.slice(0, 2).map(genreLabel).join(', ')}`));
+      text.append(title, el('span', 'palette__sub', `${game.platforms.join(', ')} · ${[game.year, game.genres.slice(0, 2).map(genreLabel).join(', ')].filter(Boolean).join(' · ')}`));
       li.append(buildCover(game, 'cover'), text, el('span', 'palette__score', ratingText(game)));
       li.addEventListener('mousemove', () => { if (pActive !== i) { pActive = i; markActive(); } });
       li.addEventListener('click', () => choose(i));

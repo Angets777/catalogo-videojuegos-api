@@ -8,7 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const games = JSON.parse(fs.readFileSync(path.join(__dirname, 'games.json'), 'utf8')).filter((g) => g.source !== 'steam');
+const games = JSON.parse(fs.readFileSync(path.join(__dirname, 'games.json'), 'utf8')).filter((g) => !g.source);
 const htmlPath = path.join(__dirname, 'index.html');
 const html = fs.readFileSync(htmlPath, 'utf8');
 
