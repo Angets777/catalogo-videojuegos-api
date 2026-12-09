@@ -4,6 +4,21 @@ const path = require('path');
 const express = require('express');
 const games = require('./games.json');
 
+// Los juegos de Steam guardan solo su número; la carátula oficial se arma a partir de él
+const steamImages = (appid) => [
+  `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${appid}/header.jpg`,
+  `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg`
+];
+for (const g of games) if (!g.image && g.steam_appid) g.image = steamImages(g.steam_appid);
+
+// Para ordenar por rating se usa una nota ponderada: un 100 % con 3 reseñas
+// no debe quedar por encima de un 97 % con 100 000. Los 50 juegos escritos a mano
+// (nota de la crítica) cuentan como muy confiables.
+const score = (g) => {
+  const n = g.reviews === undefined ? 5000 : g.reviews;
+  return (g.rating * n + 75 * 200) / (n + 200);
+};
+
 const app = express();
 app.disable('x-powered-by');
 app.set('query parser', 'simple'); // ?a=1 da texto; ?a=1&a=2 da una lista (se usa el primero)
@@ -11,7 +26,7 @@ app.set('query parser', 'simple'); // ?a=1 da texto; ?a=1&a=2 da una lista (se u
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 50;
 const MAX_PAGE = 100000;
-const SORT_FIELDS = ['title', 'year', 'rating'];
+const SORT_FIELDS = ['title', 'year', 'rating', 'reviews'];
 
 // ---------- Utilidades ----------
 
@@ -165,8 +180,9 @@ app.get('/api/games', (req, res) => {
 
   if (sortField) {
     results = [...results].sort((a, b) => {
-      const av = a[sortField];
-      const bv = b[sortField];
+      const key = (g) => (sortField === 'rating' ? score(g) : sortField === 'reviews' ? (g.reviews === undefined ? -1 : g.reviews) : g[sortField]);
+      const av = key(a);
+      const bv = key(b);
       const cmp = typeof av === 'string' ? av.localeCompare(bv) : av - bv;
       return cmp * sortDir || a.id - b.id;
     });

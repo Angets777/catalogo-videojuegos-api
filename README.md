@@ -1,6 +1,6 @@
 # Catálogo de videojuegos: API REST de consulta
 
-API REST de solo consulta (GET) sobre 1050 videojuegos, con una página web que la consulta. Hecha con Node.js y Express.
+API REST de solo consulta (GET) sobre 25 894 videojuegos, con una página web que la consulta. Hecha con Node.js y Express.
 
 - **Backend:** `server.js`, con los datos en `games.json`.
 - **Frontend:** `index.html`, que consulta la API con `fetch()`.
@@ -29,7 +29,7 @@ npm test       # 22 pruebas automáticas
 
 Ejemplo: `/api/games?genre=rpg&sort=-rating&limit=5`
 
-Los errores responden con el código HTTP correspondiente (400, 404 o 405) y un JSON como `{ "error": { "status": 404, "message": "No existe un juego con id 9999." } }`.
+Los errores responden con el código HTTP correspondiente (400, 404 o 405) y un JSON como `{ "error": { "status": 404, "message": "No existe un juego con id 999999." } }`.
 
 ## Imágenes de los juegos
 
@@ -46,12 +46,12 @@ Si la imagen no carga, la página vuelve a mostrar la portada ilustrada. `image`
 ## Origen de los datos
 
 - **Los primeros 50 juegos** (id 1 a 50) se escribieron a mano; su `rating` es una nota de referencia cercana a la de la crítica.
-- **Los otros 1000** (id 51 a 1050) son los juegos con más valoraciones de Steam del conjunto de datos [Steam Store Games](https://www.kaggle.com/datasets/nikdavis/steam-store-games) de Nik Davis (licencia CC BY 4.0, datos hasta mayo de 2019). Se quitaron programas que no son juegos, contenido sexual y juegos que ya estaban en el catálogo. Su `rating` es el porcentaje de reseñas positivas de los usuarios de Steam, su descripción se genera en español a partir de sus datos y llevan `"source": "steam"`.
+- **Los otros 25 844** (id 51 en adelante) son todos los juegos de la tienda de Steam del conjunto de datos [Steam Store Games](https://www.kaggle.com/datasets/nikdavis/steam-store-games) de Nik Davis (licencia CC BY 4.0, datos hasta mayo de 2019). Se quitaron programas que no son juegos, contenido sexual y juegos que ya estaban en el catálogo. Su carátula oficial se arma con su número de Steam (`steam_appid`), y `reviews` es su cantidad de reseñas. Para ordenar por rating se usa una nota ponderada por la cantidad de reseñas, y `sort=-reviews` ordena por popularidad. Su `rating` es el porcentaje de reseñas positivas de los usuarios de Steam, su descripción se genera en español a partir de sus datos y llevan `"source": "steam"`.
 
 ## Despliegue
 
 - **Render:** servicio web de Node con `npm install` y `npm start` (está en `render.yaml`). Ahí funcionan la API, la página y las pruebas.
-- **GitHub Pages:** publica solo la página. Como Pages no ejecuta Node, la página usa una copia de los datos incluida en `index.html`, con los mismos filtros y resultados que la API.
+- **GitHub Pages:** publica solo la página. Como Pages no ejecuta Node, la página descarga `games.json` y aplica los mismos filtros y resultados que la API.
 
 Si editas `games.json`, ejecuta `npm run sync` para copiar los datos dentro de `index.html`.
 

@@ -31,11 +31,11 @@ test('GET / sirve el frontend HTML', async () => {
   assert.match(await res.text(), /Catálogo de videojuegos/);
 });
 
-test('el servidor simulado de index.html usa los mismos datos que games.json', async () => {
+test('index.html incluye los juegos escritos a mano de games.json', async () => {
   const html = await (await fetch(base + '/')).text();
   const match = html.match(/<script id="games-data" type="application\/json">([\s\S]*?)<\/script>/);
   assert.ok(match, 'no se encontró el bloque games-data');
-  assert.deepEqual(JSON.parse(match[1]), require('./games.json'));
+  assert.deepEqual(JSON.parse(match[1]), require('./games.json').filter((g) => g.source !== 'steam'));
 });
 
 test('GET /pruebas sirve la página de pruebas', async () => {
@@ -115,9 +115,15 @@ test('búsqueda de texto', async () => {
 });
 
 test('ordena por rating descendente y por año ascendente', async () => {
+  // El orden por rating usa una nota ponderada por la cantidad de reseñas
   const byRating = await request('/api/games?sort=-rating&limit=50');
-  const ratings = byRating.body.data.map((g) => g.rating);
-  assert.deepEqual(ratings, [...ratings].sort((a, b) => b - a));
+  const score = (g) => { const n = g.reviews === undefined ? 5000 : g.reviews; return (g.rating * n + 75 * 200) / (n + 200); };
+  const scores = byRating.body.data.map(score);
+  assert.deepEqual(scores, [...scores].sort((a, b) => b - a));
+  assert.ok(byRating.body.data.every((g) => g.rating >= 85), 'los primeros deben tener buena nota');
+
+  const popular = await request('/api/games?sort=-reviews&limit=5');
+  assert.equal(popular.body.data[0].title, 'Counter-Strike: Global Offensive');
 
   const byYear = await request('/api/games?sort=year&limit=50');
   assert.equal(byYear.body.data[0].title, 'Street Fighter II');
@@ -154,6 +160,14 @@ test('la búsqueda también encuentra por desarrolladora', async () => {
   assert.ok(body.data.every((g) => /valve/i.test(`${g.title} ${g.developer} ${g.publisher} ${g.description}`)));
 });
 
+test('los juegos de Steam traen su carátula oficial', async () => {
+  const { body } = await request('/api/games?sort=-reviews&limit=20');
+  for (const g of body.data) {
+    assert.ok(Array.isArray(g.image) && g.image.length >= 1, g.title);
+    assert.match(g.image[0], new RegExp(`/apps/${g.steam_appid}/header\\.jpg$`));
+  }
+});
+
 test('GET /api/games/:id devuelve el juego', async () => {
   const { status, body } = await request('/api/games/7');
   assert.equal(status, 200);
@@ -161,7 +175,7 @@ test('GET /api/games/:id devuelve el juego', async () => {
 });
 
 test('id inexistente da 404 y id inválido da 400', async () => {
-  assert.equal((await request('/api/games/9999')).status, 404);
+  assert.equal((await request('/api/games/999999')).status, 404);
   assert.equal((await request('/api/games/abc')).status, 400);
 });
 

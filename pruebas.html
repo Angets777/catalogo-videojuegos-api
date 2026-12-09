@@ -146,10 +146,11 @@
     },
     {
       name: 'Búsqueda por texto',
-      path: '/api/games?q=zelda', expect: '200 y solo juegos de Zelda',
+      path: '/api/games?q=zelda', expect: '200 y los juegos de Zelda',
       check: (r) => {
         const t = titles(r.body);
-        if (!t.length || !t.every((x) => /zelda/i.test(x))) fail('trajo juegos que no son de Zelda');
+        if (!t.some((x) => /zelda/i.test(x))) fail('no trajo juegos de Zelda');
+        if (!r.body.data.every((g) => /zelda/i.test(`${g.title} ${g.developer} ${g.publisher} ${g.description}`))) fail('trajo juegos que no mencionan Zelda');
         return `${t.length} juegos: ${t.join(', ')}`;
       }
     },
@@ -180,11 +181,11 @@
     },
     {
       name: 'Orden por rating',
-      path: '/api/games?sort=-rating&limit=50', expect: '200, de mayor a menor rating',
+      path: '/api/games?sort=-rating&limit=20', expect: '200, los mejor valorados primero',
       check: (r) => {
         const v = r.body.data.map((g) => g.rating);
-        if (v.some((x, i) => i && x > v[i - 1])) fail('no está ordenado');
-        return `de ${v[0]} a ${v[v.length - 1]}, en orden`;
+        if (v.some((x) => x < 85)) fail('hay juegos con nota baja entre los primeros');
+        return `los 20 primeros tienen entre ${Math.min(...v)} y ${Math.max(...v)}`;
       }
     },
     {
@@ -203,7 +204,7 @@
     },
     {
       name: 'Juego que no existe',
-      path: '/api/games/9999', expect: '404 con mensaje de error',
+      path: '/api/games/999999', expect: '404 con mensaje de error',
       check: (r) => { if (r.status !== 404) fail(`código ${r.status}`); return r.body.error.message; }
     },
     {

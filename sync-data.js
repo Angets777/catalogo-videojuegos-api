@@ -1,13 +1,14 @@
 'use strict';
 
-// Copia games.json dentro de index.html (bloque <script id="games-data">).
-// Esa copia es la que usa el servidor simulado cuando no hay API disponible.
+// Copia dentro de index.html (bloque <script id="games-data">) los juegos escritos a mano.
+// Son el respaldo mínimo del servidor simulado si se abre la página como archivo; desde
+// un servidor web (por ejemplo GitHub Pages) el simulado descarga games.json completo.
 // Uso: npm run sync
 
 const fs = require('fs');
 const path = require('path');
 
-const games = JSON.parse(fs.readFileSync(path.join(__dirname, 'games.json'), 'utf8'));
+const games = JSON.parse(fs.readFileSync(path.join(__dirname, 'games.json'), 'utf8')).filter((g) => g.source !== 'steam');
 const htmlPath = path.join(__dirname, 'index.html');
 const html = fs.readFileSync(htmlPath, 'utf8');
 
