@@ -34,9 +34,10 @@ const steamImages = (appid) => [
 const boxartImages = (boxart) => {
   const [repo, file] = [boxart.slice(0, boxart.indexOf('/')), boxart.slice(boxart.indexOf('/') + 1)];
   const enc = encodeURIComponent(file + '.png');
+  // GitHub primero: thumbnails.libretro.com rechaza las carátulas pedidas desde otras páginas
   return [
-    `https://thumbnails.libretro.com/${encodeURIComponent(repo.replace(/_/g, ' '))}/Named_Boxarts/${enc}`,
-    `https://raw.githubusercontent.com/libretro-thumbnails/${repo}/master/Named_Boxarts/${enc}`
+    `https://raw.githubusercontent.com/libretro-thumbnails/${repo}/master/Named_Boxarts/${enc}`,
+    `https://thumbnails.libretro.com/${encodeURIComponent(repo.replace(/_/g, ' '))}/Named_Boxarts/${enc}`
   ];
 };
 // Las carátulas se arman al responder (no se guardan): ahorra mucha memoria con ~90 000 juegos
@@ -251,11 +252,15 @@ app.get('/api/games', (req, res) => {
   if (q) {
     const scored = [];
     for (const g of results) {
-      const r = GameSearch.relevance(searchIndex.get(g), q);
-      if (r) scored.push([r, g]);
+      const ix = searchIndex.get(g);
+      const r = GameSearch.relevance(ix, q);
+      if (r) scored.push([r, g, r - ix.popularity]);
     }
-    if (!sortField) scored.sort((a, b) => b[0] - a[0]);
-    results = scored.map((x) => x[1]);
+    // Si la búsqueda es una sigla conocida (gta, botw), se quitan las casuales
+    const strongest = scored.reduce((m, x) => Math.max(m, x[2]), 0);
+    const kept = strongest >= 120 ? scored.filter((x) => x[2] >= 80) : scored;
+    if (!sortField) kept.sort((a, b) => b[0] - a[0]);
+    results = kept.map((x) => x[1]);
   }
 
   if (sortField) {

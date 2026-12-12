@@ -83,7 +83,9 @@
       // Sin la descripción: así el índice ocupa poca memoria con decenas de miles de juegos
       text: norm(`${g.title} ${g.developer} ${g.publisher} ${(g.platforms || []).join(' ')} ${(g.genres || []).join(' ')}`),
       acr: acronyms(g.title),
-      popularity: g.source === 'steam' ? Math.log10((g.reviews || 0) + 1) * 6 : g.source === 'consola' ? 8 : 30
+      // Fama: reseñas en Steam; en el resto, una base más un extra por buena nota
+      popularity: (g.source === 'steam' ? Math.log10((g.reviews || 0) + 1) * 6 : g.source === 'consola' ? 8 : 30) +
+        (g.rating !== null && g.rating !== undefined && g.source !== 'steam' ? Math.max(0, (g.rating - 60) / 2) : 0)
     };
   }
 
@@ -95,9 +97,10 @@
     let best = 0;
 
     const alias = ALIASES[qc];
-    if (alias && ix.title.includes(norm(alias))) best = Math.max(best, 120);
+    // La sigla debe coincidir con palabras completas: "ff7" no es "final fantasy viii"
+    if (alias && new RegExp(`(^|[^a-z0-9])${norm(alias).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`).test(ix.title)) best = Math.max(best, 120);
     if (ix.title === q) best = Math.max(best, 100);
-    else if (ix.title.startsWith(q)) best = Math.max(best, 85);
+    else if (ix.title.startsWith(q)) best = Math.max(best, 75);
     if (qc.length >= 2) {
       if (ix.acr.includes(qc)) best = Math.max(best, 75);
       else if (ix.acr.some((a) => a.startsWith(qc))) best = Math.max(best, 55);
