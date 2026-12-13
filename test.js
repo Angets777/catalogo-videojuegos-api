@@ -127,8 +127,13 @@ test('búsqueda de texto', async () => {
 test('ordena por rating descendente y por año ascendente', async () => {
   // El orden por rating usa una nota ponderada por la cantidad de reseñas
   const byRating = await request('/api/games?sort=-rating&limit=50');
-  const TRUST = { Metacritic: 3000, Famitsu: 2000, VGChartz: 30 };
-  const score = (g) => { const n = g.reviews !== undefined ? g.reviews : g.rating_source ? TRUST[g.rating_source] || 30 : 5000; return (g.rating * n + 75 * 200) / (n + 200); };
+  const TRUST = { Metacritic: 3000, Famitsu: 2000, VGChartz: 30, Usuarios: 200, Backloggd: 100 };
+  const score = (g) => {
+    const src = g.rating_source || (g.source === 'steam' ? 'Steam' : null);
+    const n = src === 'Steam' ? g.reviews || 0 : src ? TRUST[src] || 30 : 5000;
+    const v = src === 'Steam' ? g.rating * 0.85 + 10 : g.rating;
+    return (v * n + 75 * 200) / (n + 200);
+  };
   const scores = byRating.body.data.map(score);
   assert.deepEqual(scores, [...scores].sort((a, b) => b - a));
   assert.ok(byRating.body.data.every((g) => g.rating >= 85), 'los primeros deben tener buena nota');
@@ -271,12 +276,24 @@ test('ruta desconocida devuelve 404 en JSON', async () => {
   assert.equal(body.error.status, 404);
 });
 
-test('las notas de Metacritic quedan solo en la versión que corresponde', async () => {
-  const { body } = await request('/api/games?q=' + encodeURIComponent('Madden NFL 2003') + '&limit=20');
-  const versions = body.data.filter((g) => g.title === 'Madden NFL 2003');
-  assert.ok(versions.length >= 3);
-  const withMeta = versions.filter((g) => (g.ratings || []).some((r) => r.src === 'Metacritic'));
-  assert.deepEqual(withMeta.map((g) => g.platforms[0]), ['PlayStation 2']);
+test('un juego con varias versiones tiene una sola ficha y la nota de su versión', async () => {
+  const { body } = await request('/api/games?q=' + encodeURIComponent('Grand Theft Auto V') + '&limit=20');
+  const gta = body.data.filter((g) => g.title === 'Grand Theft Auto V');
+  assert.equal(gta.length, 1);
+  const g = gta[0];
+  for (const p of ['PC', 'PlayStation 3', 'PlayStation 4', 'PlayStation 5']) assert.ok(g.platforms.includes(p), p);
+  const meta = g.ratings.find((r) => r.src === 'Metacritic');
+  assert.ok(meta && meta.v >= 90 && meta.plat);
+  assert.ok(g.ratings.some((r) => r.src === 'Steam' && r.n > 1000));
+  // El id de una ficha unida lleva a la ficha que quedó
+  const old = await request('/api/games/55');
+  assert.equal(old.status, 200);
+  assert.equal(old.body.data.title, 'Grand Theft Auto V');
+});
+
+test('hay juegos de 2024 y 2025 con nota', async () => {
+  const { body } = await request('/api/games?year_from=2025&min_rating=1&limit=5');
+  assert.ok(body.meta.total > 100);
 });
 
 test('no hay dos fichas del mismo juego en la misma plataforma', async () => {

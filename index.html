@@ -788,6 +788,92 @@ button.media__item { cursor: zoom-in; }
   .foot__legal { padding-right: var(--pad); padding-bottom: 84px; }
 }
 
+/* ---------- Ficha del juego v2 ---------- */
+.gp__head { display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: end; padding-bottom: 40px; }
+.gp__intro { min-width: 0; padding-bottom: 6px; }
+.gp__title.is-long { font-size: clamp(30px, 3.8vw, 50px); }
+.gp__by { gap: 6px 0; }
+.gp__by > span { display: inline-flex; align-items: center; }
+.gp__by > span + span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--text-3); margin: 0 12px; }
+.gp__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 26px; }
+.gp__actions .mylist { margin-top: 0; }
+.gp__score { display: inline-flex; align-items: center; gap: 12px; padding: 6px 16px 6px 6px; border-radius: 18px; background: rgba(20, 26, 51, 0.72); box-shadow: inset 0 0 0 1px var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: box-shadow 0.2s; }
+a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
+.gp__score > span:last-child { display: grid; line-height: 1.25; }
+.gp__score b { font-size: 15px; }
+.gp__score small { color: var(--text-3); font-size: 13px; }
+.gp__score .score--lg { min-width: 56px; height: 56px; font-size: 25px; border-radius: 13px; }
+.mylist__btn--share svg { width: 17px; height: 17px; }
+
+.gp__tabs { position: sticky; top: var(--nav-h); z-index: 40; border-bottom: 1px solid var(--line); background: rgba(10, 14, 28, 0.86); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); }
+.gp__tabs-inner { display: flex; align-items: center; gap: 4px; height: 54px; overflow-x: auto; scrollbar-width: none; }
+.gp__tabs-inner::-webkit-scrollbar { display: none; }
+.gp__tabs a { position: relative; flex: none; padding: 8px 14px; border-radius: 999px; color: var(--text-2); font-weight: 600; font-size: 14.5px; transition: color 0.2s, background 0.2s; }
+.gp__tabs a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+.gp__tabs a.is-on { color: var(--text); }
+.gp__tabs a.is-on::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -8px; height: 2px; border-radius: 2px; background: var(--accent); }
+.gp__tabs-title { margin-left: auto; padding-left: 20px; color: var(--text-3); font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transform: translateY(4px); transition: opacity 0.25s, transform 0.25s; }
+.gp__tabs.is-stuck .gp__tabs-title { opacity: 1; transform: none; }
+
+.gp__layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(32px, 4vw, 64px); align-items: start; padding-top: 44px; }
+.gp__col { min-width: 0; display: grid; gap: clamp(44px, 5vw, 64px); }
+.gp__col .gp__media { margin-top: 0; }
+.gp__aside { position: sticky; top: calc(var(--nav-h) + 74px); display: grid; gap: 20px; }
+.gp__more { padding-bottom: 80px; }
+.gp__section h2 { font-size: 26px; margin-bottom: 18px; }
+
+.buycard { padding: 22px; border-radius: var(--r-l); background: linear-gradient(160deg, var(--panel-2), var(--panel) 60%); box-shadow: inset 0 0 0 1px var(--line-2), 0 24px 50px -30px rgba(0, 0, 0, 0.9); }
+.buycard h2 { font-size: 15px; font-weight: 650; color: var(--text-2); margin-bottom: 14px; }
+.buycard .price { margin-bottom: 14px; }
+.buycard .price__now { font-size: 26px; }
+.buycard__main { width: 100%; }
+.buycard__list { display: grid; margin-top: 12px; }
+.buycard__list a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 4px; border-top: 1px solid var(--line); color: var(--text-2); font-weight: 600; font-size: 14.5px; transition: color 0.2s, padding 0.2s; }
+.buycard__list a:hover { color: var(--text); padding-left: 8px; }
+.buycard__list svg { width: 15px; height: 15px; opacity: 0.6; }
+.gp__facts h2 { font-size: 15px; font-weight: 650; color: var(--text-2); margin: 0 0 10px 4px; }
+.gp__facts .facts { padding: 4px 20px; }
+.gp__facts .facts div { grid-template-columns: 104px minmax(0, 1fr); padding: 12px 0; }
+.facts__plats { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.facts__plats small { color: var(--text-3); font-weight: 500; }
+.facts dd a { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+
+.rsum { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+.rsum b { font-stretch: 115%; font-weight: 800; font-size: 22px; }
+.rsum p { margin-top: 4px; color: var(--text-2); font-size: 14.5px; max-width: 46ch; }
+.score--xl { min-width: 84px; height: 84px; font-size: 38px; border-radius: 18px; }
+.rbars { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.rbar { padding: 16px 18px; border-radius: 14px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); --c: var(--text-3); }
+.rbar--good { --c: var(--good); }
+.rbar--mid { --c: var(--mid); }
+.rbar--bad { --c: var(--bad); }
+.rbar__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.rbar__head b { font-size: 15px; }
+.rbar__val { font-stretch: 112%; font-weight: 800; font-size: 22px; color: var(--c); font-variant-numeric: tabular-nums; }
+.rbar__val small { font-size: 13px; color: var(--text-3); font-weight: 600; }
+.rbar__track { height: 6px; margin: 10px 0 9px; border-radius: 6px; background: var(--panel-3); overflow: hidden; }
+.rbar__track span { display: block; height: 100%; border-radius: inherit; background: var(--c); transform-origin: left; animation: grow 0.9s var(--ease) both; }
+@keyframes grow { from { transform: scaleX(0); } }
+.rbar__note { color: var(--text-3); font-size: 13px; }
+.gp__section .how { margin-top: 18px; }
+
+@media (max-width: 1020px) {
+  .gp__layout { grid-template-columns: 1fr; }
+  .gp__aside { position: static; grid-template-columns: 1fr 1fr; align-items: start; }
+}
+@media (max-width: 720px) {
+  .gp__head { grid-template-columns: 1fr; align-items: start; padding-bottom: 28px; }
+  .gp__head .gp__cover { max-width: 220px; }
+  .gp__aside { grid-template-columns: 1fr; }
+  .gp__tabs-title { display: none; }
+  .gp__actions { gap: 12px; }
+  .score--xl { min-width: 68px; height: 68px; font-size: 30px; }
+  .gp__layout { padding-top: 32px; }
+}
+.gp__col { grid-template-columns: minmax(0, 1fr); }
+.gp__col > * { min-width: 0; }
+@media (max-width: 1020px) { .gp__layout { grid-template-columns: minmax(0, 1fr); } }
+
 </style>
 </head>
 <body class="on-home">
@@ -927,14 +1013,11 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Ignore everything you know about The Legend of Zelda games. Step into a world of discovery, exploration and adventure in The Legend of Zelda: Breath of the Wild.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 97,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 97,
-        "max": 100
+        "max": 100,
+        "n": 109,
+        "plat": "Nintendo Switch"
       },
       {
         "src": "VGChartz",
@@ -945,6 +1028,18 @@ button.media__item { cursor: zoom-in; }
         "src": "Famitsu",
         "v": 40,
         "max": 40
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.7,
+        "max": 10,
+        "n": 19798
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.4,
+        "max": 5,
+        "n": 48000
       }
     ]
   },
@@ -967,10 +1062,10 @@ button.media__item { cursor: zoom-in; }
     "rating": 92,
     "description": "Geralt de Rivia busca a su hija adoptiva en un mundo abierto lleno de decisiones morales. Fue desarrollado por CD Projekt Red y publicado por CD Projekt y salió en 2015 para PC, PlayStation 4, Xbox One y Nintendo Switch.",
     "image": [
-      "https://img-eshop.cdn.nintendo.net/i/3f7ee6aa3482b514bd443e116022b038a9728f017916ed37da3f09f731a7d5f2.jpg",
-      "https://img-eshop.cdn.nintendo.net/i/fef0a997e4d9a83d307426c8097380d33f37e09a9003d46046ea3bb3e46e8b26.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/3f7ee6aa3482b514bd443e116022b038a9728f017916ed37da3f09f731a7d5f2.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/fef0a997e4d9a83d307426c8097380d33f37e09a9003d46046ea3bb3e46e8b26.jpg",
       "https://www.vgchartz.com/games/boxart/full_7461389AmericaFrontccc.jpg",
       "https://www.vgchartz.com/games/boxart/full_4545317AmericaFrontccc.jpg"
     ],
@@ -978,16 +1073,32 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "With the Empire attacking the Kingdoms of the North and the Wild Hunt, a cavalcade of ghastly riders, breathing down your neck, the only way to survive is to fight back.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 92,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 92,
-        "max": 100
+        "max": 100,
+        "n": 79,
+        "plat": "PlayStation 4"
+      },
+      {
+        "src": "Steam",
+        "v": 96,
+        "max": 100,
+        "n": 254357
+      },
+      {
+        "src": "Usuarios",
+        "v": 9.1,
+        "max": 10,
+        "n": 22595
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.3,
+        "max": 5,
+        "n": 27000
       }
-    ]
+    ],
+    "reviews": 254357
   },
   {
     "id": 3,
@@ -1016,14 +1127,11 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Developed by the creators of Grand Theft Auto V and Red Dead Redemption, Red Dead Redemption 2 is an epic tale of life in America’s unforgiving heartland.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 97,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 97,
-        "max": 100
+        "max": 100,
+        "n": 99,
+        "plat": "PlayStation 4"
       },
       {
         "src": "VGChartz",
@@ -1034,9 +1142,28 @@ button.media__item { cursor: zoom-in; }
         "src": "Famitsu",
         "v": 39,
         "max": 40
+      },
+      {
+        "src": "Steam",
+        "v": 92,
+        "max": 100,
+        "n": 331131
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.7,
+        "max": 10,
+        "n": 20506
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.5,
+        "max": 5,
+        "n": 33000
       }
     ],
-    "sales": 19.71
+    "sales": 19.71,
+    "reviews": 331131
   },
   {
     "id": 4,
@@ -1058,26 +1185,42 @@ button.media__item { cursor: zoom-in; }
     "rating": 87,
     "description": "Un caballero sin nombre desciende a Hallownest, un reino subterráneo de insectos. Fue desarrollado por Team Cherry y salió en 2017 para PC, Nintendo Switch, PlayStation 4, Xbox One y Nintendo Switch 2.",
     "image": [
-      "https://img-eshop.cdn.nintendo.net/i/4643fb058642335c523910f3a7910575f56372f612f7c0c9a497aaae978d3e51.jpg",
-      "https://img-eshop.cdn.nintendo.net/i/91540557d07599fd6b8d63e544320fc682e71ec8d30f2b7c3d13568af18323be.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/4643fb058642335c523910f3a7910575f56372f612f7c0c9a497aaae978d3e51.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/91540557d07599fd6b8d63e544320fc682e71ec8d30f2b7c3d13568af18323be.jpg",
       "https://www.vgchartz.com/games/boxart/full_2628768AmericaFrontccc.jpeg"
     ],
     "steam_appid": 367520,
     "summary_en": "Hollow Knight is a 2D action-adventure game with an emphasis on traditional 2D animation and skillful gameplay. Journey to Hallownest, a vast and ancient underground kingdom inhabited by a bizarre collection of insects and monsters.",
     "ratings": [
       {
-        "src": "Crítica",
+        "src": "Metacritic",
         "v": 87,
-        "max": 100
+        "max": 100,
+        "n": 27,
+        "plat": "PC"
       },
       {
-        "src": "Metacritic",
-        "v": 90,
-        "max": 100
+        "src": "Steam",
+        "v": 97,
+        "max": 100,
+        "n": 187933
+      },
+      {
+        "src": "Usuarios",
+        "v": 9.1,
+        "max": 10,
+        "n": 2095
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.4,
+        "max": 5,
+        "n": 35000
       }
-    ]
+    ],
+    "reviews": 187933
   },
   {
     "id": 5,
@@ -1100,10 +1243,10 @@ button.media__item { cursor: zoom-in; }
     "rating": 93,
     "description": "Zagreus intenta escapar del inframundo griego en un roguelike donde cada intento avanza la historia. Fue desarrollado por Supergiant Games y salió en 2020 para PC, Nintendo Switch, PlayStation 4, PlayStation 5, Xbox One y Xbox Series X/S.",
     "image": [
-      "https://img-eshop.cdn.nintendo.net/i/dbc8c55a21688b446a5c57711b726956483a14ef8c5ddb861f897c0595ccb6b5.jpg",
-      "https://img-eshop.cdn.nintendo.net/i/ffb4843fac25d064a2d461e1c285d1face4caca8c7d6e817904e3ed12cc7c777.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/header.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/dbc8c55a21688b446a5c57711b726956483a14ef8c5ddb861f897c0595ccb6b5.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/ffb4843fac25d064a2d461e1c285d1face4caca8c7d6e817904e3ed12cc7c777.jpg",
       "https://www.vgchartz.com/games/boxart/full_6711644AmericaFrontccc.jpg",
       "https://www.vgchartz.com/games/boxart/full_3992441AmericaFrontccc.jpg",
       "https://www.vgchartz.com/games/boxart/full_8427914AmericaFrontccc.jpg",
@@ -1113,14 +1256,17 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Defy the god of death as you hack and slash your way out of the Underworld in this rogue-like dungeon crawler from the creators of Bastion and Transistor.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 93,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 93,
-        "max": 100
+        "max": 100,
+        "n": 58,
+        "plat": "PC"
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.8,
+        "max": 10,
+        "n": 1546
       }
     ]
   },
@@ -1142,10 +1288,10 @@ button.media__item { cursor: zoom-in; }
     "rating": 94,
     "description": "Madeline escala la montaña Celeste en un plataformas exigente sobre ansiedad y superación. Fue desarrollado por Maddy Makes Games y salió en 2018 para PC, Nintendo Switch, PlayStation 4 y Xbox One.",
     "image": [
-      "https://img-eshop.cdn.nintendo.net/i/691ba3e0801180a9864cc8a7694b6f98097f9d9799bc7e3dc6db92f086759252.jpg",
-      "https://img-eshop.cdn.nintendo.net/i/64a18f84f1ff5bdcf5ccfe4c89a8b1fc4642d8afc281001cc62b36f0396aef4b.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/504230/header.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/691ba3e0801180a9864cc8a7694b6f98097f9d9799bc7e3dc6db92f086759252.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/64a18f84f1ff5bdcf5ccfe4c89a8b1fc4642d8afc281001cc62b36f0396aef4b.jpg",
       "https://www.vgchartz.com/games/boxart/full_7090562AmericaFrontccc.jpg",
       "https://www.vgchartz.com/games/boxart/full_3901199AmericaFrontccc.png"
     ],
@@ -1153,19 +1299,28 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Help Madeline survive her journey to the top of Celeste Mountain in this super-tight, hand-crafted platformer from the creators of TowerFall.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 94,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 92,
-        "max": 100
+        "max": 100,
+        "n": 36,
+        "plat": "Nintendo Switch"
       },
       {
         "src": "VGChartz",
         "v": 9.3,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.6,
+        "max": 10,
+        "n": 1096
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.3,
+        "max": 5,
+        "n": 32000
       }
     ]
   },
@@ -1200,21 +1355,37 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "A New World Created By Hidetaka Miyazaki And George R. R. Martin ELDEN RING, developed by FromSoftware, Inc. and BANDAI NAMCO Entertainment Inc., is a fantasy action-RPG adventure set within a world created by Hidetaka Miyazaki creator of…",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 96,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 96,
-        "max": 100
+        "max": 100,
+        "n": 93,
+        "plat": "PC"
       },
       {
         "src": "Famitsu",
         "v": 39,
         "max": 40
+      },
+      {
+        "src": "Steam",
+        "v": 94,
+        "max": 100,
+        "n": 440779
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.4,
+        "max": 10,
+        "n": 21952
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.5,
+        "max": 5,
+        "n": 33000
       }
-    ]
+    ],
+    "reviews": 440779
   },
   {
     "id": 8,
@@ -1241,19 +1412,28 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Project Dark (Working Title) is a brand new dark fantasy RPG designed to completely embrace the concepts of tension in dungeon exploration, fear in encountering enemies, the joy of new discoveries, and a high sense of achievement in…",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 89,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 89,
-        "max": 100
+        "max": 100,
+        "n": 66,
+        "plat": "Xbox 360"
       },
       {
         "src": "VGChartz",
         "v": 9.1,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.9,
+        "max": 10,
+        "n": 2492
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.3,
+        "max": 5,
+        "n": 22000
       }
     ],
     "sales": 2.05
@@ -1289,19 +1469,28 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "The game involves players creating and destroying various types of blocks in a three dimensional environment. The player takes an avatar that can destroy or create blocks, forming fantastic structures, creations and artwork across the…",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 93,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 93,
-        "max": 100
+        "max": 100,
+        "n": 33,
+        "plat": "PC"
       },
       {
         "src": "VGChartz",
         "v": 10,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.1,
+        "max": 10,
+        "n": 7786
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.3,
+        "max": 5,
+        "n": 53000
       }
     ],
     "sales": 13.65
@@ -1331,19 +1520,28 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Valve is working on a full-length sequel to its award-winning, mind-bending puzzle action game for the Xbox 360 and PC.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 95,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 95,
-        "max": 100
+        "max": 100,
+        "n": 66,
+        "plat": "Xbox 360"
       },
       {
         "src": "VGChartz",
         "v": 9.7,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 9.1,
+        "max": 10,
+        "n": 9059
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.4,
+        "max": 5,
+        "n": 46000
       }
     ],
     "sales": 3.79
@@ -1353,10 +1551,12 @@ button.media__item { cursor: zoom-in; }
     "title": "Half-Life 2",
     "year": 2004,
     "genres": [
-      "FPS"
+      "FPS",
+      "Shooter"
     ],
     "platforms": [
-      "PC"
+      "PC",
+      "Xbox"
     ],
     "developer": "Valve",
     "publisher": "Valve",
@@ -1370,21 +1570,36 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "[Metacritic's 2004 PC Game of the Year] By taking the suspense, challenge and visceral charge of the original, and adding startling new realism and responsiveness, Half-Life 2 opens the door to a world where the player's presence affects…",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 96,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 96,
-        "max": 100
+        "max": 100,
+        "n": 81,
+        "plat": "PC"
       },
       {
         "src": "VGChartz",
         "v": 9.7,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 9.2,
+        "max": 10,
+        "n": 12567
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.3,
+        "max": 5,
+        "n": 23000
       }
-    ]
+    ],
+    "boxart": "Microsoft_-_Xbox/Half-Life 2 (USA)",
+    "sales": 0.61,
+    "releases": {
+      "PC": 2004,
+      "Xbox": 2005
+    }
   },
   {
     "id": 12,
@@ -1407,10 +1622,10 @@ button.media__item { cursor: zoom-in; }
     "rating": 89,
     "description": "Heredas una granja abandonada y construyes una vida tranquila en el pueblo. Fue desarrollado por ConcernedApe y salió en 2016 para PC, PlayStation 4, Xbox One, Nintendo Switch, Mobile y Nintendo Switch 2. Ha vendido unos 0,13 millones de copias según VGChartz.",
     "image": [
-      "https://img-eshop.cdn.nintendo.net/i/fdd40fff63a10bb6c7bd16e84bb9d2b5b8324848f9d3ed3dc80f31bd27c6594d.jpg",
-      "https://img-eshop.cdn.nintendo.net/i/2c2d14a11ac7ee9439cfc88449360d238db52cedd921ac31309eea04053c08e7.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/fdd40fff63a10bb6c7bd16e84bb9d2b5b8324848f9d3ed3dc80f31bd27c6594d.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/2c2d14a11ac7ee9439cfc88449360d238db52cedd921ac31309eea04053c08e7.jpg",
       "https://www.vgchartz.com/games/boxart/full_9906330AmericaFrontccc.jpg",
       "https://www.vgchartz.com/games/boxart/full_6698813AmericaFrontccc.jpg"
     ],
@@ -1418,22 +1633,38 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Stardew Valley is an RPG-style farming game. It's up to you to choose your path... Will you devote your time to raising crops and caring for animals? Will you spend time in the local village, befriending the local townspeople?",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 89,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 89,
-        "max": 100
+        "max": 100,
+        "n": 30,
+        "plat": "PC"
       },
       {
         "src": "VGChartz",
         "v": 9.2,
         "max": 10
+      },
+      {
+        "src": "Steam",
+        "v": 98,
+        "max": 100,
+        "n": 399168
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.8,
+        "max": 10,
+        "n": 1503
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.1,
+        "max": 5,
+        "n": 34000
       }
     ],
-    "sales": 0.13
+    "sales": 0.13,
+    "reviews": 399168
   },
   {
     "id": 13,
@@ -1459,14 +1690,10 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "New Evolution of Mario Sandbox-Style Gameplay. Mario embarks on a new journey through unknown worlds, running and jumping through huge 3D worlds in the first sandbox-style Mario game since Super Mario 64 and Super Mario Sunshine.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 97,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 97,
-        "max": 100
+        "max": 100,
+        "n": 113
       },
       {
         "src": "VGChartz",
@@ -1477,6 +1704,18 @@ button.media__item { cursor: zoom-in; }
         "src": "Famitsu",
         "v": 39,
         "max": 40
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.9,
+        "max": 10,
+        "n": 7342
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.2,
+        "max": 5,
+        "n": 39000
       }
     ]
   },
@@ -1503,14 +1742,23 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "His vengeance against the gods of Olympus far behind him, Kratos now lives as a man in the lands of Norse Gods and monsters. It is in this harsh, unforgiving world that he must fight to survive… and teach his son to do the same.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 94,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 94,
-        "max": 100
+        "max": 100,
+        "n": 118,
+        "plat": "PlayStation 4"
+      },
+      {
+        "src": "Usuarios",
+        "v": 9.1,
+        "max": 10,
+        "n": 22848
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.2,
+        "max": 5,
+        "n": 35000
       }
     ]
   },
@@ -1538,19 +1786,28 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Twenty years after a pandemic radically transformed known civilization, infected humans run amuck and survivors kill one another for sustenance and weapons - literally whatever they can get their hands on.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 95,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 95,
-        "max": 100
+        "max": 100,
+        "n": 98,
+        "plat": "PlayStation 3"
       },
       {
         "src": "VGChartz",
         "v": 9.5,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 9.2,
+        "max": 10,
+        "n": 14192
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.3,
+        "max": 5,
+        "n": 26000
       }
     ]
   },
@@ -1581,14 +1838,23 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Disco Elysium is an open world role playing game. You’re a detective with a unique skill system at your disposal and a whole city block to carve your path across. Interrogate unforgettable characters, crack murders or take bribes.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 91,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 91,
-        "max": 100
+        "max": 100,
+        "n": 64,
+        "plat": "PC"
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.5,
+        "max": 10,
+        "n": 1328
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.6,
+        "max": 5,
+        "n": 6900
       }
     ]
   },
@@ -1617,16 +1883,26 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "An ancient evil has returned to Baldur's Gate, intent on devouring it from the inside out. The fate of Faerun lies in your hands. Alone, you may resist. But together, you can overcome.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 96,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 96,
-        "max": 100
+        "max": 100,
+        "n": 119,
+        "plat": "PC"
+      },
+      {
+        "src": "Steam",
+        "v": 96,
+        "max": 100,
+        "n": 456453
+      },
+      {
+        "src": "Usuarios",
+        "v": 9.2,
+        "max": 10,
+        "n": 20078
       }
-    ]
+    ],
+    "reviews": 456453
   },
   {
     "id": 18,
@@ -1659,16 +1935,32 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Cyberpunk 2077 is an open-world, action-adventure story set in Night City, a megalopolis obsessed with power, glamour and body modification.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 86,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 86,
-        "max": 100
+        "max": 100,
+        "n": 92,
+        "plat": "PC"
+      },
+      {
+        "src": "Steam",
+        "v": 89,
+        "max": 100,
+        "n": 408391
+      },
+      {
+        "src": "Usuarios",
+        "v": 7,
+        "max": 10,
+        "n": 33291
+      },
+      {
+        "src": "Backloggd",
+        "v": 3.6,
+        "max": 5,
+        "n": 24000
       }
-    ]
+    ],
+    "reviews": 408391
   },
   {
     "id": 19,
@@ -1690,10 +1982,10 @@ button.media__item { cursor: zoom-in; }
     "rating": 88,
     "description": "Shooter frenético donde matar demonios es la forma de recuperar vida y munición. Fue desarrollado por id Software y publicado por Bethesda Softworks y salió en 2020 para PC, PlayStation 4, PlayStation 5, Xbox One, Xbox Series X/S y Nintendo Switch.",
     "image": [
-      "https://img-eshop.cdn.nintendo.net/i/09fde58766118f7aec9f6ff30f3a8d6e7ba37ace336e79097643431c911d99c1.jpg",
-      "https://img-eshop.cdn.nintendo.net/i/b9ac599f7915b7c1bace5e22fae109d1c657b8b1848d984db2f6c3a818918cfd.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/782330/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/782330/header.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/09fde58766118f7aec9f6ff30f3a8d6e7ba37ace336e79097643431c911d99c1.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/b9ac599f7915b7c1bace5e22fae109d1c657b8b1848d984db2f6c3a818918cfd.jpg",
       "https://www.vgchartz.com/games/boxart/full_1393294AmericaFrontccc.png",
       "https://www.vgchartz.com/games/boxart/full_217504AmericaFrontccc.png",
       "https://www.vgchartz.com/games/boxart/full_4414394AmericaFrontccc.jpg"
@@ -1702,14 +1994,23 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "DOOM Eternal is the direct sequel to 2016's DOOM. Developed by id Software, DOOM Eternal delivers the ultimate combination of speed and power, along with the next leap in push-forward, first-person combat.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 88,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 88,
-        "max": 100
+        "max": 100,
+        "n": 61,
+        "plat": "PC"
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.8,
+        "max": 10,
+        "n": 5570
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.2,
+        "max": 5,
+        "n": 20000
       }
     ]
   },
@@ -1731,29 +2032,38 @@ button.media__item { cursor: zoom-in; }
     "rating": 92,
     "description": "Un RPG en el que puedes superar cada combate sin matar a nadie. Fue desarrollado por Toby Fox y salió en 2015 para PC, PlayStation 4, Nintendo Switch y Xbox One. Ha vendido unos 0,03 millones de copias según VGChartz.",
     "image": [
-      "https://img-eshop.cdn.nintendo.net/i/1294e0494227b8a02e69325b105fff5ebb12807655622f17071600c221458a78.jpg",
-      "https://img-eshop.cdn.nintendo.net/i/c0e24decb54ff6e59c1555aedf0cda06bf6e41e5751758984c8e9bfa792fe592.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/391540/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/391540/header.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/1294e0494227b8a02e69325b105fff5ebb12807655622f17071600c221458a78.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/c0e24decb54ff6e59c1555aedf0cda06bf6e41e5751758984c8e9bfa792fe592.jpg",
       "https://www.vgchartz.com/games/boxart/full_9176275AmericaFrontccc.png"
     ],
     "steam_appid": 391540,
     "summary_en": "Welcome to UNDERTALE. In this RPG, you control a human who falls underground into the world of monsters. Now you must find your way out... or stay trapped forever.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 92,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 92,
-        "max": 100
+        "max": 100,
+        "n": 43,
+        "plat": "PC"
       },
       {
         "src": "VGChartz",
         "v": 9.7,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.5,
+        "max": 10,
+        "n": 5258
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.3,
+        "max": 5,
+        "n": 43000
       }
     ],
     "sales": 0.03
@@ -1779,10 +2089,10 @@ button.media__item { cursor: zoom-in; }
     "rating": 95,
     "description": "Estudiantes que actúan como ladrones fantasma mientras viven un año escolar en Tokio. Fue desarrollado por Atlus y salió en 2019 para PlayStation 4, PC, Nintendo Switch, PlayStation 5, Xbox Series X/S y Xbox One.",
     "image": [
-      "https://img-eshop.cdn.nintendo.net/i/684bd8b00abcbf6dd122727a27c01a337f667bef825f4f4662efad9854b72fd4.jpg",
-      "https://img-eshop.cdn.nintendo.net/i/2b53be41a90e61f45bf02505e77351945b1b2b3c74f1c5757f62717d076cd106.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1687950/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/1687950/header.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/684bd8b00abcbf6dd122727a27c01a337f667bef825f4f4662efad9854b72fd4.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/2b53be41a90e61f45bf02505e77351945b1b2b3c74f1c5757f62717d076cd106.jpg",
       "https://www.vgchartz.com/games/boxart/full_8057920AmericaFrontccc.jpg",
       "https://www.vgchartz.com/games/boxart/full_838494AmericaFrontccc.jpg"
     ],
@@ -1790,14 +2100,23 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Prepare for an all-new RPG experience in Persona 5 Royal based in the universe of the award-winning series, Persona! Don the mask of Joker and join the Phantom Thieves of Hearts.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 95,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 95,
-        "max": 100
+        "max": 100,
+        "n": 71,
+        "plat": "PlayStation 4"
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.5,
+        "max": 10,
+        "n": 3619
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.4,
+        "max": 5,
+        "n": 21000
       }
     ]
   },
@@ -1827,14 +2146,23 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Your death won’t come easily. Enter the world of late 1500s Sengoku Japan; a brutal, bloody period of constant life-and-death conflict. As tensions rise, a compelling new story unfolds amongst the chaos.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 90,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 90,
-        "max": 100
+        "max": 100,
+        "n": 76,
+        "plat": "PlayStation 4"
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.5,
+        "max": 10,
+        "n": 5027
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.4,
+        "max": 5,
+        "n": 23000
       }
     ]
   },
@@ -1869,14 +2197,23 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Outer Wilds is an open world mystery about a solar system trapped in an endless time loop.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 85,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 85,
-        "max": 100
+        "max": 100,
+        "n": 29,
+        "plat": "PC"
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.5,
+        "max": 10,
+        "n": 710
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.6,
+        "max": 5,
+        "n": 13000
       }
     ]
   },
@@ -1889,7 +2226,8 @@ button.media__item { cursor: zoom-in; }
       "Action-Adventure"
     ],
     "platforms": [
-      "Super Nintendo"
+      "Super Nintendo",
+      "Wii"
     ],
     "developer": "Nintendo R&D1",
     "publisher": "Nintendo",
@@ -1911,8 +2249,15 @@ button.media__item { cursor: zoom-in; }
         "src": "VGChartz",
         "v": 8,
         "max": 10
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.3,
+        "max": 5,
+        "n": 15000
       }
-    ]
+    ],
+    "summary_en": "The Space Pirates, merciless agents of the evil Mother Brain, have stolen the last Metroid from a research station, and once again Mother Brain threatens the safety of the galaxy! Samus Aran must don her awesome array of high-tech weaponry to retrieve the deadly Metroid hidden deep within the cave-riddled planet Zebes. Super Metroid features excellent graphics, with a huge variety of enemies and worlds to explore. The side-view action will be familiar to many players, only now there are new weapons and items, including the Grappling Beam, which allows Samus to swing across large chasms, and the X-Ray Scope, which reveals secret passages."
   },
   {
     "id": 25,
@@ -1942,8 +2287,15 @@ button.media__item { cursor: zoom-in; }
         "src": "Crítica",
         "v": 88,
         "max": 100
+      },
+      {
+        "src": "Backloggd",
+        "v": 3.5,
+        "max": 5,
+        "n": 5900
       }
-    ]
+    ],
+    "summary_en": "A sequel to Street Fighter, Street Fighter II improved upon the many concepts introduced in the first game, including the use of command-based special moves and a six-button configuration, while offering players a selection of multiple playable characters, each with their own unique fighting style and special moves. Street Fighter II is credited for starting the fighting game boom during the 1990s. Its success led to the production of several updated versions, each offering additional features and characters over previous versions, as well as many home versions. Some of the home versions of the Street Fighter II games have sold millions of copies, with the SNES port of the first Street Fight"
   },
   {
     "id": 26,
@@ -1969,19 +2321,27 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Race and battle your friends in the definitive version of Mario Kart 8. Hit the road with the definitive version of Mario Kart 8 and play anytime, anywhere!",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 92,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 92,
-        "max": 100
+        "max": 100,
+        "n": 95
       },
       {
         "src": "VGChartz",
         "v": 9.3,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.6,
+        "max": 10,
+        "n": 2652
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.1,
+        "max": 5,
+        "n": 31000
       }
     ]
   },
@@ -1993,7 +2353,8 @@ button.media__item { cursor: zoom-in; }
       "Action-Adventure"
     ],
     "platforms": [
-      "Nintendo 64"
+      "Nintendo 64",
+      "Wii"
     ],
     "developer": "Nintendo EAD",
     "publisher": "Nintendo",
@@ -2008,14 +2369,11 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "As a young boy, Link is tricked by Ganondorf, the King of the Gerudo Thieves. The evil human uses Link to gain access to the Sacred Realm, where he places his tainted hands on Triforce and transforms the beautiful Hyrulean landscape into a…",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 99,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 99,
-        "max": 100
+        "max": 100,
+        "n": 22,
+        "plat": "Nintendo 64"
       },
       {
         "src": "VGChartz",
@@ -2026,6 +2384,18 @@ button.media__item { cursor: zoom-in; }
         "src": "Famitsu",
         "v": 40,
         "max": 40
+      },
+      {
+        "src": "Usuarios",
+        "v": 9.1,
+        "max": 10,
+        "n": 7685
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.3,
+        "max": 5,
+        "n": 26000
       }
     ]
   },
@@ -2037,7 +2407,8 @@ button.media__item { cursor: zoom-in; }
       "Platformer"
     ],
     "platforms": [
-      "Nintendo 64"
+      "Nintendo 64",
+      "Wii"
     ],
     "developer": "Nintendo EAD",
     "publisher": "Nintendo",
@@ -2052,9 +2423,11 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Super Mario 64, the genre-defining Nintendo 64 classic, arrives on the Nintendo DS with all-new features that take full advantage of the new portable system's dual screens, touch screen and wireless multiplayer capability.",
     "ratings": [
       {
-        "src": "Crítica",
+        "src": "Metacritic",
         "v": 94,
-        "max": 100
+        "max": 100,
+        "n": 13,
+        "plat": "Nintendo 64"
       },
       {
         "src": "VGChartz",
@@ -2065,6 +2438,18 @@ button.media__item { cursor: zoom-in; }
         "src": "Famitsu",
         "v": 39,
         "max": 40
+      },
+      {
+        "src": "Usuarios",
+        "v": 9.1,
+        "max": 10,
+        "n": 1767
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.1,
+        "max": 5,
+        "n": 31000
       }
     ]
   },
@@ -2074,11 +2459,13 @@ button.media__item { cursor: zoom-in; }
     "year": 1998,
     "genres": [
       "Stealth",
-      "Action-Adventure"
+      "Action-Adventure",
+      "Action"
     ],
     "platforms": [
       "PlayStation",
-      "PC"
+      "PC",
+      "Game Boy Color"
     ],
     "developer": "Konami Computer Entertainment Japan",
     "publisher": "Konami",
@@ -2093,21 +2480,35 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "You are Snake, a government agent on a mission to regain control of a secret nuclear weapons base from terrorist hands. Lightly armed and facing an army of foes, Snake must avoid firefights in order to survive.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 94,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
-        "v": 94,
-        "max": 100
+        "v": 83,
+        "max": 100,
+        "n": 23,
+        "plat": "PC"
       },
       {
         "src": "VGChartz",
         "v": 9.3,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.4,
+        "max": 10,
+        "n": 2127
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.3,
+        "max": 5,
+        "n": 18000
       }
-    ]
+    ],
+    "releases": {
+      "PlayStation": 1998,
+      "PC": 1998,
+      "Game Boy Color": 2000
+    }
   },
   {
     "id": 30,
@@ -2129,10 +2530,10 @@ button.media__item { cursor: zoom-in; }
     "rating": 92,
     "description": "Cloud se une a un grupo rebelde contra la corporación Shinra, en un JRPG que acercó el género a millones de jugadores. Fue desarrollado por Square y salió en 1997 para PlayStation, PC, PlayStation 4, Nintendo Switch y Xbox One.",
     "image": [
-      "https://img-eshop.cdn.nintendo.net/i/24b0a5eb3cb807082cac29c409969b18426b74b87d172029373cfcff1feda755.jpg",
-      "https://img-eshop.cdn.nintendo.net/i/561db8795e4efbdad7c7e30e80e7a73e91cbf640cbb22d2970323c77a76e2d75.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/39140/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/39140/header.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/24b0a5eb3cb807082cac29c409969b18426b74b87d172029373cfcff1feda755.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/561db8795e4efbdad7c7e30e80e7a73e91cbf640cbb22d2970323c77a76e2d75.jpg",
       "https://www.vgchartz.com/games/boxart/full_1987373AmericaFrontccc.jpg",
       "https://www.vgchartz.com/games/boxart/full_2193480AmericaFrontccc.png"
     ],
@@ -2141,19 +2542,28 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "An evil and powerful corporation is slowly draining life from the planet in an effort to control the universe. However, a small rebellion, known as AVALANCHE, has vowed to put an end to this destructive plan.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 92,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 92,
-        "max": 100
+        "max": 100,
+        "n": 20,
+        "plat": "PlayStation"
       },
       {
         "src": "VGChartz",
         "v": 9.6,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.9,
+        "max": 10,
+        "n": 2527
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.2,
+        "max": 5,
+        "n": 20000
       }
     ]
   },
@@ -2169,7 +2579,8 @@ button.media__item { cursor: zoom-in; }
       "Super Nintendo",
       "PlayStation",
       "Nintendo DS",
-      "PC"
+      "PC",
+      "Wii"
     ],
     "developer": "Square",
     "publisher": "Square",
@@ -2192,8 +2603,20 @@ button.media__item { cursor: zoom-in; }
         "src": "VGChartz",
         "v": 9.2,
         "max": 10
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.5,
+        "max": 5,
+        "n": 13000
       }
-    ]
+    ],
+    "releases": {
+      "Super Nintendo": 1995,
+      "PlayStation": 1995,
+      "Nintendo DS": 1995,
+      "PC": 1995
+    }
   },
   {
     "id": 32,
@@ -2216,23 +2639,20 @@ button.media__item { cursor: zoom-in; }
     "rating": 94,
     "description": "El Sangre de Dragón recorre Skyrim entre dragones y una guerra civil, con libertad casi total. Fue desarrollado por Bethesda Game Studios y publicado por Bethesda Softworks y salió en 2011 para PC, PlayStation 3, Xbox 360, PlayStation 4, Xbox One y Nintendo Switch. Ha vendido unos 20,51 millones de copias según VGChartz. La revista japonesa Famitsu le dio 40 de 40 puntos.",
     "image": [
-      "https://img-eshop.cdn.nintendo.net/i/3a41386d4b0999365727a21cc5c13853cfc244abca39b689bb79a339601e48c3.jpg",
-      "https://img-eshop.cdn.nintendo.net/i/e9b1545083c46c612295a6f76ac609c355f04aefa90db09cf94ceeca682460be.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/489830/header.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/489830/header.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/489830/header.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/3a41386d4b0999365727a21cc5c13853cfc244abca39b689bb79a339601e48c3.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/e9b1545083c46c612295a6f76ac609c355f04aefa90db09cf94ceeca682460be.jpg"
     ],
     "steam_appid": 489830,
     "summary_en": "The next chapter in the Elder Scrolls saga arrives from the Bethesda Game Studios. Skyrim reimagines the open-world fantasy epic, bringing to life a complete virtual world open for you to explore any way you choose.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 94,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 96,
-        "max": 100
+        "max": 100,
+        "n": 89,
+        "plat": "Xbox 360"
       },
       {
         "src": "VGChartz",
@@ -2243,9 +2663,28 @@ button.media__item { cursor: zoom-in; }
         "src": "Famitsu",
         "v": 40,
         "max": 40
+      },
+      {
+        "src": "Steam",
+        "v": 94,
+        "max": 100,
+        "n": 134531
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.4,
+        "max": 10,
+        "n": 12690
+      },
+      {
+        "src": "Backloggd",
+        "v": 3.8,
+        "max": 5,
+        "n": 35000
       }
     ],
-    "sales": 20.51
+    "sales": 20.51,
+    "reviews": 134531
   },
   {
     "id": 33,
@@ -2272,19 +2711,28 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "The latest game in the post-nuclear RPG series is being developed by many members of the Fallout 1 and 2 team at Obsidian Entertainment using the Fallout 3 engine.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 84,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 84,
-        "max": 100
+        "max": 100,
+        "n": 81,
+        "plat": "Xbox 360"
       },
       {
         "src": "VGChartz",
         "v": 8.3,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.9,
+        "max": 10,
+        "n": 5543
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.3,
+        "max": 5,
+        "n": 24000
       }
     ],
     "sales": 7.25
@@ -2313,19 +2761,28 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "The Mass Effect trilogy is a science fiction adventure set in a vast universe filled with dangerous alien life forms and mysterious uncharted planets.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 96,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 96,
-        "max": 100
+        "max": 100,
+        "n": 98,
+        "plat": "Xbox 360"
       },
       {
         "src": "VGChartz",
         "v": 9.6,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.9,
+        "max": 10,
+        "n": 5632
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.4,
+        "max": 5,
+        "n": 14000
       }
     ],
     "sales": 4.95
@@ -2353,19 +2810,27 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Bloodborne is an action RPG in which you hunt for answers in the ancient city of Yharnam, now cursed with a strange endemic illness spreading through the streets like a disease.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 92,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 92,
-        "max": 100
+        "max": 100,
+        "n": 100
       },
       {
         "src": "VGChartz",
         "v": 8.2,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.9,
+        "max": 10,
+        "n": 12803
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.5,
+        "max": 5,
+        "n": 26000
       }
     ]
   },
@@ -2396,14 +2861,28 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Resident Evil 4, 2005’s legendary survival horror, is brought fully up-to-date in this ground-up remake. Six years after the events of Resident Evil 2, Raccoon City survivor Leon Kennedy has been dispatched to a secluded European village…",
     "ratings": [
       {
-        "src": "Crítica",
+        "src": "Metacritic",
         "v": 96,
-        "max": 100
+        "max": 100,
+        "n": 82,
+        "plat": "GameCube"
       },
       {
         "src": "VGChartz",
         "v": 9.6,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 9.3,
+        "max": 10,
+        "n": 2904
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.4,
+        "max": 5,
+        "n": 20000
       }
     ]
   },
@@ -2434,9 +2913,23 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Having received a letter from his deceased wife, James heads to where they shared so many memories, in the hope of seeing her one more time: Silent Hill. There, by the lake, he finds a woman eerily similar to her...",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 89,
-        "max": 100
+        "src": "Metacritic",
+        "v": 86,
+        "max": 100,
+        "n": 108,
+        "plat": "PC"
+      },
+      {
+        "src": "Usuarios",
+        "v": 9.1,
+        "max": 10,
+        "n": 4206
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.6,
+        "max": 5,
+        "n": 13000
       }
     ]
   },
@@ -2464,22 +2957,38 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Set in the zombie apocalypse, Left 4 Dead 2 (L4D2) is the highly anticipated sequel to the award-winning Left 4 Dead. This co-operative action horror FPS takes you and your friends through the cities, swamps and cemeteries of the Deep…",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 89,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 89,
-        "max": 100
+        "max": 100,
+        "n": 76,
+        "plat": "Xbox 360"
       },
       {
         "src": "VGChartz",
         "v": 9,
         "max": 10
+      },
+      {
+        "src": "Steam",
+        "v": 97,
+        "max": 100,
+        "n": 235896
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.4,
+        "max": 10,
+        "n": 3508
+      },
+      {
+        "src": "Backloggd",
+        "v": 3.9,
+        "max": 5,
+        "n": 30000
       }
     ],
-    "sales": 0.36
+    "sales": 0.36,
+    "reviews": 235896
   },
   {
     "id": 39,
@@ -2499,10 +3008,10 @@ button.media__item { cursor: zoom-in; }
     "rating": 86,
     "description": "Fútbol con coches propulsados por cohetes, en partidos rápidos y competitivos. Fue desarrollado por Psyonix y salió en 2015 para PC, PlayStation 4, Xbox One y Nintendo Switch. Ha vendido unos 3,92 millones de copias según VGChartz.",
     "image": [
-      "https://img-eshop.cdn.nintendo.net/i/2d4ff04aa53cecb77402ca37ab732edfae63ba8ea2b7611259dd3d1910a6b276.jpg",
-      "https://img-eshop.cdn.nintendo.net/i/1530ac7cede994e4eebb338e70af6f7e1ac1f17704dec93f742f81a759eb73a4.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252950/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/252950/header.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/2d4ff04aa53cecb77402ca37ab732edfae63ba8ea2b7611259dd3d1910a6b276.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/1530ac7cede994e4eebb338e70af6f7e1ac1f17704dec93f742f81a759eb73a4.jpg",
       "https://www.vgchartz.com/games/boxart/full_9866011AmericaFrontccc.jpg",
       "https://www.vgchartz.com/games/boxart/full_9015416AmericaFrontccc.png"
     ],
@@ -2510,19 +3019,28 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Features improved physics, faster gameplay, and better visuals. An all-new Season Mode with unlockable items, multiple arenas, and more The return of 2-, 3- and 4-player split-screen.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 86,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 85,
-        "max": 100
+        "max": 100,
+        "n": 50,
+        "plat": "PlayStation 4"
       },
       {
         "src": "VGChartz",
         "v": 9.2,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.3,
+        "max": 10,
+        "n": 1987
+      },
+      {
+        "src": "Backloggd",
+        "v": 3.3,
+        "max": 5,
+        "n": 26000
       }
     ],
     "sales": 3.92
@@ -2551,19 +3069,27 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Inklings from the Splatoon series, as well as returning Smash characters like Mario and Link will be making appearances in this classic Nintendo franchise's Switch debut.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 93,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 93,
-        "max": 100
+        "max": 100,
+        "n": 99
       },
       {
         "src": "VGChartz",
         "v": 9.4,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.6,
+        "max": 10,
+        "n": 3733
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.1,
+        "max": 5,
+        "n": 38000
       }
     ]
   },
@@ -2590,19 +3116,27 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Half-Life: Alyx is Valve's VR return to the Half-Life series. It's the story of an impossible fight against a vicious alien race known as the Combine, set between the events of Half-Life and Half-Life 2.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 93,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 93,
-        "max": 100
+        "max": 100,
+        "n": 69
       },
       {
         "src": "VGChartz",
         "v": 9.3,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 9.2,
+        "max": 10,
+        "n": 2791
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.5,
+        "max": 5,
+        "n": 3200
       }
     ]
   },
@@ -2625,10 +3159,10 @@ button.media__item { cursor: zoom-in; }
     "rating": 90,
     "description": "Ori regresa en una aventura de plataformas con combate ágil y mundos de gran belleza. Fue desarrollado por Moon Studios y publicado por Xbox Game Studios y salió en 2020 para Xbox One, PC, Nintendo Switch y Xbox Series X/S.",
     "image": [
-      "https://img-eshop.cdn.nintendo.net/i/cf74916275780188fd850512efe6c678318d7317bf987599205d2a3fc76dbd79.jpg",
-      "https://img-eshop.cdn.nintendo.net/i/53e3504c6e60eed018b4ea7ef1dfec76445d98be8e45374edd4c2a5036986c6f.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1057090/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/1057090/header.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/cf74916275780188fd850512efe6c678318d7317bf987599205d2a3fc76dbd79.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/53e3504c6e60eed018b4ea7ef1dfec76445d98be8e45374edd4c2a5036986c6f.jpg",
       "https://www.vgchartz.com/games/boxart/full_8319724AmericaFrontccc.jpg",
       "https://www.vgchartz.com/games/boxart/full_526975AmericaFrontccc.jpg"
     ],
@@ -2636,14 +3170,23 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "The little spirit Ori is no stranger to peril, but when a fateful flight puts the owlet Ku in harm’s way, it will take more than bravery to bring a family back together, heal a broken land, and discover Ori’s true destiny.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 90,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 90,
-        "max": 100
+        "max": 100,
+        "n": 71,
+        "plat": "Xbox One"
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.9,
+        "max": 10,
+        "n": 1821
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.3,
+        "max": 5,
+        "n": 9900
       }
     ]
   },
@@ -2667,10 +3210,10 @@ button.media__item { cursor: zoom-in; }
     "rating": 89,
     "description": "Un roguelike de acción con exploración tipo Metroidvania, donde cada muerte reinicia el castillo. Fue desarrollado por Motion Twin y salió en 2018 para PC, Nintendo Switch, PlayStation 4, Xbox One y Mobile. Ha vendido unos 0,16 millones de copias según VGChartz.",
     "image": [
-      "https://img-eshop.cdn.nintendo.net/i/bb0e6f620098683ff06d306700a18c945adbcc897aa4cc65f41f97dd69621745.jpg",
-      "https://img-eshop.cdn.nintendo.net/i/da66204a9af95bdab454b895166749f11ff5b492febfb274607e58f3ff07fe21.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/588650/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/588650/header.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/bb0e6f620098683ff06d306700a18c945adbcc897aa4cc65f41f97dd69621745.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/da66204a9af95bdab454b895166749f11ff5b492febfb274607e58f3ff07fe21.jpg",
       "https://www.vgchartz.com/games/boxart/full_5428149AmericaFrontccc.jpg",
       "https://www.vgchartz.com/games/boxart/full_6680907AmericaFrontccc.jpg"
     ],
@@ -2678,22 +3221,38 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Dead Cells is a rogue-lite, metroidvania action-platformer. You'll explore a sprawling, ever-changing castle... assuming you’re able to fight your way past its keepers in 2D souls-lite combat. No checkpoints. Kill, die, learn, repeat.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 89,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 89,
-        "max": 100
+        "max": 100,
+        "n": 36,
+        "plat": "Nintendo Switch"
       },
       {
         "src": "VGChartz",
         "v": 9.3,
         "max": 10
+      },
+      {
+        "src": "Steam",
+        "v": 96,
+        "max": 100,
+        "n": 45026
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.2,
+        "max": 10,
+        "n": 673
+      },
+      {
+        "src": "Backloggd",
+        "v": 3.8,
+        "max": 5,
+        "n": 16000
       }
     ],
-    "sales": 0.16
+    "sales": 0.16,
+    "reviews": 45026
   },
   {
     "id": 44,
@@ -2715,24 +3274,33 @@ button.media__item { cursor: zoom-in; }
     "rating": 89,
     "description": "Construyes un mazo de cartas mientras asciendes una torre, en un roguelike por turnos. Fue desarrollado por Mega Crit y salió en 2019 para PC, Nintendo Switch, PlayStation 4, Xbox One y Mobile.",
     "image": [
-      "https://img-eshop.cdn.nintendo.net/i/6d1d0c45eef34e20f352bd2222e036b619fa382f47385f2a8f80c137a523533e.jpg",
-      "https://img-eshop.cdn.nintendo.net/i/1a85dceca45405dc2797da0dd2a58b9098abee1439f8063de1bc5f29636522f9.jpg",
       "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/646570/header.jpg",
       "https://cdn.cloudflare.steamstatic.com/steam/apps/646570/header.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/6d1d0c45eef34e20f352bd2222e036b619fa382f47385f2a8f80c137a523533e.jpg",
+      "https://img-eshop.cdn.nintendo.net/i/1a85dceca45405dc2797da0dd2a58b9098abee1439f8063de1bc5f29636522f9.jpg",
       "https://www.vgchartz.com/games/boxart/full_489598AmericaFrontccc.jpg"
     ],
     "steam_appid": 646570,
     "summary_en": "We fused card games and roguelikes together to make the best single player deckbuilder we could. Craft a unique deck, encounter bizarre creatures, discover relics of immense power, and Slay the Spire!",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 89,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 89,
-        "max": 100
+        "max": 100,
+        "n": 24,
+        "plat": "PC"
+      },
+      {
+        "src": "Usuarios",
+        "v": 7.6,
+        "max": 10,
+        "n": 622
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.1,
+        "max": 5,
+        "n": 10000
       }
     ]
   },
@@ -2761,19 +3329,28 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Horizon Zero Dawn is a PS4-exclusive action role playing game developed by Guerrilla Games, creators of the Killzone franchise.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 89,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 89,
-        "max": 100
+        "max": 100,
+        "n": 115,
+        "plat": "PlayStation 4"
       },
       {
         "src": "VGChartz",
         "v": 9.1,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.4,
+        "max": 10,
+        "n": 12230
+      },
+      {
+        "src": "Backloggd",
+        "v": 3.5,
+        "max": 5,
+        "n": 20000
       }
     ]
   },
@@ -2802,19 +3379,28 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "This isn't the Spider-Man you've known before, or seen in a movie. This is an experienced Peter Parker who is more masterful in fighting major crimes in New York City.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 87,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 87,
-        "max": 100
+        "max": 100,
+        "n": 116,
+        "plat": "PlayStation 4"
       },
       {
         "src": "VGChartz",
         "v": 9.1,
         "max": 10
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.7,
+        "max": 10,
+        "n": 8900
+      },
+      {
+        "src": "Backloggd",
+        "v": 4.1,
+        "max": 5,
+        "n": 35000
       }
     ]
   },
@@ -2843,14 +3429,23 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "If the hustle and bustle of modern life’s got you down, Tom Nook has a new business venture up his sleeve that he knows you’ll adore: the Nook Inc. Deserted Island Getaway Package.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 90,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 90,
-        "max": 100
+        "max": 100,
+        "n": 111,
+        "plat": "Nintendo Switch"
+      },
+      {
+        "src": "Usuarios",
+        "v": 5.6,
+        "max": 10,
+        "n": 6564
+      },
+      {
+        "src": "Backloggd",
+        "v": 3.6,
+        "max": 5,
+        "n": 30000
       }
     ]
   },
@@ -2879,19 +3474,28 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Besieged by death's tide at every turn Sam Bridges must brave a world utterly transformed by the Death Stranding. Carrying the stranded remnants of the future in his hands, Sam embarks on a journey to reunite the shattered world one step…",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 82,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 82,
-        "max": 100
+        "max": 100,
+        "n": 111,
+        "plat": "PlayStation 4"
       },
       {
         "src": "Famitsu",
         "v": 40,
         "max": 40
+      },
+      {
+        "src": "Usuarios",
+        "v": 7.4,
+        "max": 10,
+        "n": 18438
+      },
+      {
+        "src": "Backloggd",
+        "v": 3.9,
+        "max": 5,
+        "n": 15000
       }
     ]
   },
@@ -2921,16 +3525,26 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Black Myth: Wukong is an action RPG rooted in Chinese mythology. The story is based on Journey to the West, one of the Four Great Classical Novels of Chinese literature.",
     "ratings": [
       {
-        "src": "Crítica",
-        "v": 81,
-        "max": 100
-      },
-      {
         "src": "Metacritic",
         "v": 81,
-        "max": 100
+        "max": 100,
+        "n": 94,
+        "plat": "PC"
+      },
+      {
+        "src": "Steam",
+        "v": 93,
+        "max": 100,
+        "n": 72099
+      },
+      {
+        "src": "Usuarios",
+        "v": 8.2,
+        "max": 10,
+        "n": 7990
       }
-    ]
+    ],
+    "reviews": 72099
   },
   {
     "id": 50,
@@ -2957,16 +3571,26 @@ button.media__item { cursor: zoom-in; }
     "summary_en": "Once a year, the Paintress wakes and paints upon her monolith. Paints her cursed number. And everyone of that age turns to smoke and fades away. Year by year, that number ticks down and more of us are erased.",
     "ratings": [
       {
-        "src": "Crítica",
+        "src": "Metacritic",
         "v": 92,
-        "max": 100
+        "max": 100,
+        "n": 86,
+        "plat": "PC"
       },
       {
-        "src": "Metacritic",
-        "v": 93,
-        "max": 100
+        "src": "Steam",
+        "v": 96,
+        "max": 100,
+        "n": 104992
+      },
+      {
+        "src": "Usuarios",
+        "v": 9.6,
+        "max": 10,
+        "n": 23136
       }
-    ]
+    ],
+    "reviews": 104992
   }
 ]</script>
 
@@ -3013,6 +3637,7 @@ button.media__item { cursor: zoom-in; }
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16 9.6"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9-9.4C2 7.3 4.2 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8 3.1 0 5.3 2.8 4.3 6.1C19.5 15.4 12 20 12 20z"/></svg>',
     yt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
     info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z"/></svg>'
   };
@@ -3069,12 +3694,12 @@ button.media__item { cursor: zoom-in; }
   // ---------- Notas ----------
   const tierOf = (v) => (v >= 75 ? 'good' : v >= 50 ? 'mid' : 'bad');
   const ratingInfo = (g) => !hasRating(g) ? 'Sin nota disponible'
-    : g.source === 'steam' ? `${g.rating} % de reseñas positivas en Steam`
+    : (g.rating_source || (g.source === 'steam' ? 'Steam' : '')) === 'Steam' ? `${g.rating} % de reseñas positivas en Steam`
     : g.rating_source ? `Nota ${g.rating}/100 según ${g.rating_source}` : `Nota de la crítica: ${g.rating}/100`;
   function scoreEl(g, size = '') {
     if (!hasRating(g)) return h('span', { class: `score score--none ${size}`, title: 'Sin nota disponible', 'aria-label': 'Sin nota' }, '–');
     const s = h('span', { class: `score score--${tierOf(g.rating)} ${size}`, title: ratingInfo(g), 'aria-label': ratingInfo(g) }, String(Math.round(g.rating)));
-    if (g.source === 'steam') s.append(h('small', null, '%'));
+    if ((g.rating_source || (g.source === 'steam' ? 'Steam' : '')) === 'Steam') s.append(h('small', null, '%'));
     return s;
   }
   // Nota de cada fuente pasada a 100, para colorearla igual
@@ -3190,11 +3815,13 @@ button.media__item { cursor: zoom-in; }
       if (res.ok) SAMPLE = withImages(await res.json());
     } catch (e) { /* se queda con los juegos incluidos */ }
   }
-  const SIM_TRUST = { Metacritic: 3000, Famitsu: 2000, VGChartz: 30 };
+  const SIM_TRUST = { Metacritic: 3000, Famitsu: 2000, VGChartz: 30, Usuarios: 200, Backloggd: 100 };
   const simScore = (g) => {
     if (!hasRating(g)) return -1;
-    const n = g.reviews !== undefined ? g.reviews : g.rating_source ? SIM_TRUST[g.rating_source] || 30 : 5000;
-    return (g.rating * n + 75 * 200) / (n + 200);
+    const src = g.rating_source || (g.source === 'steam' ? 'Steam' : null);
+    const n = src === 'Steam' ? g.reviews || 0 : src ? SIM_TRUST[src] || 30 : 5000;
+    const v = src === 'Steam' ? g.rating * 0.85 + 10 : g.rating;
+    return (v * n + 75 * 200) / (n + 200);
   };
   class SimError extends Error { constructor(status, message) { super(message); this.status = status; } }
   const norm = (v) => String(v).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -3868,8 +4495,9 @@ button.media__item { cursor: zoom-in; }
             h('summary', null, icon('info'), 'Cómo se calcula el ranking'),
             h('div', { class: 'how__body' },
               h('p', null, 'Cada nota se mezcla con una nota neutral de 75 según cuánta evidencia tenga detrás. Con muchas reseñas, la nota real casi no cambia; con pocas, se acerca a 75.'),
-              h('p', null, h('b', null, 'Cuánto pesa cada fuente: '), 'en Steam, el número real de reseñas de jugadores; la nota de la crítica revisada a mano cuenta como 5000 reseñas; Metacritic como 3000; Famitsu como 2000; y una sola nota de VGChartz como 30.'),
-              h('p', null, 'Ejemplo: un juego de Steam con 100 % y 3 reseñas queda en unos 75, mientras que uno con 97 % y 100.000 reseñas se queda en 97.'))))),
+              h('p', null, h('b', null, 'Cuánto pesa cada fuente: '), 'en Steam, el número real de reseñas de jugadores; la nota de la crítica revisada a mano cuenta como 5000 reseñas; Metacritic como 3000; Famitsu como 2000; los usuarios de Metacritic como 200; Backloggd como 100; y una sola nota de VGChartz como 30.'),
+              h('p', null, 'Las notas de jugadores en Steam suelen ser más altas que las de la crítica, así que se ajustan antes de comparar: un 99 % de Steam cuenta como 94.'),
+              h('p', null, 'Ejemplo: un juego de Steam con 100 % y 3 reseñas queda en unos 75, mientras que uno con 97 % y 100.000 reseñas queda en unos 92.'))))),
         list),
       title: 'Los 100 mejores · JETAXX', cacheable: true
     };
@@ -4047,13 +4675,31 @@ button.media__item { cursor: zoom-in; }
   }
 
   // ---------- Ficha del juego ----------
+  // Nombre legible de cada fuente de notas y una línea que la explica
+  const SRC_LABEL = { 'Crítica': 'Nota de la crítica', Metacritic: 'Metacritic', Steam: 'Steam', Famitsu: 'Famitsu', VGChartz: 'VGChartz', Usuarios: 'Usuarios de Metacritic', Backloggd: 'Backloggd' };
+  function ratingNote(r) {
+    if (r.src === 'Steam') return r.n ? `${fmtNum(r.n)} reseñas de jugadores` : 'Reseñas de jugadores';
+    if (r.src === 'Metacritic') return [r.n ? `${fmtNum(r.n)} críticas` : 'Prensa especializada', r.plat ? `versión de ${r.plat}` : null].filter(Boolean).join(', ');
+    if (r.src === 'Usuarios') return r.n ? `${fmtNum(r.n)} votos, sobre 10` : 'Sobre 10';
+    if (r.src === 'Famitsu') return 'Revista japonesa, sobre 40';
+    if (r.src === 'Backloggd') return r.n ? `${fmtNum(r.n)} jugadores, sobre 5` : 'Jugadores, sobre 5';
+    if (r.src === 'VGChartz') return 'Crítica recopilada, sobre 10';
+    return 'Media de la crítica';
+  }
+  const shownValue = (r) => (r.src === 'Steam' ? `${r.v}` : String(r.v).replace('.', ','));
+  const PLAT_ORDER = (g) => {
+    const rel = g.releases || {};
+    return [...g.platforms].sort((a, b) => (rel[a] || 9999) - (rel[b] || 9999));
+  };
+
   function viewGame(id) {
     const node = h('div', { class: 'view gp' },
       h('div', { class: 'gp__backdrop' }),
-      h('div', { class: 'wrap gp__top' }, h('div', { class: 'gp__main' }, h('div', { class: 'cover gp__cover skel', style: { aspectRatio: '3 / 4' } }), h('div', null, h('div', { class: 'skel__line', style: { height: '48px', width: '70%' } }), h('div', { class: 'skel__line' })))));
+      h('div', { class: 'wrap gp__top' }, h('div', { class: 'gp__head' }, h('div', { class: 'cover gp__cover skel', style: { aspectRatio: '3 / 4' } }), h('div', null, h('div', { class: 'skel__line', style: { height: '48px', width: '70%' } }), h('div', { class: 'skel__line' })))));
     const out = { node, title: 'JETAXX', hero: true };
     api(`/api/games/${encodeURIComponent(id)}`).then(({ data: g }) => {
       document.title = `${g.title} · JETAXX`;
+      out.docTitle = document.title;
       const back = node.querySelector('.gp__backdrop');
       const bg = h('img', { alt: '', referrerPolicy: 'no-referrer' });
       loadInto(bg, imageSets(g).hero, (ok) => {
@@ -4062,85 +4708,144 @@ button.media__item { cursor: zoom-in; }
         back.append(bg);
         requestAnimationFrame(() => requestAnimationFrame(() => bg.classList.add('is-on')));
       });
-      const p0 = g.platforms[0];
+      const plats = PLAT_ORDER(g);
+      const p0 = plats[0];
+      const sagaSlug = SERIES_LIB.seriesOf(g.title);
+      const saga = sagaSlug ? SERIES_LIB.bySlug.get(sagaSlug) : null;
+      const companyLink = (name) => h('a', { class: 'co-link', href: companyHref(name) }, name);
+      const good = (v) => v && v !== 'Desconocida' && v !== 'Unknown';
+
+      // ---- Cabecera
       const crumbs = h('nav', { class: 'crumbs', 'aria-label': 'Ruta' },
         h('a', { href: '#/explorar' }, 'Explorar'), icon('right'),
         p0 ? h('a', { href: `#/explorar?${qs({ platform: p0 })}` }, p0) : null, p0 ? icon('right') : null,
         h('span', { 'aria-current': 'page' }, g.title));
       const by = [];
-      if (g.year) by.push(h('span', null, 'Lanzado en ', h('b', null, String(g.year))));
-      const companyLink = (name) => h('a', { class: 'co-link', href: companyHref(name) }, name);
-      if (g.developer && g.developer !== 'Desconocida') by.push(h('span', null, 'por ', companyLink(g.developer)));
-      if (g.publisher && g.publisher !== g.developer && g.publisher !== 'Desconocida') by.push(h('span', null, 'editado por ', companyLink(g.publisher)));
-      const ratings = (g.ratings || []).length ? g.ratings : hasRating(g) ? [{ src: g.source === 'steam' ? 'Steam' : g.rating_source || 'Crítica', v: g.rating, max: 100, n: g.reviews }] : [];
-      const scores = h('div', { class: 'scores' }, ratings.length ? ratings.map((r) => {
-        const v100 = to100(r);
-        const shown = r.src === 'Steam' ? `${r.v}` : String(r.v).replace('.', ',');
-        const box = h('span', { class: `score score--lg score--${tierOf(v100)}` }, shown);
-        if (r.src === 'Steam') box.append(h('small', null, '%'));
-        const note = r.src === 'Steam' && r.n ? `${fmtNum(r.n)} reseñas de jugadores` : r.max !== 100 ? `Sobre ${r.max}. ${SRC_NOTE[r.src] || ''}` : SRC_NOTE[r.src] || 'Sobre 100';
-        return h('div', { class: 'scorecard' }, box, h('div', null, h('p', { class: 'scorecard__src' }, r.src === 'Crítica' ? 'Nota de la crítica' : r.src), h('p', { class: 'scorecard__note' }, note)));
-      }) : h('p', { class: 'scorecard__note' }, 'Todavía no tenemos notas de este juego.'));
-      const scoreHelp = h('details', { class: 'how' },
-        h('summary', null, icon('info'), '¿De dónde salen estas notas?'),
-        h('div', { class: 'how__body' },
-          h('p', null, h('b', null, 'Nota de la crítica: '), 'media de las reseñas profesionales, revisada a mano para los juegos más conocidos.'),
-          h('p', null, h('b', null, 'Metacritic: '), 'media ponderada de la prensa especializada. Solo se muestra en la versión de consola a la que corresponde.'),
-          h('p', null, h('b', null, 'Steam: '), 'porcentaje de reseñas positivas de jugadores; al lado verás cuántas reseñas hay detrás.'),
-          h('p', null, h('b', null, 'Famitsu: '), 'la revista japonesa de referencia, que puntúa sobre 40.'),
-          h('p', null, h('b', null, 'VGChartz: '), 'nota de la crítica recopilada por VGChartz, sobre 10.'),
-          h('p', null, 'Para ordenar y para el ranking, JETAXX usa la nota principal de cada juego y le da más peso cuantas más reseñas tenga detrás. ', h('a', { href: '#/top' }, 'Ver cómo funciona el ranking'), '.')));
-      const stores = storeLinks(g).map(([name, url], i) => h('a', { class: `btn ${i === 0 ? 'btn--primary' : ''}`, href: url, target: '_blank', rel: 'noopener' }, i === 0 ? `Comprar en ${name}` : name, icon('out')));
+      if (g.year) by.push(h('span', null, h('b', null, String(g.year))));
+      if (good(g.developer)) by.push(h('span', null, companyLink(g.developer)));
+      if (good(g.publisher) && g.publisher !== g.developer) by.push(h('span', null, companyLink(g.publisher)));
+      if (g.genres[0] && g.genres[0] !== 'Varios') by.push(h('span', null, g.genres.filter((x) => x !== 'Varios').slice(0, 2).map(genreLabel).join(', ')));
+      const ratings = (g.ratings || []).length ? g.ratings : hasRating(g) ? [{ src: g.rating_source || (g.source === 'steam' ? 'Steam' : 'Crítica'), v: g.rating, max: 100, n: g.reviews }] : [];
+      const mainSrc = g.rating_source || (g.source === 'steam' ? 'Steam' : 'Crítica');
+      const headScore = hasRating(g)
+        ? h('a', { class: 'gp__score', href: '#notas', onclick: (e) => { e.preventDefault(); jump('notas'); } },
+          scoreEl(g, 'score--lg'),
+          h('span', null, h('b', null, SRC_LABEL[mainSrc] || mainSrc), h('small', null, ratings.length > 1 ? `y ${ratings.length - 1} ${ratings.length === 2 ? 'valoración más' : 'valoraciones más'}` : 'Ver detalle')))
+        : h('span', { class: 'gp__score gp__score--none' }, h('span', { class: 'score score--none score--lg' }, '–'), h('span', null, h('b', null, 'Sin nota'), h('small', null, 'Aún no hay reseñas')));
+      const listBtns = h('div', { class: 'mylist' }, Object.entries(LISTS).map(([name, info]) => h('button', {
+        class: `mylist__btn mylist__btn--${name}`, type: 'button', 'data-list': name, 'data-id': String(g.id), 'aria-pressed': String(inList(name, g.id)),
+        'data-on': name === 'want' ? 'En Quiero jugar' : name === 'played' ? 'Jugado' : 'Favorito', 'data-off': info.label,
+        onclick: () => toggleList(name, g)
+      }, icon(info.icon), h('span', { class: 'lbl' }, inList(name, g.id) ? (name === 'want' ? 'En Quiero jugar' : name === 'played' ? 'Jugado' : 'Favorito') : info.label))),
+      h('button', { class: 'mylist__btn mylist__btn--share', type: 'button', onclick: () => shareGame(g) }, icon('share'), h('span', null, 'Compartir')));
+      const head = h('div', { class: 'gp__head' },
+        cover(g, 'poster', 'gp__cover'),
+        h('div', { class: 'gp__intro' },
+          crumbs,
+          h('h1', { class: `gp__title display${g.title.length > 34 ? ' is-long' : ''}` }, g.title),
+          h('p', { class: 'gp__by' }, by),
+          h('div', { class: 'gp__plats' }, plats.map((p) => h('a', { class: 'tag tag--glass', href: `#/explorar?${qs({ platform: p })}` }, p)),
+            saga ? h('a', { class: 'tag tag--saga', href: `#/saga/${saga.slug}` }, `Saga ${saga.name}`) : null),
+          h('div', { class: 'gp__actions' }, headScore, listBtns)));
 
+      // ---- Pestañas de la ficha (se quedan arriba al bajar)
+      const sections = [['resumen', 'Resumen'], ['imagenes', 'Imágenes'], ['notas', 'Notas'], ['ficha', 'Ficha'], ['parecidos', 'Parecidos']];
+      const tabs = h('nav', { class: 'gp__tabs', 'aria-label': 'Secciones de la ficha' }, h('div', { class: 'wrap gp__tabs-inner' },
+        sections.map(([k, t]) => h('a', { href: `#${k}`, 'data-sec': k, onclick: (e) => { e.preventDefault(); jump(k); } }, t)),
+        h('span', { class: 'gp__tabs-title' }, g.title)));
+      function jump(k) {
+        const el = node.querySelector(`[data-anchor="${k}"]`);
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 128, behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+
+      // ---- Columna principal
+      const about = h('section', { class: 'gp__section', 'data-anchor': 'resumen' }, h('h2', { class: 'display' }, 'Acerca del juego'), h('p', { class: 'gp__desc' }, g.description || 'Sin descripción.'));
+      if (g.summary_en) about.append(h('details', { class: 'gp__en' }, h('summary', null, icon('right'), 'Leer la sinopsis original en inglés'), h('p', { lang: 'en' }, g.summary_en)));
+      const media = h('section', { class: 'gp__media', 'data-anchor': 'imagenes', hidden: true });
+      const bars = h('div', { class: 'rbars' }, ratings.length ? ratings.map((r) => {
+        const v100 = to100(r);
+        return h('div', { class: `rbar rbar--${tierOf(v100)}` },
+          h('div', { class: 'rbar__head' }, h('b', null, SRC_LABEL[r.src] || r.src), h('span', { class: 'rbar__val' }, shownValue(r), r.src === 'Steam' ? h('small', null, '%') : r.max !== 100 ? h('small', null, ` / ${r.max}`) : null)),
+          h('div', { class: 'rbar__track' }, h('span', { style: { width: `${Math.max(3, Math.min(100, v100))}%` } })),
+          h('p', { class: 'rbar__note' }, ratingNote(r)));
+      }) : h('p', { class: 'rbar__note' }, 'Todavía no tenemos notas de este juego: no hay reseñas de la crítica ni de jugadores en nuestras fuentes.'));
+      const notes = h('section', { class: 'gp__section', 'data-anchor': 'notas' },
+        h('h2', { class: 'display' }, 'Valoraciones'),
+        hasRating(g) ? h('div', { class: 'rsum' }, scoreEl(g, 'score--xl'), h('div', null, h('b', null, `${scoreWord(g.rating)}`), h('p', null, `Nota principal según ${SRC_LABEL[mainSrc] || mainSrc}. Las barras muestran cada fuente pasada a 100.`))) : null,
+        bars,
+        h('details', { class: 'how' },
+          h('summary', null, icon('info'), '¿De dónde salen estas notas?'),
+          h('div', { class: 'how__body' },
+            h('p', null, h('b', null, 'Metacritic: '), 'media de la prensa especializada para la versión indicada, con el número de críticas detrás.'),
+            h('p', null, h('b', null, 'Steam: '), 'porcentaje de reseñas positivas de jugadores.'),
+            h('p', null, h('b', null, 'Usuarios de Metacritic: '), 'nota media de los jugadores, sobre 10.'),
+            h('p', null, h('b', null, 'Famitsu: '), 'la revista japonesa de referencia, sobre 40.'),
+            h('p', null, h('b', null, 'VGChartz: '), 'nota de la crítica recopilada por VGChartz, sobre 10.'),
+            h('p', null, h('b', null, 'Backloggd: '), 'nota media de los jugadores que registraron el juego, sobre 5.'),
+            h('p', null, 'La nota principal es la de la crítica cuando existe; si no, la de los jugadores. ', h('a', { href: '#/top' }, 'Ver cómo funciona el ranking'), '.'))));
+
+      // ---- Columna lateral: compra y ficha técnica
+      const priceBox = h('div', { class: 'price', hidden: true });
+      const stores = storeLinks(g);
+      const buy = h('section', { class: 'buycard', 'data-anchor': 'comprar' },
+        h('h2', null, 'Dónde comprarlo'), priceBox,
+        stores.length ? h('a', { class: 'btn btn--primary buycard__main', href: stores[0][1], target: '_blank', rel: 'noopener' }, `Comprar en ${stores[0][0]}`, icon('out')) : null,
+        h('div', { class: 'buycard__list' }, stores.slice(1).map(([name, url]) => h('a', { href: url, target: '_blank', rel: 'noopener' }, h('span', null, name), icon('out')))));
+      const rel = g.releases || {};
       const facts = [
         ['Lanzamiento', g.year ? String(g.year) : 'Sin fecha'],
-        ['Género', g.genres.map(genreLabel).join(', ') || 'Sin datos'],
-        ['Plataformas', h('span', null, g.platforms.map((p, i) => [i ? ', ' : '', h('a', { href: `#/explorar?${qs({ platform: p })}` }, p)]))],
-        ['Desarrollo', g.developer && g.developer !== 'Desconocida' ? h('a', { href: companyHref(g.developer) }, g.developer) : 'Sin datos'],
-        ['Edición', g.publisher && g.publisher !== 'Desconocida' ? h('a', { href: companyHref(g.publisher) }, g.publisher) : 'Sin datos']
+        ['Género', g.genres.filter((x) => x !== 'Varios').length ? h('span', null, g.genres.filter((x) => x !== 'Varios').map((x, i) => [i ? ', ' : '', h('a', { href: `#/explorar?${qs({ genre: x, sort: '-rating' })}` }, genreLabel(x))])) : 'Sin datos'],
+        ['Plataformas', h('span', { class: 'facts__plats' }, plats.map((p) => h('a', { href: `#/explorar?${qs({ platform: p })}` }, p, rel[p] && Object.keys(rel).length > 1 ? h('small', null, ` ${rel[p]}`) : null)))],
+        ['Desarrollo', good(g.developer) ? h('a', { href: companyHref(g.developer) }, g.developer) : 'Sin datos'],
+        ['Edición', good(g.publisher) ? h('a', { href: companyHref(g.publisher) }, g.publisher) : 'Sin datos']
       ];
+      if (saga) facts.push(['Saga', h('a', { href: `#/saga/${saga.slug}` }, saga.name)]);
       if (g.sales) facts.push(['Ventas', `${String(g.sales).replace('.', ',')} millones de copias`]);
       if (g.sales_jp) facts.push(['Ventas en Japón', `${String(g.sales_jp).replace('.', ',')} millones`]);
       if (g.players) facts.push(['Jugadores', g.players === 1 ? 'Un jugador' : `Hasta ${g.players}`]);
+      const factList = h('section', { class: 'gp__facts', 'data-anchor': 'ficha' }, h('h2', null, 'Ficha técnica'), h('dl', { class: 'facts' }, facts.map(([t, v]) => h('div', null, h('dt', null, t), h('dd', null, v)))));
 
-      const posterBox = cover(g, 'poster', 'gp__cover');
-      const sagaSlug = SERIES_LIB.seriesOf(g.title);
-      const saga = sagaSlug ? SERIES_LIB.bySlug.get(sagaSlug) : null;
-      const priceBox = h('div', { class: 'price', hidden: true });
-      const media = h('section', { class: 'gp__media', hidden: true });
-      const main = h('div', { class: 'gp__main' },
-        posterBox,
-        h('div', null,
-          crumbs,
-          h('h1', { class: 'gp__title display' }, g.title),
-          h('p', { class: 'gp__by' }, by),
-          h('div', { class: 'gp__plats' }, g.platforms.map((p) => h('a', { class: 'tag tag--glass', href: `#/explorar?${qs({ platform: p })}` }, p)),
-            saga ? h('a', { class: 'tag tag--saga', href: `#/saga/${saga.slug}` }, `Saga ${saga.name}`) : null),
-          h('div', { class: 'mylist' }, Object.entries(LISTS).map(([name, info]) => h('button', {
-            class: `mylist__btn mylist__btn--${name}`, type: 'button', 'data-list': name, 'data-id': String(g.id), 'aria-pressed': String(inList(name, g.id)),
-            'data-on': name === 'want' ? 'En Quiero jugar' : name === 'played' ? 'Jugado' : 'Favorito', 'data-off': info.label,
-            onclick: () => toggleList(name, g)
-          }, icon(info.icon), h('span', { class: 'lbl' }, inList(name, g.id) ? (name === 'want' ? 'En Quiero jugar' : name === 'played' ? 'Jugado' : 'Favorito') : info.label)))),
-          scores, scoreHelp,
-          h('div', { class: 'buy', id: 'comprar' }, h('h2', null, 'Dónde comprarlo'), priceBox, h('div', { class: 'stores' }, stores))));
-      const about = h('section', { class: 'gp__section' }, h('h2', { class: 'display' }, 'Acerca del juego'), h('p', { class: 'gp__desc' }, g.description || 'Sin descripción.'));
-      if (g.summary_en) {
-        about.append(h('details', { class: 'gp__en' }, h('summary', null, icon('right'), 'Leer la sinopsis original en inglés'), h('p', { lang: 'en' }, g.summary_en)));
-      }
-      const factList = h('dl', { class: 'facts' }, facts.map(([t, v]) => h('div', null, h('dt', null, t), h('dd', null, v))));
-      const g0 = g.genres[0];
-      const similarPath = `/api/games?${qs({ genre: g0, platform: p0, sort: '-rating', limit: 16 })}`;
-      node.querySelector('.gp__top').replaceChildren(main, media,
-        h('div', { class: 'gp__body' }, about, h('section', { class: 'gp__section' }, h('h2', { class: 'display' }, 'Ficha'), factList)),
+      const g0 = g.genres.find((x) => x !== 'Varios') || g.genres[0];
+      const similar = h('div', { 'data-anchor': 'parecidos' },
         saga ? shelf({ title: `Más de ${saga.name}`, sub: 'Los mejor valorados de la saga.', more: `#/saga/${saga.slug}`, path: `/api/games?${qs({ series: saga.slug, sort: '-rating', limit: 16 })}`, filter: (x) => x.id !== g.id && norm(x.title) !== norm(g.title) }) : null,
-        g0 ? shelf({ title: 'Si te gusta este, prueba', sub: `Más juegos de ${GENRE_ES[g0] || g0} para ${p0}, de mejor a peor nota.`, more: `#/explorar?${qs({ genre: g0, platform: p0, sort: '-rating' })}`, path: similarPath, filter: (x) => x.id !== g.id }) : null);
-      node.querySelector('.gp__top').style.paddingBottom = '72px';
+        g0 ? shelf({ title: 'Si te gusta este, prueba', sub: `Más juegos de ${GENRE_ES[g0] || g0} para ${p0}, de mejor a peor nota.`, more: `#/explorar?${qs({ genre: g0, platform: p0, sort: '-rating' })}`, path: `/api/games?${qs({ genre: g0, platform: p0, sort: '-rating', limit: 16 })}`, filter: (x) => x.id !== g.id }) : null);
+
+      node.querySelector('.gp__top').replaceChildren(head);
+      node.append(tabs,
+        h('div', { class: 'wrap gp__layout' },
+          h('div', { class: 'gp__col' }, about, media, notes),
+          h('aside', { class: 'gp__aside' }, buy, factList)),
+        h('div', { class: 'wrap gp__more' }, similar));
       loadMedia(g, media, priceBox);
+
+      // Pestaña activa según la sección visible
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            const k = e.target.dataset.anchor;
+            tabs.querySelectorAll('a').forEach((a) => a.classList.toggle('is-on', a.dataset.sec === k));
+          }
+        }, { rootMargin: '-140px 0px -55% 0px' });
+        node.querySelectorAll('[data-anchor]').forEach((s) => { if (s.dataset.anchor !== 'comprar') io.observe(s); });
+      }
+      const onScrollTabs = () => tabs.classList.toggle('is-stuck', tabs.getBoundingClientRect().top <= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) + 1);
+      window.addEventListener('scroll', onScrollTabs, { passive: true });
+      out.cleanup = () => window.removeEventListener('scroll', onScrollTabs);
     }).catch((err) => {
       node.querySelector('.gp__top').replaceChildren(notice('No encontramos este juego', String(err.message), h('a', { class: 'btn btn--sm', href: '#/explorar' }, 'Ir al catálogo')));
       node.querySelector('.gp__top').style.paddingBottom = '72px';
     });
     return out;
+  }
+  const scoreWord = (v) => (v >= 90 ? 'Obra maestra' : v >= 80 ? 'Muy bueno' : v >= 70 ? 'Bueno' : v >= 50 ? 'Regular' : 'Flojo');
+  async function shareGame(g) {
+    const url = location.href;
+    try {
+      if (navigator.share) { await navigator.share({ title: `${g.title} · JETAXX`, url }); return; }
+      await navigator.clipboard.writeText(url);
+      toast('Enlace copiado');
+    } catch (e) { /* cancelado */ }
   }
 
   const companyHref = (name) => `#/empresa/${encodeURIComponent(name)}`;

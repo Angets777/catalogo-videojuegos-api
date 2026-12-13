@@ -63,12 +63,20 @@ if (global.gc) global.gc();
 // no debe quedar por encima de un 97 % con 100 000. Los 50 juegos escritos a mano
 // (nota de la crítica) cuentan como muy confiables; Metacritic y Famitsu, bastante;
 // una sola nota de VGChartz, poco.
-const TRUST = { Metacritic: 3000, Famitsu: 2000, VGChartz: 30 };
-const trustOf = (g) => (g.reviews !== undefined ? g.reviews : g.rating_source ? TRUST[g.rating_source] || 30 : 5000);
+// Cuánta evidencia hay detrás de la nota principal (en "reseñas equivalentes")
+const TRUST = { Metacritic: 3000, Famitsu: 2000, VGChartz: 30, Usuarios: 200, Backloggd: 100 };
+const trustOf = (g) => {
+  const src = g.rating_source || (g.source === 'steam' ? 'Steam' : null);
+  if (src === 'Steam') return g.reviews || 0;
+  return src ? TRUST[src] || 30 : 5000;
+};
 const score = (g) => {
   if (g.rating === null || g.rating === undefined) return -1;   // juegos de consola sin valoración
   const n = trustOf(g);
-  return (g.rating * n + 75 * 200) / (n + 200);
+  // Las notas de jugadores en Steam suelen ser más altas que las de la crítica: se ajustan antes de comparar
+  const src = g.rating_source || (g.source === 'steam' ? 'Steam' : null);
+  const v = src === 'Steam' ? g.rating * 0.85 + 10 : g.rating;
+  return (v * n + 75 * 200) / (n + 200);
 };
 
 const app = express();
@@ -336,7 +344,7 @@ function steamMedia(data) {
 app.get('/api/games/:id/media', async (req, res, next) => {
   try {
     const id = parseInteger(req.params.id, 'id', { min: 1 });
-    const game = byId.get(id);
+    const game = findGame(id);
     if (!game) throw new ApiError(404, `No existe un juego con id ${id}.`);
     if (mediaCache.has(id)) return res.json({ data: mediaCache.get(id) });
     let media = { screenshots: [], videos: [], price: null, source: null };
@@ -364,9 +372,16 @@ app.get('/api/games/:id/media', async (req, res, next) => {
   }
 });
 
+// Fichas que se unieron a otra: su id antiguo lleva a la ficha que quedó
+let ALIASES = new Map();
+try {
+  ALIASES = new Map(Object.entries(JSON.parse(require('fs').readFileSync(path.join(__dirname, 'aliases.json'), 'utf8'))).map(([a, b]) => [Number(a), b]));
+} catch (e) { /* sin alias */ }
+const findGame = (id) => byId.get(id) || byId.get(ALIASES.get(id));
+
 app.get('/api/games/:id', (req, res) => {
   const id = parseInteger(req.params.id, 'id', { min: 1 });
-  const game = games.find((g) => g.id === id);
+  const game = findGame(id);
   if (!game) throw new ApiError(404, `No existe un juego con id ${id}.`);
   res.json({ data: withImages(game) });
 });
