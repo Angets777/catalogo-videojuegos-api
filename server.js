@@ -341,6 +341,56 @@ function steamMedia(data) {
   return out;
 }
 
+// Videos de YouTube: se lee la primera respuesta de la búsqueda (sin clave de API)
+const ytCache = new Map();
+async function youtubeVideo(query) {
+  if (ytCache.has(query)) return ytCache.get(query);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  let found = null;
+  let ok = false;
+  try {
+    const res = await fetch(`https://www.youtube.com/results?search_query=${encodeURIComponent(query)}&hl=es`, {
+      signal: controller.signal,
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'Accept-Language': 'es-CO,es;q=0.9,en;q=0.8', Cookie: 'CONSENT=YES+1; SOCS=CAI' }
+    });
+    if (res.ok) {
+      ok = true;
+      found = parseYoutube(await res.text());
+    }
+  } catch (err) { /* sin conexión o sin respuesta: se intenta otra vez más tarde */ } finally {
+    clearTimeout(timer);
+  }
+  if (ok) {
+    if (ytCache.size > 3000) ytCache.delete(ytCache.keys().next().value);
+    ytCache.set(query, found);
+  }
+  return found;
+}
+function parseYoutube(html) {
+  const re = /"videoRenderer":\{"videoId":"([\w-]{11})"/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const chunk = html.slice(m.index, m.index + 4000);
+    if (/"badges":\[\{"metadataBadgeRenderer":\{"style":"BADGE_STYLE_TYPE_LIVE_NOW"/.test(chunk)) continue;
+    const t = chunk.match(/"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/);
+    let title = null;
+    try { title = t ? JSON.parse(`"${t[1]}"`) : null; } catch (e) { title = null; }
+    return { id: m[1], title };
+  }
+  return null;
+}
+// Capturas reales del juego en libretro (Named_Snaps y Named_Titles); si no existen, el navegador las quita
+const snapImages = (boxart) => {
+  const [repo, file] = [boxart.slice(0, boxart.indexOf('/')), boxart.slice(boxart.indexOf('/') + 1)];
+  const enc = encodeURIComponent(file + '.png');
+  return ['Named_Snaps', 'Named_Titles'].map((dir) => {
+    const u = `https://raw.githubusercontent.com/libretro-thumbnails/${repo}/master/${dir}/${enc}`;
+    return { thumb: u, full: u };
+  });
+};
+let aliasesOf = null;
+
 app.get('/api/games/:id/media', async (req, res, next) => {
   try {
     const id = parseInteger(req.params.id, 'id', { min: 1 });
@@ -358,10 +408,21 @@ app.get('/api/games/:id/media', async (req, res, next) => {
       if (!switchMedia) {
         try { switchMedia = JSON.parse(require('fs').readFileSync(path.join(__dirname, 'media-switch.json'), 'utf8')); } catch (e) { switchMedia = {}; }
       }
-      const hashes = switchMedia[id];
+      if (!aliasesOf) {
+        aliasesOf = new Map();
+        for (const [a, b] of ALIASES) { if (!aliasesOf.has(b)) aliasesOf.set(b, []); aliasesOf.get(b).push(a); }
+      }
+      const hashes = [game.id, ...(aliasesOf.get(game.id) || [])].map((k) => switchMedia[k]).find(Boolean);
       if (hashes) media = { ...media, screenshots: hashes.map((h) => ({ thumb: ESHOP(h), full: ESHOP(h) })), source: 'Nintendo eShop' };
     }
+    if (!media.screenshots.length && game.boxart) media = { ...media, screenshots: snapImages(game.boxart), source: 'libretro' };
     media.trailer_search = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${game.title} ${game.platforms[0] || ''} trailer`)}`;
+    // Sin tráiler de la tienda: un gameplay de YouTube
+    if (!media.videos.length) {
+      const yt = await youtubeVideo(`${game.title} ${game.platforms[0] || ''} gameplay`);
+      if (yt) media.videos = [{ youtube: yt.id, title: yt.title, poster: `https://i.ytimg.com/vi/${yt.id}/hqdefault.jpg`, kind: 'gameplay' }];
+      else complete = false;
+    }
     if (complete) {
       if (mediaCache.size > 2000) mediaCache.delete(mediaCache.keys().next().value);
       mediaCache.set(id, media);
@@ -471,3 +532,4 @@ if (require.main === module) {
 }
 
 module.exports = app;
+module.exports.parseYoutube = parseYoutube;

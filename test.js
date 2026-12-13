@@ -356,3 +356,25 @@ test('las capturas de Switch salen de la eShop', async () => {
   assert.equal(media.status, 200);
   assert.ok(Array.isArray(media.body.data.screenshots));
 });
+
+test('sin tráiler de la tienda, la ficha trae un gameplay de YouTube y capturas de libretro', async () => {
+  const realFetch = global.fetch;
+  const html = 'var ytInitialData = {"contents":[{"videoRenderer":{"videoId":"abcDEF12345","thumbnail":{},"title":{"runs":[{"text":"Super Metroid \\u0026 gameplay completo"}]}}}]};';
+  let asked = '';
+  global.fetch = async (url, opts) => {
+    if (String(url).includes('youtube.com/results')) { asked = String(url); return new Response(html, { status: 200 }); }
+    return realFetch(url, opts);
+  };
+  try {
+    const all = require('./games.json');
+    const retro = all.find((g) => g.boxart && !g.steam_appid && /^Super Metroid$/.test(g.title)) || all.find((g) => g.boxart && !g.steam_appid);
+    const { status, body } = await request(`/api/games/${retro.id}/media`);
+    assert.equal(status, 200);
+    assert.match(asked, /gameplay/);
+    assert.equal(body.data.videos[0].youtube, 'abcDEF12345');
+    assert.equal(body.data.videos[0].title, 'Super Metroid & gameplay completo');
+    assert.ok(body.data.screenshots.some((s) => /Named_Snaps/.test(s.full)));
+  } finally {
+    global.fetch = realFetch;
+  }
+});
