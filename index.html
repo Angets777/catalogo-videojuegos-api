@@ -76,7 +76,7 @@ body {
 }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
-button, input, select { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 h1, h2, h3, p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
@@ -164,7 +164,6 @@ kbd {
 .nav__menu { display: none; }
 .nav__links .nav__coll { display: none; }
 .coll-btn { position: relative; }
-.coll-btn .badge { position: absolute; top: -5px; right: -6px; margin: 0; min-width: 19px; height: 19px; font-size: 11px; box-shadow: 0 0 0 2px var(--bg); }
 .coll-btn[aria-current="page"] { border-color: var(--accent); color: var(--accent); }
 
 /* ---------- Vistas ---------- */
@@ -875,6 +874,131 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
 .gp__col > * { min-width: 0; }
 @media (max-width: 1020px) { .gp__layout { grid-template-columns: minmax(0, 1fr); } }
 
+/* ---------- Cuenta ---------- */
+.coll-dot { position: absolute; top: 7px; right: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg); }
+.acct { position: relative; }
+.acct-btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px 0 12px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); color: var(--text); font-weight: 650; font-size: 14.5px;
+  transition: background 0.2s, border-color 0.2s;
+}
+.acct-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.acct-btn svg { width: 18px; height: 18px; }
+.acct-btn.is-in { width: 42px; padding: 0; justify-content: center; border-color: transparent; background: none; }
+.acct__avatar {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 16px; font-stretch: 125%;
+}
+.acct-btn.is-in:hover .acct__avatar { background: var(--accent-2); }
+.acct-menu {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 60; min-width: 230px; padding: 6px;
+  border: 1px solid var(--line-2); border-radius: var(--r); background: var(--panel); box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.75);
+  animation: pop 0.18s var(--ease);
+}
+.acct-menu__who { padding: 10px 12px 12px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.acct-menu__who b { display: block; font-size: 15.5px; }
+.acct-menu__who small { color: var(--text-3); font-size: 13px; word-break: break-all; }
+.acct-menu a, .acct-menu button {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 0; border-radius: var(--r-s);
+  background: none; color: var(--text-2); font-weight: 600; font-size: 14.5px; text-align: left;
+}
+.acct-menu a:hover, .acct-menu button:hover, .acct-menu a:focus-visible, .acct-menu button:focus-visible { background: rgba(255, 255, 255, 0.06); color: var(--text); }
+.acct-menu svg { width: 17px; height: 17px; }
+
+.auth {
+  width: min(420px, calc(100vw - 24px)); margin: auto; padding: 0; border: 1px solid var(--line-2); border-radius: 20px;
+  background: var(--panel); color: var(--text); box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.85);
+}
+.auth[open] { animation: pop 0.22s var(--ease); }
+.auth::backdrop { background: rgba(5, 7, 16, 0.65); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.auth__close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-color: transparent; }
+.auth__body { padding: 34px 30px 28px; }
+.auth__title { font-size: 28px; margin: 0 40px 8px 0; }
+.auth__lead { margin: 0 0 22px; color: var(--text-2); font-size: 15px; }
+.auth__wide { width: 100%; }
+.auth__google { background: #fff; color: #1f1f1f; border-color: #fff; }
+.auth__google:hover { background: #eef0f6; border-color: #eef0f6; }
+.auth__g { display: inline-grid; width: 20px; height: 20px; }
+.auth__g svg { width: 20px; height: 20px; }
+.auth__or { display: flex; align-items: center; gap: 12px; margin: 20px 0 16px; color: var(--text-3); font-size: 13.5px; }
+.auth__or::before, .auth__or::after { content: ""; flex: 1; height: 1px; background: var(--line-2); }
+.auth__form { display: grid; gap: 14px; }
+.field { display: grid; gap: 6px; }
+.field__label { font-size: 13.5px; font-weight: 650; color: var(--text-2); }
+.field__hint { font-size: 13px; color: var(--text-3); }
+.field__input {
+  width: 100%; height: 46px; padding: 0 14px; border-radius: var(--r-s); border: 1px solid var(--line-2);
+  background: var(--bg-2); color: var(--text); font: inherit; font-size: 15.5px; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field__input::placeholder { color: var(--text-3); }
+.field__input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 197, 51, 0.18); }
+textarea.field__input { height: auto; padding: 12px 14px; line-height: 1.5; resize: vertical; min-height: 110px; }
+.auth__err { margin: 0; padding: 10px 12px; border-radius: var(--r-s); background: rgba(255, 95, 95, 0.12); color: #ffb3b3; font-size: 14px; }
+.auth__link { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 650; font-size: 14px; cursor: pointer; justify-self: center; }
+.auth__link:hover { text-decoration: underline; }
+.auth__forgot { justify-self: end; margin-top: -6px; font-weight: 600; color: var(--text-2); }
+.auth__switch { margin: 20px 0 0; text-align: center; color: var(--text-2); font-size: 14px; }
+.btn.is-busy { opacity: 0.65; pointer-events: none; }
+.notice__row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.notice__row .btn { margin-top: 0; }
+
+/* ---------- Reseñas de jugadores ---------- */
+.reviews__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.reviews__head h2 { margin-bottom: 6px; }
+.reviews__sub { margin: 0; color: var(--text-2); font-size: 14.5px; }
+.reviews__avg { display: grid; justify-items: center; min-width: 74px; padding: 8px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line-2); }
+.reviews__avg b { font-size: 28px; font-stretch: 125%; line-height: 1.1; color: var(--c, var(--text)); }
+.reviews__avg small { color: var(--text-3); font-size: 12px; }
+.reviews__avg--good { --c: var(--good); } .reviews__avg--mid { --c: var(--mid); } .reviews__avg--bad { --c: var(--bad); }
+.reviews__cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 20px; border-radius: var(--r); border: 1px dashed var(--line-2); }
+.reviews__cta p { margin: 0; color: var(--text-2); }
+.reviews__cta b { color: var(--text); }
+.reviews__list { display: grid; gap: 12px; margin-top: 18px; }
+.reviews__sort { display: flex; align-items: center; gap: 6px; color: var(--text-3); font-size: 14px; }
+.reviews__sort button { padding: 5px 12px; border-radius: 999px; border: 1px solid transparent; background: none; color: var(--text-2); font-weight: 600; font-size: 14px; }
+.reviews__sort button[aria-pressed="true"] { border-color: var(--line-2); color: var(--text); background: rgba(255, 255, 255, 0.05); }
+
+.rform { display: grid; gap: 14px; padding: 20px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line-2); }
+.rform__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.rscale__word { color: var(--text-2); font-size: 14px; font-weight: 600; }
+.rscale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; --c: var(--text-2); }
+.rscale[data-tier="good"] { --c: var(--good); } .rscale[data-tier="mid"] { --c: var(--mid); } .rscale[data-tier="bad"] { --c: var(--bad); }
+.rscale button {
+  height: 44px; border-radius: var(--r-s); border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.03);
+  color: var(--text-2); font-weight: 750; font-size: 15px; font-variant-numeric: tabular-nums; transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.rscale button:hover { border-color: var(--c); color: var(--text); }
+.rscale button.is-fill { background: color-mix(in srgb, var(--c) 22%, transparent); border-color: color-mix(in srgb, var(--c) 55%, transparent); color: var(--text); }
+.rscale button[aria-checked="true"] { background: var(--c); border-color: var(--c); color: #0a0e1c; }
+.rform__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.rform__count { color: var(--text-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+.rform__foot .auth__err { flex: 1 1 100%; order: -1; }
+
+.rcard { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; padding: 18px 20px; border-radius: var(--r); background: rgba(255, 255, 255, 0.025); border: 1px solid var(--line); }
+.rcard--me { border-color: rgba(255, 197, 51, 0.35); }
+.rcard__score { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--c); color: #0a0e1c; font-weight: 800; font-size: 20px; font-stretch: 125%; }
+.rcard__score--good { --c: var(--good); } .rcard__score--mid { --c: var(--mid); } .rcard__score--bad { --c: var(--bad); }
+.rcard__meta { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rcard__meta time { color: var(--text-3); font-size: 13px; }
+.rcard__you { padding: 1px 8px; border-radius: 999px; background: rgba(255, 197, 51, 0.15); color: var(--accent); font-size: 12px; font-weight: 700; }
+.rcard__text { margin: 6px 0 10px; color: var(--text-2); white-space: pre-line; overflow-wrap: anywhere; }
+.rcard__text--none { color: var(--text-3); font-style: italic; }
+.rcard__useful { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 10px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--text-2); font-size: 13.5px; font-weight: 600; }
+.rcard__votes { margin: 0; color: var(--text-3); font-size: 13.5px; }
+.rcard__useful svg { width: 15px; height: 15px; }
+.rcard__useful:hover:not(:disabled) { color: var(--text); border-color: rgba(200, 210, 255, 0.34); }
+.rcard__useful[aria-pressed="true"] { color: var(--accent); border-color: rgba(255, 197, 51, 0.5); background: rgba(255, 197, 51, 0.08); }
+.rcard__useful:disabled { opacity: 0.5; cursor: default; }
+
+@media (max-width: 720px) {
+  .acct__label { display: none; }
+  .acct-btn { width: 42px; padding: 0; justify-content: center; }
+  .auth__body { padding: 28px 20px 22px; }
+  .rscale { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .rcard { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .rcard__score { width: 40px; height: 40px; font-size: 18px; }
+}
+
 </style>
 </head>
 <body class="on-home">
@@ -895,7 +1019,7 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
       <a href="#/consolas" data-nav="consolas">Consolas</a>
       <a href="#/sagas" data-nav="sagas">Sagas</a>
       <a href="#/top" data-nav="top">Los 100 mejores</a>
-      <a href="#/coleccion" data-nav="coleccion" class="nav__coll">Mi colección <span class="badge coll-count" hidden>0</span></a>
+      <a href="#/coleccion" data-nav="coleccion" class="nav__coll">Mis juegos</a>
     </nav>
     <div class="nav__tools">
       <button class="searchbox" id="open-search" type="button" aria-label="Buscar juegos (atajo: tecla /)">
@@ -903,13 +1027,17 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
         <span>Busca un juego, saga o siglas</span>
         <kbd>/</kbd>
       </button>
-      <a class="icon-btn coll-btn" href="#/coleccion" data-nav="coleccion" title="Mi colección" aria-label="Mi colección">
+      <a class="icon-btn coll-btn" href="#/coleccion" data-nav="coleccion" title="Mis juegos" aria-label="Mis juegos">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3.5h12a.5.5 0 0 1 .5.5v16.2a.3.3 0 0 1-.5.2L12 16l-6 4.4a.3.3 0 0 1-.5-.2V4a.5.5 0 0 1 .5-.5z"/></svg>
-        <span class="badge coll-count" hidden>0</span>
+        <span class="coll-dot" hidden></span>
       </a>
       <button class="icon-btn" id="random" type="button" title="Juego al azar" aria-label="Juego al azar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg>
       </button>
+      <div class="acct">
+        <button class="acct-btn" id="acct" type="button" aria-haspopup="true" hidden></button>
+        <div class="acct-menu" id="acct-menu" role="menu" hidden></div>
+      </div>
     </div>
   </div>
 </header>
@@ -931,7 +1059,7 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
         <li><a href="#/explorar?sort=-year">Lo más reciente</a></li>
         <li><a href="#/consolas">Todas las consolas</a></li>
         <li><a href="#/sagas">Sagas</a></li>
-        <li><a href="#/coleccion">Mi colección</a></li>
+        <li><a href="#/coleccion">Mis juegos</a></li>
         <li><a href="#/explorar?sort=-reviews">Lo más popular en Steam</a></li>
       </ul>
     </div>
@@ -965,6 +1093,11 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
 </button>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<dialog id="auth" class="auth" aria-label="Cuenta de JETAXX">
+  <button class="icon-btn auth__close" id="auth-close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+  <div id="auth-body" class="auth__body"></div>
+</dialog>
 
 <dialog id="lightbox" class="lightbox" aria-label="Capturas del juego">
   <img id="lb-img" alt="">
@@ -3595,6 +3728,7 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
   }
 ]</script>
 
+<script>window.JETAXX_FIREBASE = null;</script>
 <script src="search.js"></script>
 <script src="series.js"></script>
 <script>
@@ -3628,6 +3762,9 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
     return node;
   }
   const ICON = {
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.4-3.6 4.4-5.5 8-5.5s6.6 1.9 8 5.5"/></svg>',
+    thumb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v10H4V10zM7 10l4-7a2 2 0 0 1 3 2l-1 4h6a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 20H7"/></svg>',
+    logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l4-4-4-4M14 12H4"/></svg>',
     right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
     left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
     out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
@@ -3977,39 +4114,59 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
     return p.toString();
   };
 
-  // ---------- Mi colección (se guarda en este navegador) ----------
+  // ---------- Mis juegos: con cuenta (Firebase) o, si no hay cuentas configuradas, en este navegador ----------
   const LIST_KEY = 'jetaxx.coleccion.v1';
   const LISTS = {
     want: { label: 'Quiero jugarlo', tab: 'Quiero jugar', icon: 'save', empty: 'Guarda aquí los juegos que te llamen la atención con el botón «Quiero jugarlo» de cada ficha o el marcador de las tarjetas.' },
-    played: { label: 'Lo he jugado', tab: 'Jugados', icon: 'check', empty: 'Marca «Lo he jugado» en la ficha de cada juego que ya terminaste o probaste.' },
+    played: { label: 'Lo he jugado', tab: 'Jugados', icon: 'check', empty: 'Marca «Lo he jugado» en la ficha de cada juego que ya terminaste o probaste. Después podrás escribir tu reseña.' },
     fav: { label: 'Favorito', tab: 'Favoritos', icon: 'heart', empty: 'Pulsa el corazón en la ficha de tus juegos preferidos.' }
   };
-  function loadLists() {
+  const emptyLists = () => ({ want: {}, played: {}, fav: {} });
+  function loadLocalLists() {
     try {
       const v = JSON.parse(localStorage.getItem(LIST_KEY) || 'null');
       if (v && typeof v === 'object') return { want: v.want || {}, played: v.played || {}, fav: v.fav || {} };
     } catch (e) { /* almacenamiento no disponible */ }
-    return { want: {}, played: {}, fav: {} };
+    return emptyLists();
   }
-  let lists = loadLists();
+  // Cuentas: activas solo si la página trae la configuración de Firebase
+  const FB_CONFIG = window.JETAXX_FIREBASE || null;
+  const Cloud = { on: !!FB_CONFIG, api: null, user: null, ready: false, synced: false };
+  let lists = Cloud.on ? emptyLists() : loadLocalLists();
   const snap = (g) => ({
     id: g.id, title: g.title, year: g.year, platforms: g.platforms, genres: g.genres, image: [].concat(g.image || []).slice(0, 6),
     steam_appid: g.steam_appid, rating: g.rating, source: g.source, rating_source: g.rating_source, at: Date.now()
   });
   const inList = (name, id) => !!lists[name][id];
   const collectionSize = () => new Set(Object.keys(LISTS).flatMap((k) => Object.keys(lists[k]))).size;
+  const signedIn = () => !!(Cloud.user && Cloud.user.nick);
   function saveLists() {
-    try { localStorage.setItem(LIST_KEY, JSON.stringify(lists)); } catch (e) { /* modo privado */ }
     refreshListUI();
+    if (!Cloud.on) {
+      try { localStorage.setItem(LIST_KEY, JSON.stringify(lists)); } catch (e) { /* modo privado */ }
+      return Promise.resolve();
+    }
+    return Cloud.api.saveLists(lists);
   }
   function toggleList(name, g) {
+    if (Cloud.on && !signedIn()) {
+      requireAccount('Para guardar juegos en tus listas necesitas una cuenta. Es gratis.', () => { if (!inList(name, g.id)) toggleList(name, g); });
+      return;
+    }
+    const before = JSON.parse(JSON.stringify(lists));
     if (inList(name, g.id)) delete lists[name][g.id];
     else {
       lists[name][g.id] = snap(g);
       if (name === 'played') delete lists.want[g.id]; // si ya lo jugaste, sale de pendientes
     }
-    saveLists();
-    toast(inList(name, g.id) ? `«${g.title}» guardado en ${LISTS[name].tab}` : `«${g.title}» quitado de ${LISTS[name].tab}`);
+    const on = inList(name, g.id);
+    saveLists().then(() => {
+      toast(on ? `«${g.title}» guardado en ${LISTS[name].tab}` : `«${g.title}» quitado de ${LISTS[name].tab}`);
+    }).catch((err) => {
+      lists = before;
+      refreshListUI();
+      toast(`No se pudo guardar: ${Cloud.api ? Cloud.api.errorText(err) : 'sin conexión'}`);
+    });
   }
   function refreshListUI() {
     document.querySelectorAll('[data-list]').forEach((b) => {
@@ -4019,10 +4176,224 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
       if (t && b.dataset.on) t.textContent = on ? b.dataset.on : b.dataset.off;
     });
     if (current && current.onShow && current.node.isConnected) current.onShow();
-    const n = collectionSize();
-    document.querySelectorAll('.coll-count').forEach((b) => { b.textContent = String(n); b.hidden = !n; });
+    // Sin número: solo un punto discreto cuando hay juegos guardados
+    const has = collectionSize() > 0;
+    document.querySelectorAll('.coll-dot').forEach((d) => { d.hidden = !has; });
   }
-  window.addEventListener('storage', (e) => { if (e.key === LIST_KEY) { lists = loadLists(); refreshListUI(); } });
+  window.addEventListener('storage', (e) => { if (!Cloud.on && e.key === LIST_KEY) { lists = loadLocalLists(); refreshListUI(); } });
+
+  // Carga del módulo de cuentas (Firebase) después de pintar la página
+  let cloudWaiters = [];
+  const whenCloud = () => (Cloud.ready ? Promise.resolve() : new Promise((ok) => cloudWaiters.push(ok)));
+  function startCloud() {
+    if (!Cloud.on) return;
+    document.documentElement.classList.add('has-accounts');
+    window.addEventListener('jetaxx-cloud', () => {
+      Cloud.api = window.JetaxxCloud;
+      Cloud.api.init(FB_CONFIG);
+      Cloud.api.onUser(onUserChange);
+    }, { once: true });
+    const sc = document.createElement('script');
+    sc.src = 'vendor/cloud.js';
+    sc.async = true;
+    sc.onerror = () => { Cloud.ready = true; cloudWaiters.forEach((f) => f()); cloudWaiters = []; refreshAccountUI(); };
+    document.head.append(sc);
+  }
+  async function onUserChange(u) {
+    Cloud.user = u;
+    Cloud.synced = false;
+    if (u && u.nick) await syncLists();
+    else lists = emptyLists();
+    if (!Cloud.ready) { Cloud.ready = true; cloudWaiters.forEach((f) => f()); cloudWaiters = []; }
+    refreshAccountUI();
+    refreshListUI();
+    if (u && !u.nick) openAuth({ step: 'nick' });
+  }
+  // Lee las listas de la cuenta; la primera vez suma las que había guardadas en este navegador sin cuenta
+  async function syncLists() {
+    try {
+      const { lists: remote } = await Cloud.api.loadLists();
+      const local = loadLocalLists();
+      const hasLocal = Object.values(local).some((l) => Object.keys(l).length);
+      lists = remote;
+      if (hasLocal) {
+        for (const k of Object.keys(LISTS)) for (const [id, v] of Object.entries(local[k])) if (!lists[k][id]) lists[k][id] = v;
+        for (const id of Object.keys(lists.played)) delete lists.want[id];
+        await Cloud.api.saveLists(lists);
+        try { localStorage.removeItem(LIST_KEY); } catch (e) { /* nada */ }
+        const n = new Set(Object.values(local).flatMap((l) => Object.keys(l))).size;
+        toast(`Pasamos ${n} ${n === 1 ? 'juego guardado' : 'juegos guardados'} en este navegador a tu cuenta`);
+      }
+      Cloud.synced = true;
+    } catch (e) {
+      toast('No pudimos cargar tus listas. Revisa tu conexión.');
+    }
+  }
+  // Otro dispositivo pudo cambiar las listas: se vuelven a leer al volver a la pestaña
+  let lastSync = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || !signedIn() || Date.now() - lastSync < 30000) return;
+    lastSync = Date.now();
+    syncLists().then(refreshListUI);
+  });
+
+  // ---------- Ventana para entrar o crear cuenta ----------
+  let pendingAction = null;
+  function requireAccount(reason, action) {
+    pendingAction = action || null;
+    openAuth({ reason });
+  }
+  const GOOGLE_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  function openAuth({ step = 'start', reason = '', mode = 'signin' } = {}) {
+    const dlg = $('#auth');
+    const body = $('#auth-body');
+    const close = () => dlg.close();
+    const errBox = h('p', { class: 'auth__err', role: 'alert', hidden: true });
+    const showErr = (err) => { errBox.textContent = typeof err === 'string' ? err : Cloud.api ? Cloud.api.errorText(err) : 'Algo salió mal.'; errBox.hidden = false; };
+    const busy = (btn, on) => { btn.disabled = on; btn.classList.toggle('is-busy', on); };
+    const done = () => {
+      close();
+      const act = pendingAction;
+      pendingAction = null;
+      if (act) act();
+    };
+
+    if (step === 'nick') {
+      const input = h('input', { class: 'field__input', id: 'auth-nick', type: 'text', autocomplete: 'nickname', maxLength: 20, required: true, spellcheck: false,
+        placeholder: 'ejemplo: samus_93', value: (Cloud.user && (Cloud.user.name || Cloud.user.email || '').split(/[@\s]/)[0].replace(/[^A-Za-z0-9_]/g, '').slice(0, 20)) || '' });
+      const btn = h('button', { class: 'btn btn--primary auth__wide', type: 'submit' }, 'Guardar apodo');
+      const form = h('form', { class: 'auth__form', novalidate: true, onsubmit: async (e) => {
+        e.preventDefault();
+        errBox.hidden = true;
+        busy(btn, true);
+        try {
+          await Cloud.api.claimNick(input.value);
+          await onUserChange(Cloud.api.user());
+          toast(`¡Listo, ${Cloud.user.nick}! Ya puedes guardar juegos y escribir reseñas.`);
+          done();
+        } catch (err) { showErr(err); } finally { busy(btn, false); }
+      } },
+      h('label', { class: 'field' }, h('span', { class: 'field__label' }, 'Apodo'), input,
+        h('span', { class: 'field__hint' }, 'De 3 a 20 letras, números o guion bajo. Es lo único que verán los demás en tus reseñas.')),
+      errBox, btn,
+      h('button', { class: 'auth__link', type: 'button', onclick: async () => { await Cloud.api.signOut(); close(); } }, 'Ahora no, cerrar sesión'));
+      body.replaceChildren(
+        h('h2', { class: 'auth__title display' }, 'Elige tu apodo'),
+        h('p', { class: 'auth__lead' }, 'Así aparecerás en las reseñas. Tu correo y tu nombre real no se muestran.'),
+        form);
+      if (!dlg.open) dlg.showModal();
+      input.focus();
+      input.select();
+      return;
+    }
+
+    if (step === 'reset') {
+      const email = h('input', { class: 'field__input', type: 'email', autocomplete: 'email', required: true, placeholder: 'tu@correo.com' });
+      const btn = h('button', { class: 'btn btn--primary auth__wide', type: 'submit' }, 'Enviar enlace');
+      body.replaceChildren(
+        h('h2', { class: 'auth__title display' }, 'Recupera tu contraseña'),
+        h('p', { class: 'auth__lead' }, 'Te enviaremos un correo con un enlace para crear una contraseña nueva.'),
+        h('form', { class: 'auth__form', novalidate: true, onsubmit: async (e) => {
+          e.preventDefault();
+          errBox.hidden = true;
+          busy(btn, true);
+          try {
+            await Cloud.api.resetPassword(email.value);
+            body.replaceChildren(h('h2', { class: 'auth__title display' }, 'Revisa tu correo'),
+              h('p', { class: 'auth__lead' }, `Si hay una cuenta con ${email.value.trim()}, te llegará el enlace en unos minutos. Mira también en la carpeta de spam.`),
+              h('button', { class: 'btn auth__wide', type: 'button', onclick: () => openAuth({ reason }) }, 'Volver a iniciar sesión'));
+          } catch (err) { showErr(err); } finally { busy(btn, false); }
+        } }, h('label', { class: 'field' }, h('span', { class: 'field__label' }, 'Correo'), email), errBox, btn),
+        h('button', { class: 'auth__link', type: 'button', onclick: () => openAuth({ reason }) }, 'Volver'));
+      email.focus();
+      return;
+    }
+
+    const signup = mode === 'signup';
+    const email = h('input', { class: 'field__input', type: 'email', autocomplete: 'email', required: true, placeholder: 'tu@correo.com' });
+    const pass = h('input', { class: 'field__input', type: 'password', autocomplete: signup ? 'new-password' : 'current-password', required: true, minLength: 6, placeholder: signup ? 'Mínimo 6 caracteres' : '' });
+    const submit = h('button', { class: 'btn btn--primary auth__wide', type: 'submit' }, signup ? 'Crear cuenta' : 'Iniciar sesión');
+    const gBtn = h('button', { class: 'btn auth__google auth__wide', type: 'button', onclick: async () => {
+      errBox.hidden = true;
+      busy(gBtn, true);
+      try {
+        await whenCloud();
+        if (!Cloud.api) throw new Error('unavailable');
+        await Cloud.api.signInGoogle();
+        await waitForUser();
+        if (signedIn()) done();
+      } catch (err) { showErr(err); } finally { busy(gBtn, false); }
+    } }, h('span', { class: 'auth__g', html: GOOGLE_G }), 'Continuar con Google');
+    const form = h('form', { class: 'auth__form', novalidate: true, onsubmit: async (e) => {
+      e.preventDefault();
+      errBox.hidden = true;
+      if (!email.value.trim()) return showErr('Escribe tu correo.');
+      if (!pass.value) return showErr('Escribe tu contraseña.');
+      if (signup && pass.value.length < 6) return showErr('La contraseña debe tener al menos 6 caracteres.');
+      busy(submit, true);
+      try {
+        await whenCloud();
+        if (!Cloud.api) throw new Error('unavailable');
+        await (signup ? Cloud.api.signUpEmail(email.value, pass.value) : Cloud.api.signInEmail(email.value, pass.value));
+        await waitForUser();
+        if (signedIn()) done();
+      } catch (err) { showErr(err); } finally { busy(submit, false); }
+    } },
+    h('label', { class: 'field' }, h('span', { class: 'field__label' }, 'Correo'), email),
+    h('label', { class: 'field' }, h('span', { class: 'field__label' }, 'Contraseña'), pass),
+    signup ? null : h('button', { class: 'auth__link auth__forgot', type: 'button', onclick: () => openAuth({ step: 'reset', reason }) }, '¿Olvidaste tu contraseña?'),
+    errBox, submit);
+    body.replaceChildren(
+      h('h2', { class: 'auth__title display' }, signup ? 'Crea tu cuenta' : 'Entra a JETAXX'),
+      h('p', { class: 'auth__lead' }, reason || 'Guarda tus juegos y escribe reseñas de los que ya jugaste.'),
+      gBtn,
+      h('div', { class: 'auth__or' }, h('span', null, signup ? 'o regístrate con tu correo' : 'o con tu correo')),
+      form,
+      h('p', { class: 'auth__switch' }, signup ? '¿Ya tienes cuenta? ' : '¿Primera vez aquí? ',
+        h('button', { class: 'auth__link', type: 'button', onclick: () => openAuth({ reason, mode: signup ? 'signin' : 'signup' }) }, signup ? 'Inicia sesión' : 'Crea una cuenta')));
+    if (!dlg.open) dlg.showModal();
+    gBtn.focus();
+  }
+  // Tras entrar, Firebase avisa del usuario un instante después
+  function waitForUser() {
+    return new Promise((ok) => {
+      if (Cloud.user) return ok();
+      const t0 = Date.now();
+      const tick = () => (Cloud.user || Date.now() - t0 > 8000 ? ok() : setTimeout(tick, 80));
+      tick();
+    });
+  }
+
+  // ---------- Botón de cuenta en la barra superior ----------
+  function refreshAccountUI() {
+    const btn = $('#acct');
+    if (!btn) return;
+    btn.hidden = !Cloud.on;
+    const u = Cloud.user;
+    if (u && u.nick) {
+      btn.classList.add('is-in');
+      btn.setAttribute('aria-label', `Tu cuenta: ${u.nick}`);
+      btn.title = u.nick;
+      btn.replaceChildren(h('span', { class: 'acct__avatar', 'aria-hidden': 'true' }, u.nick.charAt(0).toUpperCase()));
+    } else {
+      btn.classList.remove('is-in');
+      btn.setAttribute('aria-label', 'Entrar o crear cuenta');
+      btn.title = 'Entrar';
+      btn.replaceChildren(h('span', { html: ICON.user, style: { display: 'contents' } }), h('span', { class: 'acct__label' }, 'Entrar'));
+    }
+  }
+  function toggleAccountMenu() {
+    const menu = $('#acct-menu');
+    if (!signedIn()) { requireAccount(''); return; }
+    if (!menu.hidden) { menu.hidden = true; return; }
+    const u = Cloud.user;
+    menu.replaceChildren(
+      h('div', { class: 'acct-menu__who' }, h('b', null, u.nick), h('small', null, u.email || '')),
+      h('a', { href: '#/coleccion', onclick: () => { menu.hidden = true; } }, icon('save'), 'Mis juegos'),
+      h('button', { type: 'button', onclick: async () => { menu.hidden = true; await Cloud.api.signOut(); toast('Cerraste sesión'); if (location.hash.startsWith('#/coleccion')) setHash('#/'); } }, icon('logout'), 'Cerrar sesión'));
+    menu.hidden = false;
+    menu.querySelector('a').focus();
+  }
   let toastTimer = null;
   function toast(text) {
     const t = $('#toast');
@@ -4644,13 +5015,28 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
     return self;
   }
 
-  // ---------- Mi colección ----------
+  // ---------- Mis juegos ----------
   function viewCollection(params) {
-    let tab = LISTS[params.get('lista')] ? params.get('lista') : (Object.keys(LISTS).find((k) => Object.keys(lists[k]).length) || 'want');
+    let tab = LISTS[params.get('lista')] ? params.get('lista') : null;
     const tabs = h('div', { class: 'tabs', role: 'tablist' });
     const body = h('div');
     const summary = h('p', { class: 'page__lead' });
     const render = () => {
+      // Con cuentas activas, la colección es de la cuenta: sin sesión se invita a entrar
+      if (Cloud.on && !signedIn()) {
+        tabs.hidden = true;
+        summary.textContent = 'Tus listas de juegos se guardan en tu cuenta y las ves desde cualquier dispositivo.';
+        body.replaceChildren(!Cloud.ready
+          ? h('div', { class: 'notice' }, h('b', null, 'Cargando tu cuenta…'))
+          : h('div', { class: 'notice notice--auth' }, h('b', null, 'Entra para ver tus juegos'),
+            'Guarda los que quieres jugar, los que ya jugaste y tus favoritos, y escribe reseñas.',
+            h('div', { class: 'notice__row' },
+              h('button', { class: 'btn btn--primary btn--sm', type: 'button', onclick: () => requireAccount('') }, 'Iniciar sesión'),
+              h('button', { class: 'btn btn--sm', type: 'button', onclick: () => openAuth({ mode: 'signup' }) }, 'Crear cuenta'))));
+        return;
+      }
+      tabs.hidden = false;
+      if (!tab) tab = Object.keys(LISTS).find((k) => Object.keys(lists[k]).length) || 'want';
       tabs.replaceChildren(...Object.entries(LISTS).map(([name, info]) => h('button', {
         class: 'tab', type: 'button', role: 'tab', 'aria-selected': String(name === tab),
         onclick: () => { tab = name; setHash(`#/coleccion?lista=${name}`); render(); }
@@ -4658,9 +5044,10 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
       const items = Object.values(lists[tab]).sort((a, b) => (b.at || 0) - (a.at || 0));
       const played = Object.values(lists.played);
       const plats = new Set(played.flatMap((g) => g.platforms || []));
+      const where = Cloud.on ? `Se guarda en tu cuenta${Cloud.user && Cloud.user.nick ? `, ${Cloud.user.nick}` : ''}.` : 'Se guarda en este navegador, sin cuenta.';
       summary.textContent = played.length
-        ? `Has jugado ${fmtNum(played.length)} ${played.length === 1 ? 'juego' : 'juegos'} en ${plats.size} ${plats.size === 1 ? 'plataforma' : 'plataformas'}. Tu colección se guarda en este navegador, sin cuenta.`
-        : 'Tu colección se guarda en este navegador, sin necesidad de cuenta.';
+        ? `Has jugado ${fmtNum(played.length)} ${played.length === 1 ? 'juego' : 'juegos'} en ${plats.size} ${plats.size === 1 ? 'plataforma' : 'plataformas'}. ${where}`
+        : where;
       body.replaceChildren(items.length
         ? h('div', { class: 'grid' }, items.map(card))
         : h('div', { class: 'notice' }, h('b', null, `Todavía no hay juegos en ${LISTS[tab].tab}`), LISTS[tab].empty, h('a', { class: 'btn btn--sm', href: '#/top' }, 'Ver los 100 mejores')));
@@ -4669,11 +5056,12 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
     const onChange = () => render();
     return {
       node: h('div', { class: 'view wrap page' },
-        h('div', { class: 'page__head' }, h('div', null, h('h1', { class: 'page__title display' }, 'Mi colección'), summary)),
+        h('div', { class: 'page__head' }, h('div', null, h('h1', { class: 'page__title display' }, 'Mis juegos'), summary)),
         tabs, body),
-      title: 'Mi colección · JETAXX', onShow: onChange
+      title: 'Mis juegos · JETAXX', onShow: onChange
     };
   }
+
 
   // ---------- Ficha del juego ----------
   // Nombre legible de cada fuente de notas y una línea que la explica
@@ -4750,7 +5138,7 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
           h('div', { class: 'gp__actions' }, headScore, listBtns)));
 
       // ---- Pestañas de la ficha (se quedan arriba al bajar)
-      const sections = [['resumen', 'Resumen'], ['imagenes', 'Imágenes'], ['notas', 'Notas'], ['ficha', 'Ficha'], ['parecidos', 'Parecidos']];
+      const sections = [['resumen', 'Resumen'], ['imagenes', 'Imágenes'], ['notas', 'Notas'], ...(Cloud.on ? [['resenas', 'Reseñas']] : []), ['ficha', 'Ficha'], ['parecidos', 'Parecidos']];
       const tabs = h('nav', { class: 'gp__tabs', 'aria-label': 'Secciones de la ficha' }, h('div', { class: 'wrap gp__tabs-inner' },
         sections.map(([k, t]) => h('a', { href: `#${k}`, 'data-sec': k, onclick: (e) => { e.preventDefault(); jump(k); } }, t)),
         h('span', { class: 'gp__tabs-title' }, g.title)));
@@ -4806,6 +5194,7 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
       if (g.players) facts.push(['Jugadores', g.players === 1 ? 'Un jugador' : `Hasta ${g.players}`]);
       const factList = h('section', { class: 'gp__facts', 'data-anchor': 'ficha' }, h('h2', null, 'Ficha técnica'), h('dl', { class: 'facts' }, facts.map(([t, v]) => h('div', null, h('dt', null, t), h('dd', null, v)))));
 
+      const reviews = reviewsSection(g);
       const g0 = g.genres.find((x) => x !== 'Varios') || g.genres[0];
       const similar = h('div', { 'data-anchor': 'parecidos' },
         saga ? shelf({ title: `Más de ${saga.name}`, sub: 'Los mejor valorados de la saga.', more: `#/saga/${saga.slug}`, path: `/api/games?${qs({ series: saga.slug, sort: '-rating', limit: 16 })}`, filter: (x) => x.id !== g.id && norm(x.title) !== norm(g.title) }) : null,
@@ -4814,10 +5203,11 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
       node.querySelector('.gp__top').replaceChildren(head);
       node.append(tabs,
         h('div', { class: 'wrap gp__layout' },
-          h('div', { class: 'gp__col' }, about, media, notes),
+          h('div', { class: 'gp__col' }, about, media, notes, Cloud.on ? reviews : null),
           h('aside', { class: 'gp__aside' }, buy, factList)),
         h('div', { class: 'wrap gp__more' }, similar));
       loadMedia(g, media, priceBox);
+      out.onShow = () => { if (reviews.refresh) reviews.refresh(); };
 
       // Pestaña activa según la sección visible
       if ('IntersectionObserver' in window) {
@@ -4828,7 +5218,9 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
             tabs.querySelectorAll('a').forEach((a) => a.classList.toggle('is-on', a.dataset.sec === k));
           }
         }, { rootMargin: '-140px 0px -55% 0px' });
-        node.querySelectorAll('[data-anchor]').forEach((s) => { if (s.dataset.anchor !== 'comprar') io.observe(s); });
+        // En pantalla ancha la ficha técnica va al lado: no compite con las secciones de la columna principal
+        const wide = window.matchMedia('(min-width: 1021px)').matches;
+        node.querySelectorAll('[data-anchor]').forEach((s) => { if (s.dataset.anchor !== 'comprar' && !(wide && s.dataset.anchor === 'ficha')) io.observe(s); });
       }
       const onScrollTabs = () => tabs.classList.toggle('is-stuck', tabs.getBoundingClientRect().top <= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) + 1);
       window.addEventListener('scroll', onScrollTabs, { passive: true });
@@ -4839,6 +5231,133 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
     });
     return out;
   }
+  // ---------- Reseñas de jugadores (con cuenta) ----------
+  const fmtDate = (ms) => (ms ? new Date(ms).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Ahora');
+  const reviewTier = (v) => (v >= 8 ? 'good' : v >= 5 ? 'mid' : 'bad');
+  function reviewsSection(g) {
+    const sec = h('section', { class: 'gp__section reviews', 'data-anchor': 'resenas' });
+    if (!Cloud.on) return sec;
+    const head = h('div', { class: 'reviews__head' });
+    const mine = h('div', { class: 'reviews__mine' });
+    const list = h('div', { class: 'reviews__list' });
+    let items = null;
+    let failed = false;
+    let sort = 'helpful';
+    sec.append(head, mine, list);
+
+    const avg = () => (items && items.length ? items.reduce((a, r) => a + r.score, 0) / items.length : 0);
+    function renderHead() {
+      const n = items ? items.length : 0;
+      head.replaceChildren(
+        h('div', null,
+          h('h2', { class: 'display' }, 'Reseñas de jugadores'),
+          h('p', { class: 'reviews__sub' }, !items ? (failed ? 'No pudimos cargar las reseñas.' : 'Cargando reseñas…')
+            : n ? `${n} ${n === 1 ? 'reseña' : 'reseñas'} de la comunidad de JETAXX` : 'Todavía nadie ha reseñado este juego.')),
+        n ? h('div', { class: `reviews__avg reviews__avg--${reviewTier(avg())}` }, h('b', null, avg().toFixed(1).replace('.', ',')), h('small', null, 'de 10')) : null);
+    }
+    function renderMine() {
+      if (!Cloud.ready) { mine.replaceChildren(); return; }
+      if (!signedIn()) {
+        mine.replaceChildren(h('div', { class: 'reviews__cta' },
+          h('p', null, h('b', null, '¿Ya lo jugaste? '), 'Entra para dejar tu nota y contar qué te pareció.'),
+          h('button', { class: 'btn btn--sm', type: 'button', onclick: () => requireAccount('Entra para escribir tu reseña.', () => { renderMine(); jumpTo(sec); }) }, 'Escribir una reseña')));
+        return;
+      }
+      const own = items && items.find((r) => r.uid === Cloud.user.uid);
+      if (!inList('played', g.id) && !own) {
+        mine.replaceChildren(h('div', { class: 'reviews__cta' },
+          h('p', null, h('b', null, 'Solo se reseñan los juegos jugados. '), 'Márcalo como jugado y escribe tu reseña.'),
+          h('button', { class: 'btn btn--sm', type: 'button', onclick: () => toggleList('played', g) }, icon('check'), 'Lo he jugado')));
+        return;
+      }
+      mine.replaceChildren(reviewForm(own));
+    }
+    function reviewForm(own) {
+      let score = own ? own.score : 0;
+      const scale = h('div', { class: 'rscale', role: 'radiogroup', 'aria-label': 'Tu nota del 1 al 10' });
+      const word = h('span', { class: 'rscale__word' });
+      const paint = () => {
+        scale.querySelectorAll('button').forEach((b) => {
+          const v = Number(b.dataset.v);
+          b.setAttribute('aria-checked', String(v === score));
+          b.classList.toggle('is-fill', v <= score);
+        });
+        scale.dataset.tier = score ? reviewTier(score) : '';
+        word.textContent = score ? `${score}: ${scoreWord(score * 10)}` : 'Elige tu nota';
+      };
+      for (let v = 1; v <= 10; v++) {
+        scale.append(h('button', { type: 'button', role: 'radio', 'data-v': String(v), 'aria-label': `${v} de 10`, onclick: () => { score = v; paint(); } }, String(v)));
+      }
+      paint();
+      const text = h('textarea', { class: 'field__input rform__text', rows: 4, maxLength: 2000, placeholder: '¿Qué te gustó y qué no? Evita contar el final.', 'aria-label': 'Tu reseña' });
+      text.value = own ? own.text : '';
+      const count = h('span', { class: 'rform__count' });
+      const upd = () => { count.textContent = `${text.value.length} / 2000`; };
+      text.addEventListener('input', upd);
+      upd();
+      const err = h('p', { class: 'auth__err', role: 'alert', hidden: true });
+      const btn = h('button', { class: 'btn btn--primary btn--sm', type: 'submit' }, own ? 'Guardar cambios' : 'Publicar reseña');
+      return h('form', { class: 'rform', onsubmit: async (e) => {
+        e.preventDefault();
+        err.hidden = true;
+        if (!score) { err.textContent = 'Elige una nota del 1 al 10.'; err.hidden = false; return; }
+        btn.disabled = true;
+        try {
+          await Cloud.api.saveReview(g, score, text.value);
+          toast(own ? 'Reseña actualizada' : '¡Gracias! Tu reseña ya está publicada');
+          await load();
+        } catch (x) {
+          err.textContent = Cloud.api.errorText(x);
+          err.hidden = false;
+        } finally { btn.disabled = false; }
+      } },
+      h('div', { class: 'rform__top' }, h('b', null, own ? 'Tu reseña' : `Tu nota, ${Cloud.user.nick}`), word),
+      scale, text,
+      h('div', { class: 'rform__foot' }, count, err, btn));
+    }
+    function renderList() {
+      if (!items || !items.length) { list.replaceChildren(); return; }
+      const sorted = items.slice().sort(sort === 'helpful'
+        ? (a, b) => b.helpful - a.helpful || b.createdAt - a.createdAt
+        : (a, b) => b.createdAt - a.createdAt);
+      const bar = items.length > 1 ? h('div', { class: 'reviews__sort' }, 'Ordenar por ',
+        ['helpful', 'recent'].map((k) => h('button', { type: 'button', 'aria-pressed': String(sort === k), onclick: () => { sort = k; renderList(); } }, k === 'helpful' ? 'más útiles' : 'más recientes'))) : null;
+      list.replaceChildren(...[bar, ...sorted.map(reviewCard)].filter(Boolean));
+    }
+    function reviewCard(r) {
+      const me = signedIn() && r.uid === Cloud.user.uid;
+      const voted = signedIn() && r.helpfulBy.includes(Cloud.user.uid);
+      const useful = h('button', { class: 'rcard__useful', type: 'button', 'aria-pressed': String(voted), disabled: me,
+        title: me ? 'No puedes votar tu propia reseña' : '',
+        onclick: () => {
+          if (!signedIn()) { requireAccount('Entra para marcar reseñas como útiles.', () => renderList()); return; }
+          const on = !r.helpfulBy.includes(Cloud.user.uid);
+          r.helpfulBy = on ? [...r.helpfulBy, Cloud.user.uid] : r.helpfulBy.filter((x) => x !== Cloud.user.uid);
+          r.helpful += on ? 1 : -1;
+          renderList();
+          Cloud.api.toggleHelpful(r.id, on).catch((x) => { toast(Cloud.api.errorText(x)); load(); });
+        } }, icon('thumb'), r.helpful ? `Útil (${r.helpful})` : 'Me fue útil');
+      return h('article', { class: `rcard${me ? ' rcard--me' : ''}` },
+        h('div', { class: `rcard__score rcard__score--${reviewTier(r.score)}` }, String(r.score)),
+        h('div', { class: 'rcard__body' },
+          h('div', { class: 'rcard__meta' }, h('b', null, r.nick), me ? h('span', { class: 'rcard__you' }, 'Tú') : null,
+            h('time', null, fmtDate(r.createdAt), r.updatedAt - r.createdAt > 60000 ? ' (editada)' : '')),
+          r.text ? h('p', { class: 'rcard__text' }, r.text) : h('p', { class: 'rcard__text rcard__text--none' }, 'Dejó solo su nota.'),
+          me ? (r.helpful ? h('p', { class: 'rcard__votes' }, `A ${r.helpful} ${r.helpful === 1 ? 'persona le' : 'personas les'} fue útil`) : null) : useful));
+    }
+    async function load() {
+      await whenCloud();
+      if (!Cloud.api) { failed = true; items = null; renderHead(); return; }
+      try { items = await Cloud.api.reviews(g.id); failed = false; } catch (e) { failed = true; items = null; }
+      renderAll();
+    }
+    function renderAll() { renderHead(); renderMine(); renderList(); }
+    renderHead();
+    load();
+    sec.refresh = renderAll; // al entrar, salir o marcar como jugado
+    return sec;
+  }
+  const jumpTo = (el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 128, behavior: reduceMotion ? 'auto' : 'smooth' });
   const scoreWord = (v) => (v >= 90 ? 'Obra maestra' : v >= 80 ? 'Muy bueno' : v >= 70 ? 'Bueno' : v >= 50 ? 'Regular' : 'Flojo');
   async function shareGame(g) {
     const url = location.href;
@@ -5156,7 +5675,29 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
     $('#foot-summary').textContent = `${fmtNum(data.total_games)} videojuegos de ${data.platforms} plataformas, con sus notas y dónde comprarlos.`;
   }).catch(() => {});
 
+  // ---------- Cuenta ----------
+  $('#acct').addEventListener('click', (e) => { e.stopPropagation(); toggleAccountMenu(); });
+  document.addEventListener('click', (e) => { const m = $('#acct-menu'); if (!m.hidden && !m.contains(e.target)) m.hidden = true; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#acct-menu').hidden = true; });
+  // El marcador de arriba: sin sesión abre la ventana para entrar y luego lleva a Mis juegos
+  document.querySelectorAll('a[href="#/coleccion"]').forEach((a) => a.addEventListener('click', (e) => {
+    if (!Cloud.on || signedIn()) return;
+    e.preventDefault();
+    nav.classList.remove('is-open');
+    requireAccount('Entra para ver los juegos que guardaste.', () => { location.hash = '#/coleccion'; });
+  }));
+  const authDlg = $('#auth');
+  $('#auth-close').addEventListener('click', () => authDlg.close());
+  authDlg.addEventListener('close', () => { if (!signedIn()) pendingAction = null; });
+  authDlg.addEventListener('click', (e) => {
+    const r = authDlg.getBoundingClientRect();
+    if (e.target === authDlg && e.clientX && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) authDlg.close();
+  });
+  refreshAccountUI();
+  refreshListUI();
+
   route();
+  startCloud();
 })();
 
 </script>

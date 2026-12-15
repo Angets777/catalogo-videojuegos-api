@@ -378,3 +378,18 @@ test('sin tráiler de la tienda, la ficha trae un gameplay de YouTube y capturas
     global.fetch = realFetch;
   }
 });
+
+test('el módulo de cuentas se sirve desde /vendor', async () => {
+  const res = await fetch(`${base}/vendor/cloud.js`);
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /javascript/);
+  const js = await res.text();
+  assert.match(js, /JetaxxCloud/);
+});
+
+test('las reglas de Firestore protegen listas y reseñas', () => {
+  const rules = require('fs').readFileSync(require('path').join(__dirname, 'firestore.rules'), 'utf8');
+  assert.match(rules, /match \/lists\/\{uid\}[\s\S]*?allow read, write: if isMe\(uid\)/);
+  assert.match(rules, /in get\(\/databases\/\$\(db\)\/documents\/lists\/\$\(request\.auth\.uid\)\)\.data\.played/);
+  assert.match(rules, /d\.score >= 1 && d\.score <= 10/);
+});

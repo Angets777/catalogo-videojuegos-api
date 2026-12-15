@@ -178,6 +178,8 @@ app.get('/search.js', (req, res) => {
 
 // Tipografía de la página (Archivo, licencia SIL OFL), servida desde el propio servidor
 app.use('/fonts', express.static(path.join(__dirname, 'fonts'), { maxAge: '30d', immutable: true }));
+// Módulo de cuentas (Firebase empaquetado): se pide después de pintar la página
+app.use('/vendor', express.static(path.join(__dirname, 'vendor'), { maxAge: '1h' }));
 
 app.get('/series.js', (req, res) => {
   res.sendFile(path.join(__dirname, 'series.js'));

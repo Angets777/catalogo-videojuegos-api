@@ -1,0 +1,82 @@
+rules_version = '2';
+// Reglas de Firestore para JETAXX: cada quien solo toca lo suyo.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function profile() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data; }
+
+    // Apodos únicos: el documento se llama como el apodo en minúsculas
+    match /nicks/{nick} {
+      allow read: if true;
+      allow create: if signedIn()
+        && nick.matches('^[a-z0-9_]{3,20}$')
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // Perfil público mínimo: solo el apodo
+    match /users/{uid} {
+      allow read: if true;
+      allow create, update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['nick', 'nickLower', 'createdAt'])
+        && request.resource.data.nick is string
+        && request.resource.data.nick.matches('^[A-Za-z0-9_]{3,20}$')
+        && request.resource.data.nickLower == request.resource.data.nick.lower()
+        && getAfter(/databases/$(db)/documents/nicks/$(request.resource.data.nickLower)).data.uid == uid;
+    }
+
+    // Listas privadas: quiero jugar, jugados y favoritos
+    match /lists/{uid} {
+      allow read, write: if isMe(uid);
+    }
+
+    // Reseñas: nota de 1 a 10 y texto; una por persona y juego; solo de juegos jugados
+    match /reviews/{rid} {
+      allow read: if true;
+
+      function validContent(d) {
+        return d.score is int && d.score >= 1 && d.score <= 10
+          && d.text is string && d.text.size() <= 2000;
+      }
+
+      allow create: if signedIn()
+        && rid == string(request.resource.data.gameId) + '_' + request.auth.uid
+        && request.resource.data.keys().hasOnly(['gameId', 'title', 'uid', 'nick', 'score', 'text', 'helpful', 'helpfulBy', 'createdAt', 'updatedAt'])
+        && request.resource.data.gameId is int
+        && request.resource.data.title is string && request.resource.data.title.size() <= 200
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.nick == profile().nick
+        && validContent(request.resource.data)
+        && request.resource.data.helpful == 0
+        && request.resource.data.helpfulBy.size() == 0
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && string(request.resource.data.gameId) in get(/databases/$(db)/documents/lists/$(request.auth.uid)).data.played;
+
+      // El autor corrige su nota o su texto
+      allow update: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['score', 'text', 'nick', 'updatedAt'])
+        && request.resource.data.nick == profile().nick
+        && request.resource.data.updatedAt == request.time
+        && validContent(request.resource.data);
+
+      // Otra persona marca o desmarca «me fue útil» (solo su propio voto)
+      allow update: if signedIn()
+        && resource.data.uid != request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['helpful', 'helpfulBy'])
+        && request.resource.data.helpfulBy.size() == request.resource.data.helpfulBy.toSet().size()
+        && request.resource.data.helpful == request.resource.data.helpfulBy.size()
+        && (
+          (request.resource.data.helpfulBy.toSet().difference(resource.data.helpfulBy.toSet()) == [request.auth.uid].toSet()
+            && resource.data.helpfulBy.toSet().difference(request.resource.data.helpfulBy.toSet()).size() == 0)
+          || (resource.data.helpfulBy.toSet().difference(request.resource.data.helpfulBy.toSet()) == [request.auth.uid].toSet()
+            && request.resource.data.helpfulBy.toSet().difference(resource.data.helpfulBy.toSet()).size() == 0)
+        );
+
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+  }
+}
