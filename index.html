@@ -4195,7 +4195,7 @@ textarea.field__input { height: auto; padding: 12px 14px; line-height: 1.5; resi
       Cloud.api.onUser(onUserChange);
     }, { once: true });
     const sc = document.createElement('script');
-    sc.src = 'vendor/cloud.js';
+    sc.src = 'vendor/cloud.js?v=6dfac3b40b';
     sc.async = true;
     sc.onerror = () => { Cloud.ready = true; cloudWaiters.forEach((f) => f()); cloudWaiters = []; refreshAccountUI(); };
     document.head.append(sc);
