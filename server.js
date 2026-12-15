@@ -167,12 +167,15 @@ app.use((req, res, next) => {
 // ---------- Rutas ----------
 
 // Frontend: una página estática que consume esta misma API con fetch()
+// no-cache: el navegador pregunta siempre si hay una versión nueva (si no cambió, responde 304 sin reenviarla)
 app.get('/', (req, res) => {
+  res.set('Cache-Control', 'no-cache');
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 // Pruebas del backend en el navegador: llaman a esta API en vivo y muestran el resultado
 app.get('/search.js', (req, res) => {
+  res.set('Cache-Control', 'no-cache');
   res.sendFile(path.join(__dirname, 'search.js'));
 });
 
@@ -182,6 +185,7 @@ app.use('/fonts', express.static(path.join(__dirname, 'fonts'), { maxAge: '30d',
 app.use('/vendor', express.static(path.join(__dirname, 'vendor'), { maxAge: '1h' }));
 
 app.get('/series.js', (req, res) => {
+  res.set('Cache-Control', 'no-cache');
   res.sendFile(path.join(__dirname, 'series.js'));
 });
 

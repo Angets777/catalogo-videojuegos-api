@@ -393,3 +393,8 @@ test('las reglas de Firestore protegen listas y reseñas', () => {
   assert.match(rules, /in get\(\/databases\/\$\(db\)\/documents\/lists\/\$\(request\.auth\.uid\)\)\.data\.played/);
   assert.match(rules, /d\.score >= 1 && d\.score <= 10/);
 });
+
+test('la página no se queda guardada vieja en el navegador', async () => {
+  const res = await fetch(`${base}/`);
+  assert.equal(res.headers.get('cache-control'), 'no-cache');
+});
