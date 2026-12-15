@@ -4133,10 +4133,11 @@ textarea.field__input { height: auto; padding: 12px 14px; line-height: 1.5; resi
   const FB_CONFIG = window.JETAXX_FIREBASE || null;
   const Cloud = { on: !!FB_CONFIG, api: null, user: null, ready: false, synced: false };
   let lists = Cloud.on ? emptyLists() : loadLocalLists();
-  const snap = (g) => ({
+  // Copia mínima del juego para la lista (sin campos vacíos: la base de datos no los acepta)
+  const snap = (g) => JSON.parse(JSON.stringify({
     id: g.id, title: g.title, year: g.year, platforms: g.platforms, genres: g.genres, image: [].concat(g.image || []).slice(0, 6),
     steam_appid: g.steam_appid, rating: g.rating, source: g.source, rating_source: g.rating_source, at: Date.now()
-  });
+  }));
   const inList = (name, id) => !!lists[name][id];
   const collectionSize = () => new Set(Object.keys(LISTS).flatMap((k) => Object.keys(lists[k]))).size;
   const signedIn = () => !!(Cloud.user && Cloud.user.nick);
