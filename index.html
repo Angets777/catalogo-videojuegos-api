@@ -3741,6 +3741,11 @@ textarea.field__input { height: auto; padding: 12px 14px; line-height: 1.5; resi
 
   // ---------- DOM ----------
   // h('a', { class: 'x', href: '#' }, 'texto', otroNodo)
+  // Un null o false pasado por error a append/replaceChildren se escribiría como texto ("null"): se descarta
+  for (const name of ['append', 'replaceChildren']) {
+    const orig = Element.prototype[name];
+    Element.prototype[name] = function (...kids) { return orig.apply(this, kids.filter((k) => k !== null && k !== undefined && k !== false)); };
+  }
   function h(tag, attrs, ...kids) {
     const node = document.createElement(tag);
     if (attrs) {
@@ -5254,7 +5259,7 @@ textarea.field__input { height: auto; padding: 12px 14px; line-height: 1.5; resi
           h('h2', { class: 'display' }, 'Reseñas de jugadores'),
           h('p', { class: 'reviews__sub' }, !items ? (failed ? 'No pudimos cargar las reseñas.' : 'Cargando reseñas…')
             : n ? `${n} ${n === 1 ? 'reseña' : 'reseñas'} de la comunidad de JETAXX` : 'Todavía nadie ha reseñado este juego.')),
-        n ? h('div', { class: `reviews__avg reviews__avg--${reviewTier(avg())}` }, h('b', null, avg().toFixed(1).replace('.', ',')), h('small', null, 'de 10')) : null);
+        ...(n ? [h('div', { class: `reviews__avg reviews__avg--${reviewTier(avg())}` }, h('b', null, avg().toFixed(1).replace('.', ',')), h('small', null, 'de 10'))] : []));
     }
     function renderMine() {
       if (!Cloud.ready) { mine.replaceChildren(); return; }
