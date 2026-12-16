@@ -428,3 +428,15 @@ test('las respuestas van comprimidas con gzip', async () => {
   const res = await fetch(`${base}/api/games?limit=50`, { headers: { 'Accept-Encoding': 'gzip' } });
   assert.equal(res.headers.get('content-encoding'), 'gzip');
 });
+
+test('la búsqueda entiende siglas de consola y números como en el título', async () => {
+  const n64 = await request('/api/games?q=' + encodeURIComponent('mario n64') + '&limit=5');
+  assert.equal(n64.body.data[0].title, 'Super Mario 64');
+  assert.ok(n64.body.data.every((g) => g.platforms.includes('Nintendo 64')));
+  const cod4 = await request('/api/games?q=' + encodeURIComponent('call of duty 4') + '&limit=10');
+  assert.ok(cod4.body.data.every((g) => /\b(4|iv)\b/i.test(g.title)), 'un 4 de PlayStation 4 no cuenta');
+  const gta6 = await request('/api/games?q=' + encodeURIComponent('gta 6') + '&limit=3');
+  assert.equal(gta6.body.data[0].title, 'Grand Theft Auto VI');
+  const ff7 = await request('/api/games?q=' + encodeURIComponent('ff7 ps1') + '&limit=10');
+  assert.ok(ff7.body.data.every((g) => !/viii/i.test(g.title) && g.platforms.includes('PlayStation')));
+});

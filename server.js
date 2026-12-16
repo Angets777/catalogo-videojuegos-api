@@ -317,9 +317,10 @@ app.get('/api/games', (req, res) => {
   // Búsqueda por texto o abreviatura ("gta", "cod", "botw"); sin orden elegido, lo más relevante primero
   if (q) {
     const scored = [];
+    const match = GameSearch.compile(q);
     for (const g of results) {
       const ix = searchIndex.get(g);
-      const r = GameSearch.relevance(ix, q);
+      const r = match(ix);
       if (r) scored.push([r, g, r - ix.popularity]);
     }
     // Si la búsqueda es una sigla conocida (gta, botw), se quitan las casuales

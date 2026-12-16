@@ -38,6 +38,14 @@
     thps: "tony hawk's pro skater", rcr: 'ratchet & clank', jak: 'jak and daxter'
   };
 
+  // Siglas de consolas para búsquedas como "mario n64" o "zelda gc"
+  const PLATS = {
+    n64: 'nintendo 64', nes: 'nes', snes: 'super nintendo', sfc: 'super nintendo', gc: 'gamecube', ngc: 'gamecube', wiiu: 'wii u',
+    gb: 'game boy', gbc: 'game boy color', gba: 'game boy advance', nds: 'nintendo ds', '3ds': 'nintendo 3ds', ns: 'nintendo switch', ns2: 'nintendo switch 2',
+    switch: 'nintendo switch', ps1: 'playstation', psx: 'playstation', ps2: 'playstation 2', ps3: 'playstation 3', ps4: 'playstation 4', ps5: 'playstation 5',
+    psp: 'psp', vita: 'playstation vita', x360: 'xbox 360', xbox360: 'xbox 360', xone: 'xbox one', xbo: 'xbox one', xsx: 'xbox series x/s', xss: 'xbox series x/s', pc: 'pc',
+    genesis: 'sega genesis', megadrive: 'sega genesis', dc: 'dreamcast'
+  };
   const ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10, xi: 11, xii: 12, xiii: 13, xiv: 14, xv: 15, xvi: 16 };
   const ARTICLES = new Set(['the', 'a', 'an', 'el', 'la', 'los', 'las']);
 
@@ -83,45 +91,69 @@
       // Sin la descripción: así el índice ocupa poca memoria con decenas de miles de juegos
       text: norm(`${g.title} ${g.developer} ${g.publisher} ${(g.platforms || []).join(' ')} ${(g.genres || []).join(' ')}`),
       acr: acronyms(g.title),
+      plats: '|' + norm((g.platforms || []).join('|')) + '|',
       // Fama: reseñas en Steam; en el resto, una base más un extra por buena nota
       popularity: (g.source === 'steam' ? Math.log10((g.reviews || 0) + 1) * 6 : g.source === 'consola' ? 8 : 30) +
         (g.rating !== null && g.rating !== undefined && g.source !== 'steam' ? Math.max(0, (g.rating - 60) / 2) : 0)
     };
   }
 
-  // Devuelve 0 si no coincide; si coincide, un puntaje: más alto = más relevante
-  function relevance(ix, query) {
-    const q = norm(query);
-    if (!q) return 1;
-    const qc = q.replace(/[^a-z0-9]/g, '');
-    let best = 0;
+  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const ROMAN_OF = Object.fromEntries(Object.entries(ROMAN).map(([r, n]) => [String(n), r]));
 
+  // Prepara una búsqueda una sola vez (expresiones, palabras, sigla) y devuelve la función que puntúa cada juego.
+  // Antes se armaban las expresiones para cada uno de los ~97 000 juegos: en un servidor pequeño eso tardaba segundos.
+  function compile(query) {
+    const q = norm(query);
+    if (!q) return () => 1;
+    const qc = q.replace(/[^a-z0-9]/g, '');
     const alias = ALIASES[qc];
     // La sigla debe coincidir con palabras completas: "ff7" no es "final fantasy viii"
-    if (alias && new RegExp(`(^|[^a-z0-9])${norm(alias).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`).test(ix.title)) best = Math.max(best, 120);
-    if (ix.title === q) best = Math.max(best, 100);
-    else if (ix.title.startsWith(q)) best = Math.max(best, 75);
-    if (qc.length >= 2) {
-      if (ix.acr.includes(qc)) best = Math.max(best, 75);
-      else if (ix.acr.some((a) => a.startsWith(qc))) best = Math.max(best, 55);
-    }
-    if (ix.title.includes(q)) best = Math.max(best, new RegExp(`(^|[^a-z0-9])${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(ix.title) ? 65 : 45);
-    if (!best && ix.text.includes(q)) best = 15;
-
-    // Varias palabras: cada una puede ser parte del texto o una abreviatura ("gta san andreas", "mario n64")
-    if (!best) {
-      const words = q.split(/\s+/).filter(Boolean);
-      if (words.length > 1) {
-        const ok = words.every((w) => {
-          const wc = w.replace(/[^a-z0-9]/g, '');
-          const a = ALIASES[wc];
-          return ix.text.includes(w) || (a && ix.title.includes(norm(a))) || (wc.length >= 2 && ix.acr.some((x) => x.startsWith(wc)));
-        });
-        if (ok) best = 40;
+    const aliasRe = alias ? new RegExp(`(^|[^a-z0-9])${esc(norm(alias))}($|[^a-z0-9])`) : null;
+    const wordStartRe = new RegExp(`(^|[^a-z0-9])${esc(q)}`);
+    // Varias palabras: cada una debe empezar una palabra del texto ("gta san andreas"); un número vale también en romano
+    const words = q.split(/\s+/).filter(Boolean).map((w) => {
+      const wc = w.replace(/[^a-z0-9]/g, '');
+      const a = ALIASES[wc];
+      const alts = [esc(w)];
+      if (/^\d+$/.test(wc)) { alts.length = 0; alts.push(wc); if (ROMAN_OF[wc]) alts.push(ROMAN_OF[wc]); }
+      const num = /^\d+$/.test(wc);
+      const re = num ? new RegExp(`(^|[^a-z0-9])(${alts.join('|')})($|[^a-z0-9])`) : new RegExp(`(^|[^a-z0-9])${alts[0]}`);
+      return { wc, re, num, alias: a ? new RegExp(`(^|[^a-z0-9])${esc(norm(a))}($|[^a-z0-9])`) : null, plat: PLATS[wc] || null };
+    });
+    return (ix) => {
+      let best = 0;
+      if (aliasRe && aliasRe.test(ix.title)) best = 120;
+      if (ix.title === q) best = Math.max(best, 100);
+      else if (ix.title.startsWith(q)) best = Math.max(best, 75);
+      if (qc.length >= 2) {
+        if (ix.acr.includes(qc)) best = Math.max(best, 75);
+        else if (best < 55 && ix.acr.some((a) => a.startsWith(qc))) best = Math.max(best, 55);
       }
-    }
-    return best ? best + ix.popularity : 0;
+      if (best < 65 && ix.title.includes(q)) best = Math.max(best, wordStartRe.test(ix.title) ? 65 : 45);
+      if (!best && ix.text.includes(q)) best = 15;
+      if (!best && words.length > 1) {
+        // Un número se busca solo en el título ("call of duty 4" no es "para PlayStation 4")
+        const ok = words.every((w) => (w.num ? w.re.test(ix.title) : w.re.test(ix.text)) || (w.alias && w.alias.test(ix.title)) ||
+          (w.plat && ix.plats.includes('|' + w.plat + '|')) || (w.wc.length >= 2 && !w.num && ix.acr.some((x) => x.startsWith(w.wc))));
+        // Si todas las palabras están en el título, va antes que si alguna solo sale en la empresa o el género
+        if (ok) best = words.every((w) => w.plat || w.re.test(ix.title) || (w.alias && w.alias.test(ix.title))) ? 40 : 28;
+      }
+      return best ? best + ix.popularity : 0;
+    };
   }
 
-  return { norm, acronyms, indexGame, relevance, ALIASES };
+  // Devuelve 0 si no coincide; si coincide, un puntaje: más alto = más relevante
+  const compiled = new Map();
+  function relevance(ix, query) {
+    let fn = compiled.get(query);
+    if (!fn) {
+      if (compiled.size > 200) compiled.clear();
+      fn = compile(query);
+      compiled.set(query, fn);
+    }
+    return fn(ix);
+  }
+
+  return { norm, acronyms, indexGame, relevance, compile, ALIASES };
 });
