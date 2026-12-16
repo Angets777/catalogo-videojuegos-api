@@ -65,6 +65,7 @@ Los errores responden con el código HTTP correspondiente (400, 404 o 405) y un 
 - **Consolas clásicas** (`"source": "consola"`): carátulas escaneadas de [libretro-thumbnails](https://github.com/libretro-thumbnails) y datos de [libretro-database](https://github.com/libretro/libretro-database).
 - **Notas** (`ratings`): Metacritic por plataforma (crítica y usuarios), Steam, Famitsu, VGChartz y Backloggd. `rating` es la nota principal sobre 100 y `rating_source` dice de dónde sale. Los grandes lanzamientos de 2025 y 2026 (GTA VI, Kingdom Come: Deliverance II, Marvel's Wolverine, Pokémon Legends: Z-A...) se revisaron a mano con su nota de Metacritic de diciembre de 2026.
 - Unos 40 000 juegos, sobre todo clásicos poco conocidos y juegos pequeños de la eShop, no tienen nota porque ninguna fuente pública los califica. No se inventan notas.
+- **Descripciones y sinopsis en español:** la descripción de cada juego se escribe en español a partir de sus datos. Las 25 208 sinopsis oficiales (tiendas y Metacritic), que venían en inglés, se tradujeron con Argos Translate (traducción automática de código abierto, sin servicios externos), dejando sin traducir los nombres de juegos, empresas y sagas. Se guardan en `summary_es`.
 - **Los primeros 50 juegos** (id 1 a 50) se escribieron a mano.
 - Para ordenar por nota, cada nota se mezcla con una nota neutral de 75 según cuántas reseñas tiene detrás, y las de jugadores de Steam se ajustan porque suelen ser más altas que las de la crítica.
 

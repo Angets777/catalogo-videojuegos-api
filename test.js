@@ -455,3 +455,12 @@ test('las descripciones están en español (el texto de tienda en inglés va apa
   const mk = all.find((g) => g.title === 'Mario Kart World');
   assert.match(mk.description, /Lánzate a la carretera/);
 });
+
+test('las sinopsis se publican en español y ningún juego trae la versión en inglés', () => {
+  const all = require('./games.json');
+  assert.equal(all.filter((g) => g.summary_en).length, 0);
+  assert.ok(all.filter((g) => g.summary_es).length > 20000);
+  const botw = all.find((g) => g.id === 1);
+  assert.match(botw.summary_es, /Breath of the Wild/, 'los nombres de los juegos no se traducen');
+  assert.match(botw.summary_es, /\b(mundo|aventura)\b/);
+});
