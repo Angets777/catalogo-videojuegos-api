@@ -464,3 +464,25 @@ test('las sinopsis se publican en español y ningún juego trae la versión en i
   assert.match(botw.summary_es, /Breath of the Wild/, 'los nombres de los juegos no se traducen');
   assert.match(botw.summary_es, /\b(mundo|aventura)\b/);
 });
+
+test('GTA V muestra su tráiler oficial y no uno de GTA Online', async () => {
+  const realFetch = global.fetch;
+  global.fetch = async (url, opts) => {
+    if (String(url).includes('appdetails')) {
+      return new Response(JSON.stringify({ 271590: { success: true, data: { screenshots: [], movies: [
+        { name: 'GTA Online: Oscar Guzman Flies Again', thumbnail: 'x', hls_h264: 'a' },
+        { name: 'GTA Online: Agents of Sabotage - ESRB', thumbnail: 'x', hls_h264: 'b' },
+        { name: 'Grand Theft Auto V: First Person Experience', thumbnail: 'x', hls_h264: 'c' }
+      ] } } }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }
+    return realFetch(url, opts);
+  };
+  try {
+    const { body } = await request('/api/games/85255/media');
+    assert.equal(body.data.videos[0].youtube, 'QkkoHAzjnUs');
+    assert.equal(body.data.videos[0].kind, 'trailer');
+    assert.equal(body.data.videos[1].hls, 'c', 'los videos del juego van antes que los de GTA Online');
+  } finally {
+    global.fetch = realFetch;
+  }
+});

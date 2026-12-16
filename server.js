@@ -398,7 +398,17 @@ function steamMedia(data) {
   const out = { screenshots: [], videos: [], price: null };
   if (!data) return out;
   out.screenshots = (data.screenshots || []).slice(0, 10).map((s) => ({ thumb: s.path_thumbnail, full: s.path_full }));
-  out.videos = (data.movies || []).slice(0, 3).map((m) => ({
+  // Steam pone primero los videos más nuevos, que suelen ser de expansiones o del modo en línea
+  // (en GTA V, todos los primeros son de GTA Online): se prefieren los tráileres del juego en sí
+  const rank = (m) => {
+    const n = String(m.name || '');
+    let r = 0;
+    if (/\b(online|dlc|update|actualizaci|season|temporada|pass|expansion|expansión|pack|bundle|soundtrack|esrb|pegi|usk|cero)\b/i.test(n)) r += 10;
+    if (/\b(launch|official|oficial|story|historia|reveal|announce|gameplay|trailer|tráiler)\b/i.test(n)) r -= 3;
+    return r;
+  };
+  const movies = (data.movies || []).map((m, i) => [rank(m), i, m]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
+  out.videos = movies.slice(0, 3).map((m) => ({
     title: m.name,
     poster: m.thumbnail,
     mp4: (m.mp4 && (m.mp4.max || m.mp4['480'])) || null,
@@ -462,6 +472,10 @@ const snapImages = (boxart) => {
   });
 };
 let aliasesOf = null;
+// Tráileres oficiales elegidos a mano cuando la tienda no tiene uno del juego principal
+const TRAILERS = {
+  85255: { youtube: 'QkkoHAzjnUs', title: 'Grand Theft Auto V: tráiler oficial (Rockstar Games)' }
+};
 
 app.get('/api/games/:id/media', async (req, res, next) => {
   try {
@@ -489,6 +503,8 @@ app.get('/api/games/:id/media', async (req, res, next) => {
     }
     if (!media.screenshots.length && game.boxart) media = { ...media, screenshots: snapImages(game.boxart), source: 'libretro' };
     media.trailer_search = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${game.title} ${game.platforms[0] || ''} trailer`)}`;
+    const fixed = TRAILERS[game.id];
+    if (fixed) media.videos = [{ ...fixed, poster: `https://i.ytimg.com/vi/${fixed.youtube}/hqdefault.jpg`, kind: 'trailer' }, ...media.videos].slice(0, 3);
     // Sin tráiler de la tienda: un gameplay de YouTube
     if (!media.videos.length) {
       const yt = await youtubeVideo(`${game.title} ${game.platforms[0] || ''} gameplay`);

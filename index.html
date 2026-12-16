@@ -5403,15 +5403,16 @@ textarea.field__input { height: auto; padding: 12px 14px; line-height: 1.5; resi
       const shots = (m.screenshots || []).slice();
       const videos = m.videos || [];
       const strip = h('div', { class: 'media__strip' });
-      const gameplay = videos[0] && videos[0].youtube;
+      const yt = videos[0] && videos[0].youtube;
+      const gameplay = yt && videos[0].kind === 'gameplay';
       for (const v of videos.slice(0, 1)) {
         // Portada del video: una captura grande (la miniatura de Steam es diminuta)
-        const poster = gameplay ? v.poster : (shots[0] && shots[0].full) || v.poster;
+        const poster = v.youtube ? v.poster : (shots[0] && shots[0].full) || v.poster;
         const label = gameplay ? 'Ver gameplay' : 'Ver tráiler';
         const tile = h('button', { class: 'media__item media__item--video', type: 'button', 'aria-label': `${label}: ${v.title || g.title}` },
           h('img', { src: poster, alt: '', referrerPolicy: 'no-referrer', loading: 'lazy' }),
           h('span', { class: 'media__play' }, h('span', { class: 'media__playbtn', html: ICON.play }), h('span', { class: 'media__label' }, label)));
-        tile.addEventListener('click', () => (gameplay ? playYoutube(tile, v) : playTrailer(tile, v, poster, g)), { once: true });
+        tile.addEventListener('click', () => (v.youtube ? playYoutube(tile, v) : playTrailer(tile, v, poster, g)), { once: true });
         strip.append(tile);
       }
       const title = () => (shots.length ? (videos.length ? 'Imágenes y videos' : 'Imágenes') : gameplay ? 'Gameplay' : 'Tráiler');
@@ -5419,7 +5420,7 @@ textarea.field__input { height: auto; padding: 12px 14px; line-height: 1.5; resi
       const sub = h('p', { class: 'shelf__sub' });
       const refresh = () => {
         heading.textContent = title();
-        const from = [shots.length && m.source ? `Imágenes desde ${m.source}` : '', gameplay ? 'video de YouTube' : ''].filter(Boolean).join(', ');
+        const from = [shots.length && m.source ? `Imágenes desde ${m.source}` : '', yt ? 'video de YouTube' : ''].filter(Boolean).join(', ');
         sub.textContent = from ? from.charAt(0).toUpperCase() + from.slice(1) + '.' : '';
         sub.hidden = !from;
         if (!strip.children.length) strip.remove();
