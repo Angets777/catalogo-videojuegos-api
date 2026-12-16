@@ -79,8 +79,11 @@ const score = (g) => {
   return (v * n + 75 * 200) / (n + 200);
 };
 
+const compression = require('compression');
 const app = express();
 app.disable('x-powered-by');
+// Respuestas comprimidas (gzip): la página y la API pesan de 4 a 8 veces menos por la red
+app.use(compression());
 app.set('query parser', 'simple'); // ?a=1 da texto; ?a=1&a=2 da una lista (se usa el primero)
 
 const DEFAULT_LIMIT = 10;
@@ -111,7 +114,7 @@ function parseInteger(value, name, { min = -Infinity, max = Infinity } = {}) {
   }
   const n = Number(value);
   if (n < min || n > max) {
-    const range = max === Infinity ? `mayor o igual a ${min}` : `estar entre ${min} y ${max}`;
+    const range = max === Infinity ? `ser mayor o igual a ${min}` : `estar entre ${min} y ${max}`;
     throw new ApiError(400, `El parámetro '${name}' debe ${range}.`);
   }
   return n;
@@ -219,6 +222,50 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', uptime_seconds: Math.round(process.uptime()) });
 });
 
+// Posición de cada juego en cada orden posible (se calcula la primera vez que se pide)
+const sortRanks = new Map();
+function sortRank(field, dir) {
+  const key = `${field}:${dir}`;
+  if (sortRanks.has(key)) return sortRanks.get(key);
+  const keyOf = (g) => (field === 'rating' ? score(g) : field === 'reviews' ? (g.reviews === undefined ? -1 : g.reviews) : g[field]);
+  const keyed = games.map((g) => [keyOf(g), g]);
+  const collator = new Intl.Collator('es');
+  keyed.sort(([av, a], [bv, b]) => {
+    // Los juegos sin dato (por ejemplo sin año) van al final, en cualquier sentido
+    if (av === null || av === undefined || bv === null || bv === undefined) {
+      const an = av === null || av === undefined;
+      const bn = bv === null || bv === undefined;
+      return an === bn ? a.id - b.id : an ? 1 : -1;
+    }
+    const cmp = typeof av === 'string' ? collator.compare(av, bv) : av - bv;
+    return cmp * dir || a.id - b.id;
+  });
+  // Int32Array por posición del juego en el catálogo: mucho menos memoria que un Map por cada orden
+  const rank = new Int32Array(games.length);
+  keyed.forEach(([, g], i) => { rank[gameIndex.get(g)] = i; });
+  sortRanks.set(key, rank);
+  return rank;
+}
+const gameIndex = new Map(games.map((g, i) => [g, i]));
+const sortedLists = new Map();
+function sortedList(field, dir) {
+  const key = `${field}:${dir}`;
+  if (!sortedLists.has(key)) {
+    const rank = sortRank(field, dir);
+    const list = new Array(games.length);
+    games.forEach((g, i) => { list[rank[i]] = g; });
+    sortedLists.set(key, list);
+  }
+  return sortedLists.get(key);
+}
+// norm() con memoria: géneros, plataformas y empresas se repiten miles de veces
+const normCache = new Map();
+const normed = (v) => {
+  let r = normCache.get(v);
+  if (r === undefined) { r = norm(v); normCache.set(v, r); }
+  return r;
+};
+
 app.get('/api/games', (req, res) => {
   // Si un parámetro viene repetido se usa el primer valor, igual que URLSearchParams.get()
   const query = {};
@@ -249,11 +296,16 @@ app.get('/api/games', (req, res) => {
     }
   }
 
-  let results = games.filter((g) => {
-    if (genre && !g.genres.some((x) => norm(x) === norm(genre))) return false;
-    if (platform && !g.platforms.some((x) => norm(x) === norm(platform))) return false;
-    if (developer && norm(g.developer) !== norm(developer)) return false;
-    if (company && norm(g.developer) !== norm(company) && norm(g.publisher) !== norm(company)) return false;
+  const nGenre = genre && norm(genre);
+  const nPlatform = platform && norm(platform);
+  const nDeveloper = developer && norm(developer);
+  const nCompany = company && norm(company);
+  const filtered = Boolean(genre || platform || developer || company || series || exactYear !== null || from !== null || to !== null || minRating !== null);
+  let results = !filtered ? games : games.filter((g) => {
+    if (genre && !g.genres.some((x) => normed(x) === nGenre)) return false;
+    if (platform && !g.platforms.some((x) => normed(x) === nPlatform)) return false;
+    if (developer && normed(g.developer) !== nDeveloper) return false;
+    if (company && normed(g.developer) !== nCompany && normed(g.publisher) !== nCompany) return false;
     if (series && !SERIES_IDS.get(series).has(g.id)) return false;
     if (exactYear !== null && g.year !== exactYear) return false;
     if (from !== null && (g.year === null || g.year < from)) return false;
@@ -278,15 +330,10 @@ app.get('/api/games', (req, res) => {
   }
 
   if (sortField) {
-    results = [...results].sort((a, b) => {
-      const key = (g) => (sortField === 'rating' ? score(g) : sortField === 'reviews' ? (g.reviews === undefined ? -1 : g.reviews) : g[sortField]);
-      const av = key(a);
-      const bv = key(b);
-      // Los juegos sin año van al final, en cualquier sentido
-      if (av === null || bv === null) return av === bv ? a.id - b.id : av === null ? 1 : -1;
-      const cmp = typeof av === 'string' ? av.localeCompare(bv) : av - bv;
-      return cmp * sortDir || a.id - b.id;
-    });
+    // Orden precalculado de todo el catálogo: sin filtros se usa tal cual; con filtros, ordenar es comparar dos números
+    const rank = sortRank(sortField, sortDir);
+    results = results === games ? sortedList(sortField, sortDir)
+      : results.map((g) => [rank[gameIndex.get(g)], g]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   }
 
   const total = results.length;
@@ -399,7 +446,7 @@ let aliasesOf = null;
 
 app.get('/api/games/:id/media', async (req, res, next) => {
   try {
-    const id = parseInteger(req.params.id, 'id', { min: 1 });
+    const id = parseInteger(req.params.id, 'id', { min: 1, max: 99999999 });
     const game = findGame(id);
     if (!game) throw new ApiError(404, `No existe un juego con id ${id}.`);
     if (mediaCache.has(id)) return res.json({ data: mediaCache.get(id) });
@@ -447,7 +494,7 @@ try {
 const findGame = (id) => byId.get(id) || byId.get(ALIASES.get(id));
 
 app.get('/api/games/:id', (req, res) => {
-  const id = parseInteger(req.params.id, 'id', { min: 1 });
+  const id = parseInteger(req.params.id, 'id', { min: 1, max: 99999999 });
   const game = findGame(id);
   if (!game) throw new ApiError(404, `No existe un juego con id ${id}.`);
   res.json({ data: withImages(game) });
@@ -485,7 +532,8 @@ app.get('/api/series/:slug', (req, res) => {
 });
 app.get('/api/genres', (req, res) => res.json({ data: COUNTS.genres }));
 app.get('/api/platforms', (req, res) => res.json({ data: COUNTS.platforms }));
-app.get('/api/developers', (req, res) => res.json({ data: countBy('developer') }));
+let DEVELOPERS = null; // se calcula una sola vez
+app.get('/api/developers', (req, res) => res.json({ data: DEVELOPERS || (DEVELOPERS = countBy('developer')) }));
 
 // Las estadísticas no cambian: se calculan una vez
 const STATS = (() => {
@@ -534,6 +582,11 @@ if (require.main === module) {
     console.log(`JETAXX: API de videojuegos escuchando en http://localhost:${port}`);
     console.log(`Frontend: http://localhost:${port}   Pruebas: http://localhost:${port}/pruebas`);
     console.log('Cada petición que llegue se mostrará aquí. Ctrl + C para apagar el servidor.\n');
+    // Deja listos los órdenes que más usa la página, para que la primera visita no espere
+    setTimeout(() => {
+      for (const [f, d] of [['rating', -1], ['year', -1], ['reviews', -1], ['title', 1]]) sortedList(f, d);
+      DEVELOPERS = DEVELOPERS || countBy('developer');
+    }, 200);
   });
 }
 

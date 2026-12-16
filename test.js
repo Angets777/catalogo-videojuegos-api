@@ -169,7 +169,8 @@ test('casos límite: página enorme, parámetro repetido y tildes', async () => 
   assert.ok(accents.body.data.every((g) => /pok[eé]mon/i.test(g.title)));
 
   const zero = await request('/api/games/0');
-  assert.match(zero.body.error.message, /mayor o igual a 1/);
+  assert.match(zero.body.error.message, /entre 1 y 99999999/);
+  assert.equal((await request('/api/games/123456789012')).status, 400);
 });
 
 test('la búsqueda también encuentra por desarrolladora', async () => {
@@ -397,4 +398,33 @@ test('las reglas de Firestore protegen listas y reseñas', () => {
 test('la página no se queda guardada vieja en el navegador', async () => {
   const res = await fetch(`${base}/`);
   assert.equal(res.headers.get('cache-control'), 'no-cache');
+});
+
+test('los grandes lanzamientos de 2025 y 2026 están con su año y su nota de Metacritic', async () => {
+  const cases = [['Grand Theft Auto VI', 2026, 98], ['Kingdom Come: Deliverance II', 2025, 89], ["Marvel's Wolverine", 2026, 77], ['Pokémon Legends: Z-A', 2025, 78]];
+  for (const [title, year, meta] of cases) {
+    const { body } = await request('/api/games?q=' + encodeURIComponent(title) + '&limit=5');
+    const g = body.data.find((x) => x.title === title);
+    assert.ok(g, title);
+    assert.equal(g.year, year, title);
+    assert.equal(g.rating, meta, title);
+    assert.equal(g.rating_source, 'Metacritic', title);
+  }
+});
+
+test('un mismo juego no sale dos veces aunque la tienda le ponga ™', async () => {
+  const { body } = await request('/api/games?q=' + encodeURIComponent('Battlefield V') + '&limit=20');
+  assert.equal(body.data.filter((g) => g.title.replace(/[™®]/g, '') === 'Battlefield V').length, 1);
+});
+
+test('ordenar todo el catálogo es rápido (orden precalculado)', async () => {
+  await request('/api/games?sort=-rating&limit=1');
+  const t0 = Date.now();
+  for (let i = 0; i < 5; i++) await request('/api/games?sort=-rating&page=' + (i + 1));
+  assert.ok(Date.now() - t0 < 500, 'cinco páginas en menos de medio segundo');
+});
+
+test('las respuestas van comprimidas con gzip', async () => {
+  const res = await fetch(`${base}/api/games?limit=50`, { headers: { 'Accept-Encoding': 'gzip' } });
+  assert.equal(res.headers.get('content-encoding'), 'gzip');
 });

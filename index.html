@@ -41,7 +41,7 @@
   --line-2: rgba(168, 182, 255, 0.2);
   --text: #eef1ff;
   --text-2: #aab1d6;
-  --text-3: #7880a8;
+  --text-3: #8890b9; /* 4.6:1 o más sobre los paneles (antes no llegaba a 4.5:1) */
   --accent: #ffc533;
   --accent-2: #ffd666;
   --accent-ink: #1c1500;
@@ -167,6 +167,8 @@ kbd {
 .coll-btn[aria-current="page"] { border-color: var(--accent); color: var(--accent); }
 
 /* ---------- Vistas ---------- */
+/* El pie empieza fuera de la pantalla: así no salta hacia abajo cuando llega el contenido */
+#app { display: block; min-height: 100vh; min-height: 100svh; }
 .view { animation: view-in 0.45s var(--ease) backwards; } /* backwards: al terminar no deja transform (rompería position: fixed) */
 @keyframes view-in { from { opacity: 0; transform: translateY(8px); } }
 
@@ -419,7 +421,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 30px 20px; }
 .more-row { display: grid; justify-items: center; gap: 12px; margin-top: 44px; color: var(--text-3); font-size: 14px; }
 .notice { padding: 48px 24px; border-radius: var(--r-l); border: 1px dashed var(--line-2); text-align: center; color: var(--text-2); }
-.notice b { display: block; color: var(--text); font-size: 19px; margin-bottom: 6px; }
+.notice b, .notice__title { display: block; color: var(--text); font-size: 19px; font-weight: 700; line-height: 1.3; margin: 0 0 6px; }
 .notice--error { border-color: rgba(255, 95, 95, 0.45); }
 .notice .btn { margin-top: 18px; }
 
@@ -923,9 +925,9 @@ a.gp__score:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
 .auth__or { display: flex; align-items: center; gap: 12px; margin: 20px 0 16px; color: var(--text-3); font-size: 13.5px; }
 .auth__or::before, .auth__or::after { content: ""; flex: 1; height: 1px; background: var(--line-2); }
 .auth__form { display: grid; gap: 14px; }
-.field { display: grid; gap: 6px; }
-.field__label { font-size: 13.5px; font-weight: 650; color: var(--text-2); }
-.field__hint { font-size: 13px; color: var(--text-3); }
+.auth .field { gap: 6px; }
+.field > .field__label { font-size: 13.5px; font-weight: 650; color: var(--text-2); }
+.field > .field__hint { font-size: 13px; font-weight: 400; color: var(--text-3); }
 .field__input {
   width: 100%; height: 46px; padding: 0 14px; border-radius: var(--r-s); border: 1px solid var(--line-2);
   background: var(--bg-2); color: var(--text); font: inherit; font-size: 15.5px; transition: border-color 0.2s, box-shadow 0.2s;
@@ -4199,11 +4201,15 @@ textarea.field__input { height: auto; padding: 12px 14px; line-height: 1.5; resi
       Cloud.api.init(FB_CONFIG);
       Cloud.api.onUser(onUserChange);
     }, { once: true });
-    const sc = document.createElement('script');
-    sc.src = 'vendor/cloud.js?v=6dfac3b40b';
-    sc.async = true;
-    sc.onerror = () => { Cloud.ready = true; cloudWaiters.forEach((f) => f()); cloudWaiters = []; refreshAccountUI(); };
-    document.head.append(sc);
+    const load = () => {
+      const sc = document.createElement('script');
+      sc.src = 'vendor/cloud.js?v=6dfac3b40b';
+      sc.async = true;
+      sc.onerror = () => { Cloud.ready = true; cloudWaiters.forEach((f) => f()); cloudWaiters = []; refreshAccountUI(); };
+      document.head.append(sc);
+    };
+    // Las cuentas se cargan cuando el navegador queda libre: primero se pinta la página
+    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 2500 }); else setTimeout(load, 600);
   }
   async function onUserChange(u) {
     Cloud.user = u;
@@ -4491,6 +4497,7 @@ textarea.field__input { height: auto; padding: 12px 14px; line-height: 1.5; resi
   function viewHome() {
     const hero = h('section', { class: 'hero', 'aria-label': 'Destacados' });
     const media = h('div', { class: 'hero__media' });
+    let first = true; // la primera imagen del destacado se pide con prioridad (es lo más grande de la pantalla)
     const copy = h('div', { class: 'hero__copy' });
     const side = h('div', { class: 'hero__side' });
     const picks = h('div', { class: 'picks', role: 'tablist', 'aria-label': 'Juegos destacados' });
@@ -4506,7 +4513,8 @@ textarea.field__input { height: auto; padding: 12px 14px; line-height: 1.5; resi
       const g = games[index];
       [...picks.children].forEach((p, k) => p.setAttribute('aria-current', String(k === index)));
       // Imagen de fondo: grande y horizontal; si es una carátula vertical o pequeña se difumina
-      const img = h('img', { alt: '', referrerPolicy: 'no-referrer', decoding: 'async' });
+      const img = h('img', { alt: '', referrerPolicy: 'no-referrer', decoding: 'async', fetchPriority: first ? 'high' : 'auto' });
+      first = false;
       const coverBox = h('div', { class: 'hero__cover', hidden: true });
       loadInto(img, imageSets(g).hero, (ok) => {
         if (!ok) return;
@@ -4616,7 +4624,7 @@ textarea.field__input { height: auto; padding: 12px 14px; line-height: 1.5; resi
         genres),
       shelf({ title: 'Clásicos de Nintendo 64', more: `#/explorar?${qs({ platform: 'Nintendo 64', sort: '-rating' })}`, path: P({ platform: 'Nintendo 64', sort: '-rating' }) })
     );
-    return { node: h('div', { class: 'view' }, hero, body), title: 'JETAXX · Catálogo de videojuegos', hero: true };
+    return { node: h('div', { class: 'view' }, h('h1', { class: 'sr-only' }, 'JETAXX: catálogo de videojuegos con sus notas y dónde comprarlos'), hero, body), title: 'JETAXX · Catálogo de videojuegos', hero: true };
   }
   let activeHero = null;
 
@@ -4826,7 +4834,7 @@ textarea.field__input { height: auto; padding: 12px 14px; line-height: 1.5; resi
           h('div', { class: 'results-head' },
             h('div', { class: 'qfield' }, h('span', { html: ICON.search, style: { display: 'contents' } }), q),
             h('div', { class: 'sortbox' }, h('label', { for: 'sort' }, 'Ordenar por'), sort, filterBtn)),
-          chips, grid, moreRow)),
+          h('h2', { class: 'sr-only' }, 'Resultados'), chips, grid, moreRow)),
       scrim);
     lead.textContent = 'Filtra por consola, género, nota o año. También puedes buscar por siglas.';
     run();
@@ -5063,7 +5071,7 @@ textarea.field__input { height: auto; padding: 12px 14px; line-height: 1.5; resi
     return {
       node: h('div', { class: 'view wrap page' },
         h('div', { class: 'page__head' }, h('div', null, h('h1', { class: 'page__title display' }, 'Mis juegos'), summary)),
-        tabs, body),
+        tabs, h('h2', { class: 'sr-only' }, 'Juegos de la lista'), body),
       title: 'Mis juegos · JETAXX', onShow: onChange
     };
   }
@@ -5232,7 +5240,8 @@ textarea.field__input { height: auto; padding: 12px 14px; line-height: 1.5; resi
       window.addEventListener('scroll', onScrollTabs, { passive: true });
       out.cleanup = () => window.removeEventListener('scroll', onScrollTabs);
     }).catch((err) => {
-      node.querySelector('.gp__top').replaceChildren(notice('No encontramos este juego', String(err.message), h('a', { class: 'btn btn--sm', href: '#/explorar' }, 'Ir al catálogo')));
+      node.querySelector('.gp__top').replaceChildren(h('div', { class: 'notice' }, h('h1', { class: 'notice__title' }, 'No encontramos este juego'), String(err.message), h('a', { class: 'btn btn--sm', href: '#/explorar' }, 'Ir al catálogo')));
+      if (current === out) document.title = 'Juego no encontrado · JETAXX';
       node.querySelector('.gp__top').style.paddingBottom = '72px';
     });
     return out;
@@ -5538,7 +5547,7 @@ textarea.field__input { height: auto; padding: 12px 14px; line-height: 1.5; resi
       else if (/^\/empresa\/.+/.test(path)) view = viewCompany(decodeURIComponent(path.slice('/empresa/'.length)));
       else if (path === '/coleccion') view = viewCollection(params);
       else if (/^\/juego\/\d+$/.test(path)) view = viewGame(path.split('/').pop());
-      else view = { node: h('div', { class: 'view wrap page' }, notice('Esta página no existe', 'Puede que el enlace esté mal escrito.', h('a', { class: 'btn btn--sm', href: '#/' }, 'Ir al inicio'))), title: 'JETAXX' };
+      else view = { node: h('div', { class: 'view wrap page' }, h('div', { class: 'notice' }, h('h1', { class: 'notice__title' }, 'Esta página no existe'), 'Puede que el enlace esté mal escrito.', h('a', { class: 'btn btn--sm', href: '#/' }, 'Ir al inicio'))), title: 'Página no encontrada · JETAXX' };
       if (path === '/') view.cacheable = true;
     }
     current = view;

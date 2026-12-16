@@ -1,0 +1,22 @@
+# Render (plan gratis) apaga la página tras 15 minutos sin visitas y tarda cerca de un minuto en despertar.
+# Este aviso la visita cada 10 minutos para que siempre responda al instante.
+# El plan gratis trae 750 horas al mes: alcanza para tenerla encendida todo el mes.
+name: Mantener despierta la página
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  despertar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Visitar /health
+        run: |
+          for i in 1 2 3; do
+            if curl -fsS --max-time 90 https://catalogo-videojuegos-api.onrender.com/health; then exit 0; fi
+            sleep 20
+          done
+          echo "La página no respondió" && exit 1
