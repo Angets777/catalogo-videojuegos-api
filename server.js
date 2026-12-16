@@ -266,6 +266,8 @@ const normed = (v) => {
   return r;
 };
 
+const resultsCache = new Map();
+
 app.get('/api/games', (req, res) => {
   // Si un parámetro viene repetido se usa el primer valor, igual que URLSearchParams.get()
   const query = {};
@@ -296,6 +298,20 @@ app.get('/api/games', (req, res) => {
     }
   }
 
+  // Los datos no cambian mientras el servidor corre: la misma búsqueda (cualquier página) sale de memoria
+  const cacheKey = JSON.stringify([q, genre, platform, developer, company, series, exactYear, from, to, minRating, sortField, sortDir]);
+  let results = resultsCache.get(cacheKey);
+  if (results) {
+    resultsCache.delete(cacheKey);
+    resultsCache.set(cacheKey, results); // la más usada queda al final
+  } else {
+    results = computeResults();
+    if (results.length < 20000) {
+      if (resultsCache.size >= 300) resultsCache.delete(resultsCache.keys().next().value);
+      resultsCache.set(cacheKey, results);
+    }
+  }
+  function computeResults() {
   const nGenre = genre && norm(genre);
   const nPlatform = platform && norm(platform);
   const nDeveloper = developer && norm(developer);
@@ -337,6 +353,8 @@ app.get('/api/games', (req, res) => {
       : results.map((g) => [rank[gameIndex.get(g)], g]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   }
 
+  return results;
+  }
   const total = results.length;
   const pages = Math.max(1, Math.ceil(total / limit));
   const start = (page - 1) * limit;
