@@ -440,3 +440,18 @@ test('la búsqueda entiende siglas de consola y números como en el título', as
   const ff7 = await request('/api/games?q=' + encodeURIComponent('ff7 ps1') + '&limit=10');
   assert.ok(ff7.body.data.every((g) => !/viii/i.test(g.title) && g.platforms.includes('PlayStation')));
 });
+
+test('las descripciones están en español (el texto de tienda en inglés va aparte como sinopsis original)', () => {
+  const all = require('./games.json');
+  const EN = /\b(the|and|you|your|with|of|is|are|to|in|for|this|game|play|world|will|can|an|on|from|be|it|that|as|at|by)\b/gi;
+  const ES = /\b(el|la|los|las|y|de|en|un|una|que|con|por|para|es|del|se|su|sus|juego|al|lo|como|más)\b/gi;
+  const english = all.filter((g) => {
+    const d = g.description || '';
+    const en = (d.match(EN) || []).length;
+    const es = (d.match(ES) || []).length;
+    return en >= 8 && en > es;
+  });
+  assert.ok(english.length < 20, `${english.length} descripciones parecen estar en inglés`);
+  const mk = all.find((g) => g.title === 'Mario Kart World');
+  assert.match(mk.description, /Lánzate a la carretera/);
+});
