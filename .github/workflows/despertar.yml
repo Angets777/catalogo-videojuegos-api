@@ -1,24 +1,36 @@
-# Render (plan gratis) apaga la página tras 15 minutos sin visitas y tarda cerca de un minuto en despertar.
-# Este aviso la visita cada 10 minutos para que siempre responda al instante.
-# El plan gratis trae 750 horas al mes: alcanza para tenerla encendida todo el mes.
+# Render (plan gratis) apaga la página tras 15 minutos sin visitas y tarda en despertar.
+# GitHub no garantiza los horarios programados (a veces pasan horas entre una corrida y otra),
+# así que cada corrida se queda casi 6 horas visitando la página cada 5 minutos.
+# Si llega otra corrida, reemplaza a la anterior: siempre hay una sola activa.
+# El plan gratis de Render trae 750 horas al mes: alcanza para tenerla encendida todo el mes.
 name: Mantener despierta la página
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
+
+concurrency:
+  group: despertar
+  cancel-in-progress: true
 
 jobs:
   despertar:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 358
     steps:
-      - name: Visitar /health
+      - name: Visitar /health cada 5 minutos
         run: |
-          for i in 1 2 3; do
-            if curl -fsS --max-time 90 https://catalogo-videojuegos-api.onrender.com/health; then exit 0; fi
-            sleep 20
+          fin=$(( $(date +%s) + 350*60 ))
+          fallos=0
+          while [ "$(date +%s)" -lt "$fin" ]; do
+            if curl -fsS --max-time 120 --retry 3 --retry-delay 15 --retry-all-errors https://catalogo-videojuegos-api.onrender.com/health; then
+              echo "  $(date -u +%H:%M) ok"
+              fallos=0
+            else
+              fallos=$((fallos+1))
+              echo "  $(date -u +%H:%M) sin respuesta ($fallos seguidas)"
+              curl -sS -i --max-time 60 https://catalogo-videojuegos-api.onrender.com/health | head -20 || true
+            fi
+            sleep 300
           done
-          echo "La página no respondió. Respuesta completa:"
-          curl -sS -i --max-time 60 https://catalogo-videojuegos-api.onrender.com/health | head -30
-          exit 1
