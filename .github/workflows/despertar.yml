@@ -19,4 +19,6 @@ jobs:
             if curl -fsS --max-time 90 https://catalogo-videojuegos-api.onrender.com/health; then exit 0; fi
             sleep 20
           done
-          echo "La página no respondió" && exit 1
+          echo "La página no respondió. Respuesta completa:"
+          curl -sS -i --max-time 60 https://catalogo-videojuegos-api.onrender.com/health | head -30
+          exit 1
