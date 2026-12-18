@@ -170,6 +170,12 @@ app.use((req, res, next) => {
 // ---------- Rutas ----------
 
 // Frontend: una página estática que consume esta misma API con fetch()
+// Buscadores y lectores: pueden leer todo
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain').set('Cache-Control', 'public, max-age=86400');
+  res.send('User-agent: *\nAllow: /\n');
+});
+
 // no-cache: el navegador pregunta siempre si hay una versión nueva (si no cambió, responde 304 sin reenviarla)
 app.get('/', (req, res) => {
   res.set('Cache-Control', 'no-cache');

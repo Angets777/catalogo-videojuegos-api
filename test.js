@@ -486,3 +486,9 @@ test('GTA V muestra su tráiler oficial y no uno de GTA Online', async () => {
     global.fetch = realFetch;
   }
 });
+
+test('robots.txt permite leer la página', async () => {
+  const res = await fetch(`${base}/robots.txt`);
+  assert.equal(res.status, 200);
+  assert.match(await res.text(), /Allow: \//);
+});
